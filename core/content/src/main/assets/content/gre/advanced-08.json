@@ -1,0 +1,850 @@
+{
+  "level": "advanced",
+  "number": 8,
+  "words": [
+    {
+      "word": "aberration",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a departure from what is normal or expected",
+          "example": "The unusually cold summer was an aberration in a decade of steadily rising temperatures."
+        }
+      ],
+      "synonyms": [
+        "anomaly",
+        "deviation"
+      ],
+      "antonyms": [
+        "norm"
+      ]
+    },
+    {
+      "word": "abet",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to help or encourage someone to do something wrong",
+          "example": "By hiding the forged documents, the clerk abetted the scheme to steal public funds."
+        }
+      ],
+      "synonyms": [
+        "assist",
+        "facilitate"
+      ],
+      "antonyms": [
+        "hinder",
+        "impede"
+      ],
+      "note": "Often used in aid and abet; unlike bet, it means help rather than wager."
+    },
+    {
+      "word": "ablution",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the act of washing oneself, especially as part of a religious practice",
+          "example": "Before entering the shrine, visitors performed an ablution at the courtyard fountain."
+        }
+      ],
+      "synonyms": [
+        "washing",
+        "cleansing"
+      ],
+      "note": "Usually encountered in the plural, ablutions."
+    },
+    {
+      "word": "abscission",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the natural separation of a plant part, such as a leaf or fruit, from the plant",
+          "example": "Shorter autumn days trigger leaf abscission in many deciduous trees."
+        }
+      ],
+      "synonyms": [
+        "shedding",
+        "detachment"
+      ],
+      "note": "Do not confuse abscission, separation, with absconding, fleeing secretly."
+    },
+    {
+      "word": "acolyte",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a devoted follower or assistant of an influential person",
+          "example": "The philosopher's acolytes repeated his arguments even when new evidence challenged them."
+        }
+      ],
+      "synonyms": [
+        "disciple",
+        "adherent"
+      ],
+      "note": "An acolyte can also be an assistant in a religious service."
+    },
+    {
+      "word": "adamantine",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "extremely hard or impossible to bend or break",
+          "example": "Neither threats nor bribes weakened her adamantine resolve to protect the witnesses."
+        }
+      ],
+      "synonyms": [
+        "unyielding",
+        "inflexible"
+      ],
+      "antonyms": [
+        "pliant",
+        "malleable"
+      ]
+    },
+    {
+      "word": "adjunct",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "something added to another thing but not an essential part of it",
+          "example": "The online exercises were a useful adjunct to the course, though students could pass without them."
+        }
+      ],
+      "synonyms": [
+        "supplement",
+        "accessory"
+      ],
+      "note": "As an adjective, adjunct often describes a teacher employed on a limited contract."
+    },
+    {
+      "word": "adventitious",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "arising from outside or by chance rather than from an essential cause",
+          "example": "The historian treated the storm as an adventitious event rather than the underlying cause of the revolt."
+        }
+      ],
+      "synonyms": [
+        "accidental",
+        "extrinsic"
+      ],
+      "antonyms": [
+        "inherent",
+        "intrinsic"
+      ]
+    },
+    {
+      "word": "agog",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "full of eager interest or excitement",
+          "example": "The village was agog with curiosity when a film crew arrived in the square."
+        }
+      ],
+      "synonyms": [
+        "eager",
+        "excited"
+      ],
+      "antonyms": [
+        "indifferent",
+        "apathetic"
+      ]
+    },
+    {
+      "word": "alimentary",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "relating to nourishment or the passage of food through the body",
+          "example": "The study traced how food moves through the alimentary canal."
+        }
+      ],
+      "synonyms": [
+        "nutritional",
+        "digestive"
+      ],
+      "note": "Alimentary concerns food; elementary means basic or introductory."
+    },
+    {
+      "word": "anarchic",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "lacking effective authority or an established system of order",
+          "example": "After the government collapsed, the port became an anarchic collection of rival trading posts."
+        }
+      ],
+      "synonyms": [
+        "lawless",
+        "chaotic"
+      ],
+      "antonyms": [
+        "orderly",
+        "regulated"
+      ]
+    },
+    {
+      "word": "animadversion",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a critical or disapproving remark",
+          "example": "The reviewer's animadversion on the novel's ending overshadowed her praise of its characters."
+        }
+      ],
+      "synonyms": [
+        "criticism",
+        "censure"
+      ],
+      "antonyms": [
+        "praise",
+        "approbation"
+      ]
+    },
+    {
+      "word": "animus",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "strong hostility or ill feeling",
+          "example": "The judge found no evidence that personal animus had influenced the hiring decision."
+        }
+      ],
+      "synonyms": [
+        "antipathy",
+        "enmity"
+      ],
+      "antonyms": [
+        "amity",
+        "goodwill"
+      ]
+    },
+    {
+      "word": "antecedent",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "something that existed before and influenced a later thing",
+          "example": "The town's mutual-aid societies were an antecedent of its modern public insurance system."
+        },
+        {
+          "pos": "noun",
+          "definition": "a word or phrase to which a pronoun refers",
+          "example": "In the sentence about Maya finding her keys, Maya is the antecedent of her."
+        }
+      ],
+      "synonyms": [
+        "precursor",
+        "forerunner"
+      ],
+      "antonyms": [
+        "successor"
+      ],
+      "note": "In grammar, an antecedent is the word or phrase to which a pronoun refers."
+    },
+    {
+      "word": "apostasy",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the abandonment of a religious faith or strongly held allegiance",
+          "example": "Former allies denounced his support for the rival party as an act of apostasy."
+        }
+      ],
+      "synonyms": [
+        "defection",
+        "renunciation"
+      ],
+      "antonyms": [
+        "adherence"
+      ]
+    },
+    {
+      "word": "apotheosis",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the highest or most perfect expression of something",
+          "example": "For the critic, the cathedral was the apotheosis of the architect's lifelong pursuit of light."
+        }
+      ],
+      "synonyms": [
+        "culmination",
+        "epitome"
+      ],
+      "note": "Originally, apotheosis meant the elevation of a person to divine status."
+    },
+    {
+      "word": "appellation",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a name or title by which someone or something is known",
+          "example": "The town acquired the appellation City of Bridges after its river crossings became famous."
+        }
+      ],
+      "synonyms": [
+        "designation",
+        "name"
+      ]
+    },
+    {
+      "word": "arboreal",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "living in or relating to trees",
+          "example": "The arboreal mammals rarely descended to the forest floor."
+        }
+      ],
+      "synonyms": [
+        "tree-dwelling"
+      ],
+      "note": "Arboreal concerns trees; arable describes land suitable for growing crops."
+    },
+    {
+      "word": "arraign",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to formally charge someone with a crime before a court",
+          "example": "The officials were arraigned on charges of accepting bribes."
+        }
+      ],
+      "synonyms": [
+        "indict",
+        "charge"
+      ],
+      "note": "Arraignment presents the charges and asks for a plea; it does not establish guilt."
+    },
+    {
+      "word": "ascendant",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "rising in influence or power",
+          "example": "With its rivals divided, the reform movement became ascendant in national politics."
+        }
+      ],
+      "synonyms": [
+        "rising",
+        "dominant"
+      ],
+      "antonyms": [
+        "declining"
+      ]
+    },
+    {
+      "word": "asperse",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to attack someone's reputation with damaging remarks",
+          "example": "The pamphlet aspersed the mayor's honesty without offering a single piece of evidence."
+        }
+      ],
+      "synonyms": [
+        "slander",
+        "defame"
+      ],
+      "antonyms": [
+        "vindicate"
+      ],
+      "note": "More commonly encountered in the phrase cast aspersions on."
+    },
+    {
+      "word": "atavism",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the reappearance of a trait or behavior associated with distant ancestors",
+          "example": "The novelist portrayed the feud as an atavism, a return to the clan loyalties of an earlier age."
+        }
+      ],
+      "synonyms": [
+        "reversion",
+        "throwback"
+      ],
+      "note": "An atavism revives something ancestral, rather than merely something old."
+    },
+    {
+      "word": "augur",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to be a sign of how something will turn out",
+          "example": "The early agreement between the negotiators augured well for a lasting settlement."
+        }
+      ],
+      "synonyms": [
+        "presage",
+        "portend"
+      ],
+      "note": "An augur was also a person who interpreted omens; an auger is a tool for boring holes."
+    },
+    {
+      "word": "autodidact",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a person who learns a subject through independent study rather than formal instruction",
+          "example": "An autodidact in astronomy, she built her first telescope from library plans."
+        }
+      ],
+      "synonyms": [
+        "self-taught person"
+      ]
+    },
+    {
+      "word": "avatar",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a person or thing that embodies a particular idea or quality",
+          "example": "The campaign presented the young candidate as an avatar of political renewal."
+        }
+      ],
+      "synonyms": [
+        "embodiment",
+        "incarnation"
+      ],
+      "note": "In computing, an avatar is an image or character representing a user."
+    },
+    {
+      "word": "avow",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to declare or acknowledge something openly",
+          "example": "She avowed her opposition to the law even when her colleagues urged silence."
+        }
+      ],
+      "synonyms": [
+        "declare",
+        "profess"
+      ],
+      "antonyms": [
+        "disavow",
+        "deny"
+      ]
+    },
+    {
+      "word": "bacchanalian",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "marked by wild celebration and excessive drinking",
+          "example": "What began as a quiet dinner became a bacchanalian party that lasted until dawn."
+        }
+      ],
+      "synonyms": [
+        "riotous",
+        "drunken"
+      ],
+      "antonyms": [
+        "abstemious",
+        "temperate"
+      ]
+    },
+    {
+      "word": "bedizen",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to dress or decorate in an excessively showy manner",
+          "example": "The impresario bedizened the modest stage with glittering curtains and imitation jewels."
+        }
+      ],
+      "synonyms": [
+        "adorn",
+        "deck out"
+      ],
+      "antonyms": [
+        "strip"
+      ]
+    },
+    {
+      "word": "beguile",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to attract or charm someone, sometimes in order to deceive",
+          "example": "The swindler beguiled investors with polished speeches and promises of effortless wealth."
+        }
+      ],
+      "synonyms": [
+        "charm",
+        "entice"
+      ],
+      "note": "Beguile can also mean to make time pass pleasantly."
+    },
+    {
+      "word": "behemoth",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a thing or organization of enormous size or power",
+          "example": "The merger created a retail behemoth with more stores than its three closest rivals combined."
+        }
+      ],
+      "synonyms": [
+        "giant",
+        "juggernaut"
+      ]
+    },
+    {
+      "word": "beneficent",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "doing good or giving help to others",
+          "example": "A beneficent donor paid for the village's first permanent medical clinic."
+        }
+      ],
+      "synonyms": [
+        "benevolent",
+        "charitable"
+      ],
+      "antonyms": [
+        "malevolent"
+      ],
+      "note": "Beneficent stresses doing good; benevolent stresses wishing others well, though the meanings overlap."
+    },
+    {
+      "word": "bereft",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "deprived of something important or left feeling a painful loss",
+          "example": "After the laboratory closed, the town was bereft of its main source of skilled employment."
+        }
+      ],
+      "synonyms": [
+        "deprived",
+        "desolate"
+      ],
+      "antonyms": [
+        "replete"
+      ],
+      "note": "Often followed by of; bereft can also describe grief after a person's death."
+    },
+    {
+      "word": "bifurcate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to divide into two branches or parts",
+          "example": "Beyond the village, the road bifurcates into a coastal route and a mountain route."
+        }
+      ],
+      "synonyms": [
+        "fork",
+        "divide"
+      ],
+      "antonyms": [
+        "merge",
+        "coalesce"
+      ]
+    },
+    {
+      "word": "blight",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "something that seriously damages growth, well-being, or prospects",
+          "example": "Long-term unemployment became a blight on the town after the mine closed."
+        },
+        {
+          "pos": "noun",
+          "definition": "a plant disease that causes rapid decay or death of tissues",
+          "example": "The farmer destroyed the infected potatoes to stop the blight from spreading."
+        }
+      ],
+      "synonyms": [
+        "affliction",
+        "scourge"
+      ],
+      "antonyms": [
+        "blessing"
+      ]
+    },
+    {
+      "word": "bluster",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to speak in a loud, aggressive way without much substance",
+          "example": "The official blustered about punishment but could not explain which rule had been broken."
+        }
+      ],
+      "synonyms": [
+        "rant",
+        "swagger"
+      ],
+      "note": "As a noun, bluster can also mean a noisy show of confidence intended to intimidate."
+    },
+    {
+      "word": "brackish",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "(of water) slightly salty, especially where river water mixes with seawater",
+          "example": "Only plants tolerant of salt could grow beside the brackish lagoon."
+        }
+      ],
+      "synonyms": [
+        "salty",
+        "briny"
+      ],
+      "antonyms": [
+        "fresh"
+      ]
+    },
+    {
+      "word": "bridle",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to show anger or resentment at an insult or restriction",
+          "example": "The scientist bridled at the suggestion that she had copied her rival's results."
+        },
+        {
+          "pos": "verb",
+          "definition": "to control or hold back an impulse or activity",
+          "example": "The chair had to bridle her impatience while each witness finished speaking."
+        }
+      ],
+      "synonyms": [
+        "resent",
+        "take offense"
+      ],
+      "note": "As a noun, a bridle is the headgear used to control a horse; the verb can also mean to restrain."
+    },
+    {
+      "word": "cachet",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "prestige or distinction that makes something especially desirable",
+          "example": "The award gave the small publisher a cachet that expensive advertising had never achieved."
+        }
+      ],
+      "synonyms": [
+        "prestige",
+        "distinction"
+      ],
+      "note": "Cachet means prestige; a cache is a store of hidden or quickly accessible things."
+    },
+    {
+      "word": "canon",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a body of works accepted as authoritative or central to a tradition",
+          "example": "The course expanded the literary canon to include writers once excluded from university study."
+        },
+        {
+          "pos": "noun",
+          "definition": "an accepted rule, principle, or standard of judgment",
+          "example": "The critic challenged the canon that a novel must have a single central character."
+        }
+      ],
+      "synonyms": [
+        "corpus",
+        "body of work"
+      ],
+      "note": "Canon can also mean an accepted rule or principle; cannon is a large gun."
+    },
+    {
+      "word": "cardinal",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "of the greatest importance",
+          "example": "The cardinal rule of the laboratory was to label every sample before setting it down."
+        }
+      ],
+      "synonyms": [
+        "fundamental",
+        "principal"
+      ],
+      "antonyms": [
+        "minor",
+        "peripheral"
+      ],
+      "note": "Other senses include a church official, a bird, and a number expressing quantity rather than order."
+    },
+    {
+      "word": "categorical",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "stated without qualifications, exceptions, or doubt",
+          "example": "The minister issued a categorical denial, insisting that no negotiations had taken place."
+        }
+      ],
+      "synonyms": [
+        "unequivocal",
+        "absolute"
+      ],
+      "antonyms": [
+        "qualified",
+        "equivocal"
+      ]
+    },
+    {
+      "word": "chasten",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to make someone more humble or restrained through correction or painful experience",
+          "example": "The unexpected defeat chastened the team and ended its talk of an easy championship."
+        }
+      ],
+      "synonyms": [
+        "humble",
+        "subdue"
+      ],
+      "antonyms": [
+        "embolden"
+      ]
+    },
+    {
+      "word": "coeval",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "of the same age or originating in the same period",
+          "example": "The archaeologists compared the settlement with a coeval village across the river."
+        }
+      ],
+      "synonyms": [
+        "contemporary",
+        "contemporaneous"
+      ],
+      "note": "Coeval describes things existing at the same time, not necessarily for the same duration."
+    },
+    {
+      "word": "cogency",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the quality of being clear, logical, and convincing",
+          "example": "The argument's cogency lay in its careful explanation of evidence that rival theories ignored."
+        }
+      ],
+      "synonyms": [
+        "force",
+        "persuasiveness"
+      ],
+      "antonyms": [
+        "incoherence"
+      ]
+    },
+    {
+      "word": "commodious",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "providing plenty of space and comfort",
+          "example": "The family exchanged its cramped apartment for a commodious house near the station."
+        }
+      ],
+      "synonyms": [
+        "spacious",
+        "roomy"
+      ],
+      "antonyms": [
+        "cramped"
+      ]
+    },
+    {
+      "word": "compendium",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a collection of concise but informative accounts of a subject",
+          "example": "The handbook is a compendium of local plants, with a short entry for each species."
+        }
+      ],
+      "synonyms": [
+        "digest",
+        "summary"
+      ],
+      "note": "A compendium gathers and condenses information; it need not cover every detail."
+    },
+    {
+      "word": "concord",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "agreement or harmony between people or groups",
+          "example": "After decades of conflict, the treaty brought a period of concord to the border towns."
+        }
+      ],
+      "synonyms": [
+        "accord",
+        "harmony"
+      ],
+      "antonyms": [
+        "discord",
+        "strife"
+      ]
+    },
+    {
+      "word": "confute",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to show by argument or evidence that a claim is wrong",
+          "example": "The recovered receipts confuted the allegation that no supplies had reached the village."
+        }
+      ],
+      "synonyms": [
+        "refute",
+        "disprove"
+      ],
+      "antonyms": [
+        "corroborate"
+      ]
+    },
+    {
+      "word": "contiguous",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "sharing a boundary or touching directly",
+          "example": "The reserve joined three contiguous farms to create an unbroken corridor for wildlife."
+        }
+      ],
+      "synonyms": [
+        "adjoining",
+        "adjacent"
+      ],
+      "antonyms": [
+        "separate"
+      ],
+      "note": "Contiguous means touching or adjoining; continuous means without interruption."
+    },
+    {
+      "word": "contumely",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "insulting language or contemptuous treatment",
+          "example": "Despite the contumely directed at her in the press, the reformer continued to speak publicly."
+        }
+      ],
+      "synonyms": [
+        "abuse",
+        "scorn"
+      ],
+      "antonyms": [
+        "respect",
+        "deference"
+      ]
+    }
+  ]
+}

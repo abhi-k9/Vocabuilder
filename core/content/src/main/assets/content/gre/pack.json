@@ -8,6 +8,7 @@
     "common-04",
     "common-05",
     "common-06",
+    "common-07",
     "intermediate-01",
     "intermediate-02",
     "intermediate-03",
@@ -15,12 +16,15 @@
     "intermediate-05",
     "intermediate-06",
     "intermediate-07",
+    "intermediate-08",
     "advanced-01",
     "advanced-02",
     "advanced-03",
     "advanced-04",
     "advanced-05",
     "advanced-06",
-    "advanced-07"
+    "advanced-07",
+    "advanced-08",
+    "advanced-09"
   ]
 }

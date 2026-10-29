@@ -8,7 +8,11 @@ import io.github.abhik9.vocabuilder.core.data.repository.BundledContentRepositor
 import io.github.abhik9.vocabuilder.core.data.repository.RoomProgressRepository
 import io.github.abhik9.vocabuilder.core.data.repository.RoomWordRepository
 import io.github.abhik9.vocabuilder.core.database.VocabuilderDatabase
+import io.github.abhik9.vocabuilder.core.model.Answer
+import io.github.abhik9.vocabuilder.core.model.Review
+import io.github.abhik9.vocabuilder.core.model.StudyMode
 import io.github.abhik9.vocabuilder.core.model.WordProgress
+import io.github.abhik9.vocabuilder.core.testing.TestData
 import io.github.abhik9.vocabuilder.core.testing.diagnostics.RecordingEventLog
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -86,6 +90,45 @@ class BundledContentRepositoryTest {
         val words = RoomWordRepository(database.contentDao()).observeWordSummaries().first().associateBy { it.headword }
         assertEquals(setOf("abate", "laud"), words.keys)
         assertEquals(WordProgress("gre:abate", starred = true), words.getValue("abate").progress)
+    }
+
+    @Test
+    fun addingADeckKeepsReviewHistoryAndAllExistingProgress() = runTest {
+        val content = repository(StandardTestDispatcher(testScheduler))
+        content.syncBundledContent()
+        val progress = RoomProgressRepository(database.progressDao(), log)
+        val saved = WordProgress(
+            wordId = "gre:abate",
+            stage = 4,
+            dueDay = TestData.TODAY.plusDays(35),
+            introducedDay = TestData.TODAY.minusDays(10),
+            lastReviewed = TestData.NOW,
+            reviewCount = 8,
+            lapseCount = 2,
+            starred = true,
+            alreadyKnown = true,
+        )
+        progress.recordAnswer(
+            saved,
+            Review("gre:abate", TestData.NOW, knew = true, StudyMode.DECK, stageBefore = 3, stageAfter = 4),
+        )
+
+        files["gre/pack.json"] =
+            """{ "id": "gre", "name": "GRE", "decks": ["common-01", "common-02"] }"""
+        files["gre/common-02.json"] = deck("laud").replace("\"number\": 1", "\"number\": 2")
+        content.syncBundledContent()
+
+        val words = RoomWordRepository(database.contentDao())
+        assertEquals(listOf("gre/common-01", "gre/common-02"), words.observeDecks().first().map { it.id })
+        val summaries = words.observeWordSummaries().first().associateBy { it.headword }
+        assertEquals(setOf("abate", "wane", "laud"), summaries.keys)
+        assertEquals(saved, summaries.getValue("abate").progress)
+        assertEquals(WordProgress("gre:laud"), summaries.getValue("laud").progress)
+        assertEquals(listOf(Answer(TestData.NOW, knew = true)), progress.observeAnswers().first())
+
+        content.syncBundledContent()
+        assertEquals(saved, progress.getProgress("gre:abate"))
+        assertEquals("content: gre is up to date", log.messages.last())
     }
 
     @Test

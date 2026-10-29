@@ -1,0 +1,826 @@
+{
+  "level": "advanced",
+  "number": 9,
+  "words": [
+    {
+      "word": "convoke",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to call people together for a formal meeting",
+          "example": "The president convoked an emergency council to discuss the failing harvest."
+        }
+      ],
+      "synonyms": [
+        "convene",
+        "summon"
+      ],
+      "antonyms": [
+        "disperse"
+      ]
+    },
+    {
+      "word": "crux",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the central or most difficult point of a problem",
+          "example": "The crux of the dispute was not the price but who would control the water supply."
+        }
+      ],
+      "synonyms": [
+        "core",
+        "essence"
+      ]
+    },
+    {
+      "word": "debilitate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to make someone or something weak or less effective",
+          "example": "The prolonged illness debilitated the patient so severely that walking across the room became difficult."
+        }
+      ],
+      "synonyms": [
+        "enfeeble",
+        "weaken"
+      ],
+      "antonyms": [
+        "strengthen",
+        "invigorate"
+      ]
+    },
+    {
+      "word": "declivity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a downward slope",
+          "example": "Rainwater rushed down the declivity and flooded the cottages at its foot."
+        }
+      ],
+      "synonyms": [
+        "descent",
+        "slope"
+      ],
+      "antonyms": [
+        "acclivity"
+      ],
+      "note": "A declivity slopes downward; an acclivity slopes upward."
+    },
+    {
+      "word": "defray",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to provide money to cover a cost",
+          "example": "The scholarship helped defray the cost of books and travel."
+        }
+      ],
+      "synonyms": [
+        "pay",
+        "cover"
+      ],
+      "note": "Defray applies to expenses, not to people receiving payment."
+    },
+    {
+      "word": "denizen",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a person, animal, or plant that lives in or regularly visits a particular place",
+          "example": "The naturalist recorded the nocturnal denizens of the marsh, from frogs to fishing cats."
+        }
+      ],
+      "synonyms": [
+        "inhabitant",
+        "resident"
+      ]
+    },
+    {
+      "word": "depredation",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an act of plundering or causing destructive damage",
+          "example": "The village walls offered little protection against the army's depredations."
+        }
+      ],
+      "synonyms": [
+        "plunder",
+        "ravage"
+      ],
+      "note": "Usually used in the plural, depredations."
+    },
+    {
+      "word": "desideratum",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "something considered necessary or desirable but not yet obtained",
+          "example": "A reliable measure of soil moisture remained the experiment's principal desideratum."
+        }
+      ],
+      "synonyms": [
+        "requirement",
+        "need"
+      ],
+      "note": "The plural is desiderata."
+    },
+    {
+      "word": "despot",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a ruler who exercises absolute power, often cruelly",
+          "example": "The despot jailed critics and governed without any independent courts or legislature."
+        }
+      ],
+      "synonyms": [
+        "tyrant",
+        "autocrat"
+      ]
+    },
+    {
+      "word": "diadem",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a jeweled crown or headband worn as a sign of royal authority",
+          "example": "The portrait shows the queen wearing a gold diadem set with emeralds."
+        }
+      ],
+      "synonyms": [
+        "crown",
+        "coronet"
+      ]
+    },
+    {
+      "word": "disavow",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to deny responsibility for or reject an association with something",
+          "example": "The organization disavowed the anonymous pamphlet and said it did not represent its views."
+        }
+      ],
+      "synonyms": [
+        "repudiate",
+        "disown"
+      ],
+      "antonyms": [
+        "avow",
+        "endorse"
+      ]
+    },
+    {
+      "word": "disjunction",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a separation or lack of connection between things",
+          "example": "The survey exposed a disjunction between what residents wanted and what officials had planned."
+        }
+      ],
+      "synonyms": [
+        "disconnect",
+        "separation"
+      ],
+      "antonyms": [
+        "connection",
+        "conjunction"
+      ]
+    },
+    {
+      "word": "disquisition",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a long and detailed examination of a subject in speech or writing",
+          "example": "The brief question prompted a lengthy disquisition on the history of maritime law."
+        }
+      ],
+      "synonyms": [
+        "treatise",
+        "discourse"
+      ]
+    },
+    {
+      "word": "distaff",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "relating to the female side of a family",
+          "example": "The memoir traces the distaff branch of the family through letters written by the author's mother and grandmother."
+        }
+      ],
+      "synonyms": [
+        "maternal"
+      ],
+      "note": "This genealogical use is traditional and dated; literally, a distaff holds fibers for spinning."
+    },
+    {
+      "word": "divest",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to take something away from a person or organization",
+          "example": "The ruling divested the council of its authority to sell public land."
+        }
+      ],
+      "synonyms": [
+        "strip",
+        "deprive"
+      ],
+      "antonyms": [
+        "endow"
+      ],
+      "note": "Divest oneself of investments means to sell them or give them up."
+    },
+    {
+      "word": "doctrinal",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "relating to a set of officially held beliefs or teachings",
+          "example": "The two religious communities shared many practices despite their doctrinal differences."
+        }
+      ],
+      "synonyms": [
+        "theological"
+      ],
+      "note": "A doctrine can be religious, political, or legal, so doctrinal is not limited to religion."
+    },
+    {
+      "word": "dovetail",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to fit together neatly or work in close coordination",
+          "example": "The new bus schedule dovetails with the train timetable, making transfers much easier."
+        }
+      ],
+      "synonyms": [
+        "mesh",
+        "complement"
+      ],
+      "antonyms": [
+        "clash"
+      ]
+    },
+    {
+      "word": "draconian",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "(of a rule or punishment) excessively harsh or severe",
+          "example": "The proposed law imposed draconian penalties for minor paperwork errors."
+        }
+      ],
+      "synonyms": [
+        "severe",
+        "harsh"
+      ],
+      "antonyms": [
+        "lenient",
+        "clement"
+      ]
+    },
+    {
+      "word": "edict",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an official order issued by an authority",
+          "example": "A royal edict prohibited merchants from exporting grain during the famine."
+        }
+      ],
+      "synonyms": [
+        "decree",
+        "command"
+      ]
+    },
+    {
+      "word": "effluvium",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an unpleasant smell or vapor given off by something",
+          "example": "An effluvium from the stagnant canal drifted through the open windows."
+        }
+      ],
+      "synonyms": [
+        "odor",
+        "emanation"
+      ],
+      "note": "The plural is effluvia."
+    },
+    {
+      "word": "elide",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to omit or pass over part of something",
+          "example": "The summary elided the witnesses' disagreements and made their accounts seem identical."
+        }
+      ],
+      "synonyms": [
+        "omit",
+        "exclude"
+      ],
+      "antonyms": [
+        "include"
+      ],
+      "note": "In speech, elide means to leave out a sound or syllable; it does not mean explain."
+    },
+    {
+      "word": "emend",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to correct errors in a written text",
+          "example": "The editor emended the date after comparing the manuscript with the author's diary."
+        }
+      ],
+      "synonyms": [
+        "correct",
+        "revise"
+      ],
+      "note": "Emend usually concerns corrections to text; amend can mean change or improve more generally."
+    },
+    {
+      "word": "encomiastic",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "expressing enthusiastic praise",
+          "example": "The encomiastic introduction celebrated the scientist's generosity as well as her discoveries."
+        }
+      ],
+      "synonyms": [
+        "laudatory",
+        "eulogistic"
+      ],
+      "antonyms": [
+        "critical",
+        "derogatory"
+      ]
+    },
+    {
+      "word": "endow",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to provide someone or something with a lasting resource or quality",
+          "example": "The donor endowed a scholarship so that future students could attend without paying tuition."
+        }
+      ],
+      "synonyms": [
+        "provide",
+        "bestow"
+      ],
+      "antonyms": [
+        "divest"
+      ]
+    },
+    {
+      "word": "enormity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "extreme wickedness or an act of great evil",
+          "example": "The survivors' testimony revealed the enormity of the crimes committed in the prison."
+        }
+      ],
+      "synonyms": [
+        "atrocity",
+        "outrage"
+      ],
+      "note": "Enormity traditionally stresses wickedness; enormousness unambiguously means great size."
+    },
+    {
+      "word": "enthrall",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to hold someone's attention completely through fascination",
+          "example": "The astronomer's account of distant planets enthralled the children, who forgot to watch the clock."
+        }
+      ],
+      "synonyms": [
+        "captivate",
+        "entrance"
+      ],
+      "antonyms": [
+        "bore"
+      ]
+    },
+    {
+      "word": "entreat",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to ask someone earnestly or urgently for something",
+          "example": "The residents entreated the governor to send help before the river rose further."
+        }
+      ],
+      "synonyms": [
+        "implore",
+        "beseech"
+      ]
+    },
+    {
+      "word": "ersatz",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "made as a substitute, usually of inferior quality",
+          "example": "The museum replaced its ersatz marble columns with real stone during the restoration."
+        }
+      ],
+      "synonyms": [
+        "imitation",
+        "artificial"
+      ],
+      "antonyms": [
+        "genuine",
+        "authentic"
+      ]
+    },
+    {
+      "word": "expropriate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to take property from its owner for public use or without consent",
+          "example": "The state expropriated the land to build a reservoir, compensating the farmers at market value."
+        }
+      ],
+      "synonyms": [
+        "confiscate",
+        "seize"
+      ],
+      "antonyms": [
+        "restore"
+      ]
+    },
+    {
+      "word": "expurgate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to remove material considered offensive or unsuitable from a text",
+          "example": "The publisher expurgated the memoir, deleting passages that named the informants."
+        }
+      ],
+      "synonyms": [
+        "censor",
+        "bowdlerize"
+      ],
+      "antonyms": [
+        "restore"
+      ]
+    },
+    {
+      "word": "fallible",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "capable of making mistakes or being wrong",
+          "example": "Even experienced examiners are fallible, so every diagnosis received a second review."
+        }
+      ],
+      "synonyms": [
+        "imperfect",
+        "error-prone"
+      ],
+      "antonyms": [
+        "infallible"
+      ]
+    },
+    {
+      "word": "fiat",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an authoritative order that is imposed without further debate",
+          "example": "The ruler changed the tax system by fiat rather than seeking approval from the assembly."
+        }
+      ],
+      "synonyms": [
+        "decree",
+        "edict"
+      ],
+      "note": "Fiat money has value through government authority rather than convertibility into a commodity."
+    },
+    {
+      "word": "fissure",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a narrow crack or split in a surface",
+          "example": "Water seeped through a fissure in the rock and froze, widening the opening."
+        }
+      ],
+      "synonyms": [
+        "crevice",
+        "cleft"
+      ],
+      "note": "Fissure can also describe a serious division within a group."
+    },
+    {
+      "word": "fulcrum",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the fixed point around which a lever turns",
+          "example": "Moving the fulcrum closer to the stone made it easier to lift with the bar."
+        }
+      ],
+      "synonyms": [
+        "pivot",
+        "support"
+      ],
+      "note": "Figuratively, a fulcrum is a central point on which an activity or outcome depends."
+    },
+    {
+      "word": "gambit",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an opening move intended to gain an advantage",
+          "example": "Offering free repairs was the company's gambit to win back dissatisfied customers."
+        }
+      ],
+      "synonyms": [
+        "ploy",
+        "maneuver"
+      ],
+      "note": "In chess, a gambit usually sacrifices material early for a positional advantage."
+    },
+    {
+      "word": "gambol",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to run or jump about playfully",
+          "example": "The lambs gamboled across the meadow as soon as the gate opened."
+        }
+      ],
+      "synonyms": [
+        "frolic",
+        "caper"
+      ],
+      "note": "Gambol means play; gamble means risk something on an uncertain outcome."
+    },
+    {
+      "word": "germinal",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "in an early stage from which something can develop",
+          "example": "The notebook contains the germinal ideas that later became her theory of language."
+        }
+      ],
+      "synonyms": [
+        "embryonic",
+        "nascent"
+      ],
+      "antonyms": [
+        "mature",
+        "developed"
+      ]
+    },
+    {
+      "word": "gratuity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "money given as a reward for a service, in addition to the required payment",
+          "example": "The restaurant bill included a gratuity to be shared among the servers."
+        }
+      ],
+      "synonyms": [
+        "tip",
+        "reward"
+      ],
+      "note": "Gratuity is an extra payment; gratuitous means uncalled for or given without charge."
+    },
+    {
+      "word": "harrow",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to cause severe emotional distress",
+          "example": "The accounts of families trapped by the flood harrowed even the most experienced rescuers."
+        },
+        {
+          "pos": "verb",
+          "definition": "to break up and level soil with a toothed farming implement",
+          "example": "Before planting, the farmer harrowed the field to loosen the clods left by the plow."
+        }
+      ],
+      "synonyms": [
+        "distress",
+        "torment"
+      ],
+      "antonyms": [
+        "comfort"
+      ]
+    },
+    {
+      "word": "hermetic",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "tightly closed against outside influence or entry",
+          "example": "The institute's hermetic culture kept its researchers unaware of advances elsewhere."
+        }
+      ],
+      "synonyms": [
+        "sealed",
+        "insular"
+      ],
+      "antonyms": [
+        "open",
+        "accessible"
+      ],
+      "note": "Hermetic can describe an airtight seal or, figuratively, an isolated world of ideas."
+    },
+    {
+      "word": "heterogeneity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the presence of different kinds of elements within a group or whole",
+          "example": "The heterogeneity of the soil samples made a single average misleading."
+        }
+      ],
+      "synonyms": [
+        "diversity",
+        "variety"
+      ],
+      "antonyms": [
+        "homogeneity",
+        "uniformity"
+      ]
+    },
+    {
+      "word": "hortatory",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "intended to urge or encourage someone to act",
+          "example": "The speech was hortatory rather than analytical, urging listeners to volunteer instead of explaining the policy."
+        }
+      ],
+      "synonyms": [
+        "exhortative",
+        "encouraging"
+      ]
+    },
+    {
+      "word": "impecuniosity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a lack of money",
+          "example": "Years of impecuniosity forced the painter to reuse old canvases."
+        }
+      ],
+      "synonyms": [
+        "poverty",
+        "penury"
+      ],
+      "antonyms": [
+        "affluence",
+        "wealth"
+      ],
+      "note": "Impecuniosity describes lack of money, not unwillingness to spend it."
+    },
+    {
+      "word": "imperil",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to put someone or something in danger",
+          "example": "The leak imperiled the village's only source of drinking water."
+        }
+      ],
+      "synonyms": [
+        "endanger",
+        "jeopardize"
+      ],
+      "antonyms": [
+        "safeguard",
+        "protect"
+      ]
+    },
+    {
+      "word": "impertinent",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "rudely disrespectful, especially toward someone entitled to courtesy",
+          "example": "The apprentice's impertinent reply offended the visitor more than the original mistake."
+        }
+      ],
+      "synonyms": [
+        "insolent",
+        "impudent"
+      ],
+      "antonyms": [
+        "respectful",
+        "deferential"
+      ],
+      "note": "Impertinent can also mean irrelevant, though the disrespectful sense is more common."
+    },
+    {
+      "word": "inalienable",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "unable to be taken away or transferred to someone else",
+          "example": "The charter declared freedom of conscience an inalienable right."
+        }
+      ],
+      "synonyms": [
+        "inviolable",
+        "nontransferable"
+      ],
+      "antonyms": [
+        "alienable"
+      ]
+    },
+    {
+      "word": "inauspicious",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "suggesting that a favorable outcome is unlikely",
+          "example": "A broken axle was an inauspicious start to the expedition."
+        }
+      ],
+      "synonyms": [
+        "unpromising",
+        "ominous"
+      ],
+      "antonyms": [
+        "auspicious",
+        "propitious"
+      ]
+    },
+    {
+      "word": "inclement",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "(of weather) unpleasantly cold, wet, or stormy",
+          "example": "Inclement weather forced the orchestra to move its outdoor concert into the school hall."
+        }
+      ],
+      "synonyms": [
+        "stormy",
+        "harsh"
+      ],
+      "antonyms": [
+        "mild",
+        "clement"
+      ]
+    },
+    {
+      "word": "inconsequential",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "too unimportant to have much effect or deserve attention",
+          "example": "The editor corrected an inconsequential spelling error without changing the argument."
+        }
+      ],
+      "synonyms": [
+        "trivial",
+        "negligible"
+      ],
+      "antonyms": [
+        "consequential",
+        "significant"
+      ]
+    },
+    {
+      "word": "interregnum",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an interval between two reigns or periods of established leadership",
+          "example": "During the interregnum between directors, major appointments were postponed."
+        }
+      ],
+      "synonyms": [
+        "interval",
+        "hiatus"
+      ],
+      "note": "Originally the period between a monarch's death or departure and the accession of a successor."
+    }
+  ]
+}

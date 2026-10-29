@@ -1,0 +1,890 @@
+{
+  "level": "common",
+  "number": 7,
+  "words": [
+    {
+      "word": "abstract",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "concerned with ideas rather than particular objects or events",
+          "example": "The lecture moved from abstract principles of justice to actual court cases."
+        },
+        {
+          "pos": "noun",
+          "definition": "a short summary of the main points of a longer work",
+          "example": "The abstract gave readers the study's question, method, and principal finding in a single paragraph."
+        }
+      ],
+      "synonyms": [
+        "theoretical",
+        "conceptual"
+      ],
+      "antonyms": [
+        "concrete",
+        "practical"
+      ],
+      "note": "As an adjective, abstract stresses ideas; as a noun, it can mean a short summary of a paper."
+    },
+    {
+      "word": "accessible",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "easy to reach, use, or understand",
+          "example": "Clear diagrams made the difficult theory accessible to first-year students."
+        }
+      ],
+      "synonyms": [
+        "approachable",
+        "understandable"
+      ],
+      "antonyms": [
+        "inaccessible",
+        "obscure"
+      ]
+    },
+    {
+      "word": "accommodate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to provide space for or adjust to the needs of someone or something",
+          "example": "The library extended its opening hours to accommodate students who worked during the day."
+        }
+      ],
+      "synonyms": [
+        "house",
+        "adapt"
+      ],
+      "note": "The double c and double m are easy to miss in the spelling."
+    },
+    {
+      "word": "acknowledge",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to admit or recognize that something is true or exists",
+          "example": "The report acknowledged the survey's small sample before presenting its conclusions."
+        }
+      ],
+      "synonyms": [
+        "admit",
+        "recognize"
+      ],
+      "antonyms": [
+        "deny"
+      ]
+    },
+    {
+      "word": "adapt",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to change so as to suit new conditions or a different purpose",
+          "example": "Farmers adapted to the drier climate by planting crops that needed less water."
+        }
+      ],
+      "synonyms": [
+        "adjust",
+        "modify"
+      ],
+      "note": "Do not confuse adapt, to adjust, with adopt, to take up or accept."
+    },
+    {
+      "word": "aggregate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to combine separate items into a whole",
+          "example": "The researchers aggregated results from twelve trials to estimate the treatment's effect."
+        }
+      ],
+      "synonyms": [
+        "combine",
+        "amalgamate"
+      ],
+      "antonyms": [
+        "separate"
+      ],
+      "note": "The noun means a total; the adjective means formed by combining several parts."
+    },
+    {
+      "word": "assess",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to judge the quality, importance, or value of something",
+          "example": "Inspectors assessed the damage before deciding whether the bridge could reopen."
+        }
+      ],
+      "synonyms": [
+        "evaluate",
+        "appraise"
+      ]
+    },
+    {
+      "word": "attribute",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to regard something as caused by a particular person or thing",
+          "example": "The authors attributed the rise in test scores to smaller classes."
+        },
+        {
+          "pos": "noun",
+          "definition": "a quality or feature regarded as characteristic of someone or something",
+          "example": "Patience is an important attribute for a teacher working with young children."
+        }
+      ],
+      "synonyms": [
+        "ascribe",
+        "credit"
+      ],
+      "note": "The verb usually appears as attribute something to something else."
+    },
+    {
+      "word": "aversion",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a strong dislike or unwillingness to do something",
+          "example": "Her aversion to debt led her to save for the equipment rather than borrow."
+        }
+      ],
+      "synonyms": [
+        "antipathy",
+        "repugnance"
+      ],
+      "antonyms": [
+        "fondness",
+        "affinity"
+      ],
+      "note": "Aversion is a dislike; adverse describes something harmful or unfavorable."
+    },
+    {
+      "word": "bias",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a preference or tendency that prevents fair judgment",
+          "example": "To reduce bias, the reviewers read applications without seeing the applicants' names."
+        }
+      ],
+      "synonyms": [
+        "prejudice",
+        "partiality"
+      ],
+      "antonyms": [
+        "impartiality"
+      ]
+    },
+    {
+      "word": "coherent",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "logically connected and easy to understand",
+          "example": "The revised essay turned several disconnected observations into a coherent argument."
+        }
+      ],
+      "synonyms": [
+        "consistent",
+        "logical"
+      ],
+      "antonyms": [
+        "incoherent",
+        "disjointed"
+      ]
+    },
+    {
+      "word": "compelling",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "so convincing or interesting that it demands attention",
+          "example": "The matching fingerprints provided compelling evidence that the two cases were connected."
+        }
+      ],
+      "synonyms": [
+        "convincing",
+        "persuasive"
+      ],
+      "antonyms": [
+        "unconvincing"
+      ]
+    },
+    {
+      "word": "consensus",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "general agreement among the members of a group",
+          "example": "After weeks of debate, a consensus emerged in favor of repairing the old school."
+        }
+      ],
+      "synonyms": [
+        "agreement",
+        "accord"
+      ],
+      "antonyms": [
+        "disagreement",
+        "dissension"
+      ],
+      "note": "Consensus need not mean that every person agrees on every detail."
+    },
+    {
+      "word": "constrain",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to limit the actions or development of someone or something",
+          "example": "A small budget constrained the team to testing only two prototypes."
+        }
+      ],
+      "synonyms": [
+        "restrict",
+        "limit"
+      ],
+      "antonyms": [
+        "liberate"
+      ]
+    },
+    {
+      "word": "contingency",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a possible future event that must be allowed for in planning",
+          "example": "The organizers reserved an indoor hall as a contingency in case of rain."
+        }
+      ],
+      "synonyms": [
+        "eventuality",
+        "possibility"
+      ],
+      "note": "A contingency is uncertain; a contingency plan prepares for it."
+    },
+    {
+      "word": "conventional",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "following established customs or accepted methods",
+          "example": "Instead of using a conventional questionnaire, the team observed how people actually shopped."
+        }
+      ],
+      "synonyms": [
+        "traditional",
+        "customary"
+      ],
+      "antonyms": [
+        "unconventional",
+        "novel"
+      ]
+    },
+    {
+      "word": "credible",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "believable or worthy of trust",
+          "example": "The witness gave a credible account supported by the station's security footage."
+        }
+      ],
+      "synonyms": [
+        "believable",
+        "plausible"
+      ],
+      "antonyms": [
+        "implausible"
+      ],
+      "note": "Credible means believable; credulous means too ready to believe."
+    },
+    {
+      "word": "decisive",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "settling a question or determining an outcome",
+          "example": "The discovery of the missing contract was decisive in resolving the dispute."
+        }
+      ],
+      "synonyms": [
+        "conclusive",
+        "definitive"
+      ],
+      "antonyms": [
+        "inconclusive"
+      ]
+    },
+    {
+      "word": "deduce",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reach a conclusion by reasoning from available facts",
+          "example": "From the footprints and the open gate, she deduced that the dog had escaped during the storm."
+        }
+      ],
+      "synonyms": [
+        "infer",
+        "conclude"
+      ],
+      "note": "Deduction reasons from premises to a conclusion; induction draws a general rule from particular cases."
+    },
+    {
+      "word": "deliberate",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "done intentionally and with consideration",
+          "example": "Leaving the final chapter unresolved was a deliberate choice by the novelist."
+        },
+        {
+          "pos": "verb",
+          "definition": "to consider a matter carefully before reaching a decision",
+          "example": "The jury deliberated for three days before returning its verdict."
+        }
+      ],
+      "synonyms": [
+        "intentional",
+        "calculated"
+      ],
+      "antonyms": [
+        "accidental",
+        "inadvertent"
+      ],
+      "note": "As a verb, deliberate means to consider a matter carefully before deciding."
+    },
+    {
+      "word": "diminish",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to become smaller or to make something less in amount or importance",
+          "example": "The sound of the train diminished as it disappeared into the tunnel."
+        }
+      ],
+      "synonyms": [
+        "decrease",
+        "lessen"
+      ],
+      "antonyms": [
+        "increase",
+        "augment"
+      ]
+    },
+    {
+      "word": "dismiss",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reject something as unworthy of consideration",
+          "example": "The committee dismissed the proposal without examining the evidence supporting it."
+        },
+        {
+          "pos": "verb",
+          "definition": "to remove someone from a job or position",
+          "example": "The company dismissed the manager after an investigation uncovered repeated safety violations."
+        }
+      ],
+      "synonyms": [
+        "reject",
+        "disregard"
+      ],
+      "antonyms": [
+        "consider"
+      ]
+    },
+    {
+      "word": "distinguish",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to recognize or show the difference between things",
+          "example": "The test helps doctors distinguish a viral infection from a bacterial one."
+        }
+      ],
+      "synonyms": [
+        "differentiate",
+        "discern"
+      ],
+      "antonyms": [
+        "confuse",
+        "conflate"
+      ]
+    },
+    {
+      "word": "diverse",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "including a range of different kinds of people or things",
+          "example": "The committee sought diverse opinions from teachers, parents, and students."
+        }
+      ],
+      "synonyms": [
+        "varied",
+        "heterogeneous"
+      ],
+      "antonyms": [
+        "homogeneous",
+        "uniform"
+      ]
+    },
+    {
+      "word": "elaborate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to explain or develop an idea in greater detail",
+          "example": "Asked to elaborate on her proposal, she described how each stage would be funded."
+        },
+        {
+          "pos": "adjective",
+          "definition": "involving many carefully arranged details",
+          "example": "The elaborate plan required six teams to arrive at precisely the same moment."
+        }
+      ],
+      "synonyms": [
+        "expound",
+        "explicate"
+      ],
+      "note": "The adjective describes something detailed or complicated; the verb often takes on, as in elaborate on a point."
+    },
+    {
+      "word": "evaluate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to judge the worth or effectiveness of something using evidence",
+          "example": "The school evaluated the new reading program by comparing students' progress over a year."
+        }
+      ],
+      "synonyms": [
+        "assess",
+        "appraise"
+      ]
+    },
+    {
+      "word": "feasible",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "possible to carry out successfully with the available means",
+          "example": "Without a reliable water supply, building a town on the site was not feasible."
+        }
+      ],
+      "synonyms": [
+        "practicable",
+        "viable"
+      ],
+      "antonyms": [
+        "impracticable",
+        "untenable"
+      ]
+    },
+    {
+      "word": "fluctuate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to rise and fall or change repeatedly",
+          "example": "Electricity prices fluctuated throughout the week as demand rose and fell."
+        }
+      ],
+      "synonyms": [
+        "vary",
+        "oscillate"
+      ],
+      "antonyms": [
+        "stabilize"
+      ]
+    },
+    {
+      "word": "formulate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to develop and express a plan, theory, or proposal precisely",
+          "example": "After studying the results, the team formulated a new explanation for the birds' migration."
+        }
+      ],
+      "synonyms": [
+        "devise",
+        "construct"
+      ]
+    },
+    {
+      "word": "fundamental",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "forming an essential basis on which other things depend",
+          "example": "Access to clean water is fundamental to preventing the spread of the disease."
+        }
+      ],
+      "synonyms": [
+        "basic",
+        "essential"
+      ],
+      "antonyms": [
+        "peripheral"
+      ]
+    },
+    {
+      "word": "hypothesis",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a proposed explanation that can be tested against evidence",
+          "example": "The researchers tested the hypothesis that shade, rather than soil quality, limited the seedlings' growth."
+        }
+      ],
+      "synonyms": [
+        "conjecture",
+        "supposition"
+      ],
+      "note": "A hypothesis is a testable proposal, not a result that has already been established."
+    },
+    {
+      "word": "incentive",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "something that encourages a person to act",
+          "example": "The rebate gave households an incentive to replace inefficient heaters."
+        }
+      ],
+      "synonyms": [
+        "inducement",
+        "motivation"
+      ],
+      "antonyms": [
+        "deterrent"
+      ]
+    },
+    {
+      "word": "inference",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a conclusion reached from evidence and reasoning",
+          "example": "The presence of sea shells supported the inference that the valley had once been underwater."
+        }
+      ],
+      "synonyms": [
+        "deduction",
+        "conclusion"
+      ],
+      "note": "An inference is drawn by a reader or listener; an implication is suggested by a speaker or text."
+    },
+    {
+      "word": "integral",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "necessary to make something whole or complete",
+          "example": "Peer review is an integral part of the journal's publishing process."
+        }
+      ],
+      "synonyms": [
+        "essential",
+        "indispensable"
+      ],
+      "antonyms": [
+        "extraneous"
+      ],
+      "note": "Integral usually means essential to a whole; it does not simply mean large or important."
+    },
+    {
+      "word": "interpret",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to explain or understand the meaning of something",
+          "example": "Two historians interpreted the same letter differently because they disagreed about its audience."
+        }
+      ],
+      "synonyms": [
+        "construe",
+        "explain"
+      ]
+    },
+    {
+      "word": "marginal",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "small or slight in amount, importance, or effect",
+          "example": "The more expensive engine offered only a marginal improvement in fuel efficiency."
+        }
+      ],
+      "synonyms": [
+        "slight",
+        "minimal"
+      ],
+      "antonyms": [
+        "substantial"
+      ],
+      "note": "In economics, marginal can describe the change caused by one additional unit."
+    },
+    {
+      "word": "negate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to cancel out an effect or show a claim to be false",
+          "example": "The added shipping costs negated the savings from buying the equipment abroad."
+        }
+      ],
+      "synonyms": [
+        "nullify",
+        "invalidate"
+      ],
+      "antonyms": [
+        "confirm",
+        "validate"
+      ]
+    },
+    {
+      "word": "objective",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "based on facts rather than personal feelings or preferences",
+          "example": "The panel used identical scoring rules to make the selection as objective as possible."
+        },
+        {
+          "pos": "noun",
+          "definition": "a goal toward which effort is directed",
+          "example": "The expedition's main objective was to map the unexplored coastline."
+        }
+      ],
+      "synonyms": [
+        "impartial",
+        "unbiased"
+      ],
+      "antonyms": [
+        "subjective",
+        "biased"
+      ],
+      "note": "As a noun, objective means a goal; the adjective concerns freedom from personal bias."
+    },
+    {
+      "word": "perspective",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a particular way of viewing or thinking about something",
+          "example": "Reading workers' diaries gave the historian a different perspective on the factory's closure."
+        }
+      ],
+      "synonyms": [
+        "viewpoint",
+        "outlook"
+      ]
+    },
+    {
+      "word": "premise",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a statement accepted as the basis for an argument",
+          "example": "The argument fails because its central premise, that all the samples were identical, is false."
+        },
+        {
+          "pos": "noun",
+          "definition": "a building and its surrounding property, usually used in the plural",
+          "example": "The inspector found unsafe wiring on the factory premises."
+        }
+      ],
+      "synonyms": [
+        "assumption",
+        "proposition"
+      ],
+      "note": "Premises in the plural can also mean a building and its grounds."
+    },
+    {
+      "word": "relevant",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "closely connected to the matter being considered",
+          "example": "The judge asked the witness to discuss only events relevant to the case."
+        }
+      ],
+      "synonyms": [
+        "pertinent",
+        "germane"
+      ],
+      "antonyms": [
+        "irrelevant",
+        "extraneous"
+      ]
+    },
+    {
+      "word": "restrain",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to hold back or keep under control",
+          "example": "The board restrained spending until it knew whether the grant would be renewed."
+        }
+      ],
+      "synonyms": [
+        "curb",
+        "check"
+      ],
+      "antonyms": [
+        "release"
+      ]
+    },
+    {
+      "word": "robust",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "strong and able to withstand difficulty or changes in conditions",
+          "example": "The result was robust: it remained the same even after the researchers excluded unusual cases."
+        }
+      ],
+      "synonyms": [
+        "resilient",
+        "sturdy"
+      ],
+      "antonyms": [
+        "fragile",
+        "flimsy"
+      ]
+    },
+    {
+      "word": "significant",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "important enough to deserve attention",
+          "example": "The discovery marked a significant change in how scientists understood the disease."
+        }
+      ],
+      "synonyms": [
+        "important",
+        "consequential"
+      ],
+      "antonyms": [
+        "trivial"
+      ],
+      "note": "Statistical significance concerns evidence against a hypothesis, not necessarily practical importance."
+    },
+    {
+      "word": "static",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "remaining unchanged or lacking movement",
+          "example": "While demand doubled, the town's water supply remained static."
+        }
+      ],
+      "synonyms": [
+        "unchanging",
+        "stationary"
+      ],
+      "antonyms": [
+        "dynamic",
+        "changing"
+      ]
+    },
+    {
+      "word": "sustain",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to keep something going or support it over time",
+          "example": "The reserve fund sustained the clinic until regular donations resumed."
+        },
+        {
+          "pos": "verb",
+          "definition": "to suffer or undergo something harmful",
+          "example": "Several passengers sustained minor injuries when the bus left the road."
+        }
+      ],
+      "synonyms": [
+        "maintain",
+        "uphold"
+      ]
+    },
+    {
+      "word": "synthesize",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to combine different elements or ideas into a new whole",
+          "example": "The review synthesized findings from medicine and economics to explain the policy's effects."
+        }
+      ],
+      "synonyms": [
+        "combine",
+        "integrate"
+      ],
+      "antonyms": [
+        "separate"
+      ]
+    },
+    {
+      "word": "validate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to confirm that something is sound, accurate, or acceptable",
+          "example": "An independent experiment validated the team's original measurements."
+        }
+      ],
+      "synonyms": [
+        "confirm",
+        "substantiate"
+      ],
+      "antonyms": [
+        "invalidate",
+        "refute"
+      ]
+    },
+    {
+      "word": "versatile",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "able to serve many purposes or adapt to different tasks",
+          "example": "The versatile musician moved easily from a jazz solo to a classical concerto."
+        }
+      ],
+      "synonyms": [
+        "adaptable",
+        "flexible"
+      ],
+      "antonyms": [
+        "inflexible"
+      ]
+    },
+    {
+      "word": "warrant",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to justify or give sufficient grounds for something",
+          "example": "The slight delay did not warrant canceling the entire expedition."
+        },
+        {
+          "pos": "noun",
+          "definition": "an official document authorizing a particular action",
+          "example": "The officers obtained a warrant before searching the warehouse."
+        }
+      ],
+      "synonyms": [
+        "justify",
+        "merit"
+      ],
+      "note": "As a noun, a warrant can be an official authorization, such as permission to search a building."
+    }
+  ]
+}

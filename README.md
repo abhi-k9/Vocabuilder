@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml)
 
-Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,000 words in 20 decks,
+Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,200 words in 24 decks,
 each coming back just as you're about to forget it. It's free, with no ads and no account, and it
 works offline: the app has no Internet access.
 
@@ -14,7 +14,7 @@ It runs on Android 8.0 and newer.
 - **Today** has your daily review: the words due today, plus a few new ones (10 a day by default).
   It also shows your streak (the days in a row you've studied) and offers the deck to continue
   with, your starred words, your trouble words and your overall progress.
-- **Decks** lists the 20 decks, from common to advanced words, with how much of each you've
+- **Decks** lists the 24 decks, from common to advanced words, with how much of each you've
   learned. Open one to study it, see its words or reset it.
 - **Cards** come in random order. Tap a card to turn it over, then answer *Knew it* or *Didn't
   know*, or swipe it right or left: a long drag or a quick flick. A card not yet turned over can't be
@@ -26,6 +26,8 @@ It runs on Android 8.0 and newer.
   them to study together, the most missed first (up to 30).
 - **History** (from *Your progress*): your current and longest streaks, the answers of each of the
   last four weeks' days, known and missed, and the words you miss most.
+  **Recent words** shows the last 20 words you answered, newest first, with the time you last
+  studied each one. Tap a word to open its meaning.
 - **Synonyms and antonyms** on a card's back can be tapped to see their meanings and hear them:
   their own when they're words of the app, or else the dictionary's.
 - **I know this** takes a word you already know out of study (its page can bring it back); a

@@ -1,0 +1,878 @@
+{
+  "level": "intermediate",
+  "number": 8,
+  "words": [
+    {
+      "word": "abject",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "extremely miserable or without dignity or hope",
+          "example": "After the crops failed, many families were reduced to abject poverty."
+        }
+      ],
+      "synonyms": [
+        "wretched",
+        "degraded"
+      ],
+      "antonyms": [
+        "exalted",
+        "dignified"
+      ]
+    },
+    {
+      "word": "abrasive",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "harsh in manner and likely to irritate or offend",
+          "example": "His abrasive replies discouraged colleagues from offering useful criticism."
+        }
+      ],
+      "synonyms": [
+        "caustic",
+        "harsh"
+      ],
+      "antonyms": [
+        "affable",
+        "genial"
+      ],
+      "note": "The literal meaning is capable of wearing a surface down by rubbing it."
+    },
+    {
+      "word": "accede",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to agree to a request or demand",
+          "example": "The landlord finally acceded to the tenants' request to repair the heating."
+        }
+      ],
+      "synonyms": [
+        "consent",
+        "acquiesce"
+      ],
+      "antonyms": [
+        "refuse",
+        "demur"
+      ],
+      "note": "Accede can also mean to take office, especially to become a monarch."
+    },
+    {
+      "word": "acclimate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to become accustomed to new conditions",
+          "example": "The climbers spent several days at base camp to acclimate to the thin air."
+        }
+      ],
+      "synonyms": [
+        "adjust",
+        "adapt"
+      ],
+      "note": "Acclimatize has the same meaning."
+    },
+    {
+      "word": "accost",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to approach and address someone boldly or aggressively",
+          "example": "A stranger accosted the reporter outside the courthouse and demanded to see her notes."
+        }
+      ],
+      "synonyms": [
+        "confront",
+        "approach"
+      ],
+      "note": "Accost often suggests an unwelcome approach, though it need not involve physical contact."
+    },
+    {
+      "word": "acquit",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to declare someone not guilty of a criminal charge",
+          "example": "The jury acquitted the defendant after the key witness withdrew his identification."
+        }
+      ],
+      "synonyms": [
+        "exonerate",
+        "clear"
+      ],
+      "antonyms": [
+        "convict"
+      ],
+      "note": "In acquit oneself well, the verb means to perform or behave well."
+    },
+    {
+      "word": "acrid",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "sharp and unpleasant in smell or taste",
+          "example": "Acrid smoke from the burning plastic forced the residents to leave their homes."
+        }
+      ],
+      "synonyms": [
+        "pungent",
+        "biting"
+      ],
+      "antonyms": [
+        "fragrant"
+      ],
+      "note": "Acrid can also describe bitter speech; it is not the same as arid, meaning dry."
+    },
+    {
+      "word": "adduce",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to put forward evidence or reasons in support of a claim",
+          "example": "The lawyer adduced several letters to show that the agreement had been made willingly."
+        }
+      ],
+      "synonyms": [
+        "cite",
+        "present"
+      ],
+      "note": "Adduce evidence means to offer it as support, not necessarily to prove a case conclusively."
+    },
+    {
+      "word": "affront",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an action or remark that causes offense",
+          "example": "The public dismissal of her work was an affront to years of careful research."
+        }
+      ],
+      "synonyms": [
+        "insult",
+        "indignity"
+      ],
+      "antonyms": [
+        "compliment"
+      ]
+    },
+    {
+      "word": "alloy",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a metal made by combining a metallic element with one or more other elements",
+          "example": "Bronze is an alloy of copper and tin, harder than copper alone."
+        },
+        {
+          "pos": "verb",
+          "definition": "to reduce the purity or quality of something by mixing it with another element",
+          "example": "Her relief was alloyed with sadness when she realized the move would separate her from old friends."
+        }
+      ],
+      "synonyms": [
+        "mixture",
+        "blend"
+      ],
+      "note": "As a verb, alloy can mean to reduce the purity or quality of something."
+    },
+    {
+      "word": "amass",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to gather a large quantity of something over time",
+          "example": "The archivist amassed thousands of letters during three decades of research."
+        }
+      ],
+      "synonyms": [
+        "accumulate",
+        "collect"
+      ],
+      "antonyms": [
+        "disperse",
+        "squander"
+      ]
+    },
+    {
+      "word": "ambush",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a surprise attack made from a concealed position",
+          "example": "The patrol avoided the narrow pass because it was a likely site for an ambush."
+        }
+      ],
+      "synonyms": [
+        "trap",
+        "surprise attack"
+      ]
+    },
+    {
+      "word": "ancillary",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "providing additional support to a main activity or function",
+          "example": "The grant covered laboratory equipment but not ancillary costs such as travel."
+        }
+      ],
+      "synonyms": [
+        "auxiliary",
+        "supplementary"
+      ],
+      "antonyms": [
+        "principal",
+        "primary"
+      ]
+    },
+    {
+      "word": "antagonism",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "active opposition or hostility between people or groups",
+          "example": "Competition for scarce water intensified the antagonism between the two villages."
+        }
+      ],
+      "synonyms": [
+        "hostility",
+        "enmity"
+      ],
+      "antonyms": [
+        "amity",
+        "cooperation"
+      ]
+    },
+    {
+      "word": "antiquated",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "so old that it is no longer suitable for present use",
+          "example": "The antiquated filing system made even a simple address change take several days."
+        }
+      ],
+      "synonyms": [
+        "obsolete",
+        "outmoded"
+      ],
+      "antonyms": [
+        "modern",
+        "current"
+      ]
+    },
+    {
+      "word": "apocrypha",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "writings or stories whose authenticity or authority is doubtful",
+          "example": "The archivist separated the poet's verified letters from the apocrypha attributed to him."
+        }
+      ],
+      "synonyms": [
+        "dubious writings",
+        "unverified accounts"
+      ],
+      "note": "With a capital A, Apocrypha often refers to particular religious writings outside some biblical canons."
+    },
+    {
+      "word": "arbitrate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to settle a dispute as an independent person whose decision the sides have agreed to accept",
+          "example": "Both unions asked a neutral judge to arbitrate their disagreement over the contract."
+        }
+      ],
+      "synonyms": [
+        "adjudicate",
+        "settle"
+      ],
+      "note": "Arbitration usually produces a decision; mediation helps the sides reach their own agreement."
+    },
+    {
+      "word": "assail",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to attack someone or something physically or with criticism",
+          "example": "Opposition leaders assailed the budget for cutting support to rural hospitals."
+        }
+      ],
+      "synonyms": [
+        "attack",
+        "castigate"
+      ],
+      "antonyms": [
+        "defend"
+      ]
+    },
+    {
+      "word": "attest",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to state or provide evidence that something is true",
+          "example": "The surviving receipts attest to the family's long involvement in the textile trade."
+        }
+      ],
+      "synonyms": [
+        "testify",
+        "confirm"
+      ],
+      "note": "Attest to a fact means to give evidence for it."
+    },
+    {
+      "word": "avert",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to prevent something bad from happening",
+          "example": "A last-minute agreement averted the strike that would have closed the ports."
+        }
+      ],
+      "synonyms": [
+        "prevent",
+        "forestall"
+      ],
+      "note": "Avert one's eyes means to turn them away."
+    },
+    {
+      "word": "backlash",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a strong negative reaction to a change or event",
+          "example": "The sudden fee increase provoked a backlash from passengers who had not been consulted."
+        }
+      ],
+      "synonyms": [
+        "reaction",
+        "resistance"
+      ]
+    },
+    {
+      "word": "blunder",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a serious mistake caused by carelessness or poor judgment",
+          "example": "Publishing the confidential draft was a blunder that damaged the firm's reputation."
+        }
+      ],
+      "synonyms": [
+        "error",
+        "gaffe"
+      ]
+    },
+    {
+      "word": "cache",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a hidden store of supplies or other valuable things",
+          "example": "The hikers found a cache of food left in the hut for winter travelers."
+        },
+        {
+          "pos": "verb",
+          "definition": "to store something for later use, often in a hidden or quickly accessible place",
+          "example": "The browser cached the images so that the page would load faster the next time."
+        }
+      ],
+      "synonyms": [
+        "hoard",
+        "store"
+      ],
+      "note": "In computing, a cache stores data for quick access; cachet means prestige."
+    },
+    {
+      "word": "circumscribe",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to restrict something within limits",
+          "example": "The charter circumscribed the governor's power by requiring legislative approval for new taxes."
+        }
+      ],
+      "synonyms": [
+        "limit",
+        "constrain"
+      ],
+      "antonyms": [
+        "expand"
+      ]
+    },
+    {
+      "word": "circumvent",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to find a way around an obstacle or restriction",
+          "example": "The company tried to circumvent the ban by selling through an overseas subsidiary."
+        }
+      ],
+      "synonyms": [
+        "bypass",
+        "evade"
+      ],
+      "note": "Circumvent means get around; circumscribe means set limits on."
+    },
+    {
+      "word": "clemency",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "mercy shown when deciding how severely to punish someone",
+          "example": "The prisoners petitioned for clemency after serving most of their sentences."
+        }
+      ],
+      "synonyms": [
+        "mercy",
+        "leniency"
+      ],
+      "antonyms": [
+        "severity",
+        "harshness"
+      ]
+    },
+    {
+      "word": "cohesion",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the quality of holding together as a unified whole",
+          "example": "Shared training strengthened the team's cohesion despite its members' different backgrounds."
+        }
+      ],
+      "synonyms": [
+        "unity",
+        "solidarity"
+      ],
+      "antonyms": [
+        "disunity",
+        "fragmentation"
+      ]
+    },
+    {
+      "word": "compatible",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "able to exist or work together without conflict",
+          "example": "The two accounts were compatible: each described a different part of the same event."
+        }
+      ],
+      "synonyms": [
+        "consistent",
+        "harmonious"
+      ],
+      "antonyms": [
+        "incompatible",
+        "conflicting"
+      ]
+    },
+    {
+      "word": "conjecture",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an opinion or explanation based on incomplete evidence",
+          "example": "Without the missing pages, any account of the author's intentions remains conjecture."
+        }
+      ],
+      "synonyms": [
+        "supposition",
+        "hypothesis"
+      ],
+      "antonyms": [
+        "certainty"
+      ]
+    },
+    {
+      "word": "consequential",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "having important effects or results",
+          "example": "The court's consequential decision changed how every school in the state was funded."
+        }
+      ],
+      "synonyms": [
+        "significant",
+        "momentous"
+      ],
+      "antonyms": [
+        "inconsequential",
+        "trivial"
+      ],
+      "note": "Consequential means important in its effects; consequent means following as a result."
+    },
+    {
+      "word": "contrive",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to invent or arrange something through careful planning",
+          "example": "With only two actors available, the director contrived a way to suggest an entire crowd."
+        }
+      ],
+      "synonyms": [
+        "devise",
+        "engineer"
+      ],
+      "note": "Contrived can describe something so obviously planned that it feels artificial."
+    },
+    {
+      "word": "conviction",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a firmly held belief or opinion",
+          "example": "Her conviction that every child could learn shaped the school's teaching methods."
+        },
+        {
+          "pos": "noun",
+          "definition": "a formal decision by a court that someone is guilty of a criminal offense",
+          "example": "New evidence led the court to overturn the conviction and release the prisoner."
+        }
+      ],
+      "synonyms": [
+        "belief",
+        "certainty"
+      ],
+      "antonyms": [
+        "doubt"
+      ],
+      "note": "Conviction can also mean a formal finding that someone is guilty of a crime."
+    },
+    {
+      "word": "defer",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to put an action or decision off until a later time",
+          "example": "The council deferred the vote until residents could review the revised plan."
+        },
+        {
+          "pos": "verb",
+          "definition": "to yield to another person's authority or judgment",
+          "example": "On questions of structural safety, the architect deferred to the engineer."
+        }
+      ],
+      "synonyms": [
+        "postpone",
+        "delay"
+      ],
+      "antonyms": [
+        "expedite"
+      ],
+      "note": "Defer to someone has a different sense: to yield to that person's judgment or authority."
+    },
+    {
+      "word": "deflect",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to turn something aside from its course or focus",
+          "example": "The minister tried to deflect criticism by discussing a different policy."
+        }
+      ],
+      "synonyms": [
+        "divert",
+        "redirect"
+      ]
+    },
+    {
+      "word": "deprive",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to prevent someone from having or using something",
+          "example": "The road closure deprived the village of its only direct route to the hospital."
+        }
+      ],
+      "synonyms": [
+        "deny",
+        "dispossess"
+      ],
+      "note": "Usually followed by of, as in deprive someone of a right."
+    },
+    {
+      "word": "detract",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reduce the value or attractiveness of something",
+          "example": "The awkward ending did not detract from the novel's vivid portrayal of family life."
+        }
+      ],
+      "synonyms": [
+        "diminish",
+        "lessen"
+      ],
+      "antonyms": [
+        "enhance"
+      ],
+      "note": "Usually followed by from; distract means to draw attention away."
+    },
+    {
+      "word": "deviate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to depart from an established route, rule, or pattern",
+          "example": "The engineer refused to deviate from the safety procedure despite pressure to finish early."
+        }
+      ],
+      "synonyms": [
+        "diverge",
+        "stray"
+      ],
+      "antonyms": [
+        "conform"
+      ]
+    },
+    {
+      "word": "discretion",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "careful judgment about what to say or do in a particular situation",
+          "example": "The mediator handled the private letters with discretion and did not quote them publicly."
+        },
+        {
+          "pos": "noun",
+          "definition": "the freedom to decide how to act in a particular situation",
+          "example": "The grant gave the school discretion to choose its own teaching materials."
+        }
+      ],
+      "synonyms": [
+        "prudence",
+        "tact"
+      ],
+      "antonyms": [
+        "indiscretion"
+      ],
+      "note": "At someone's discretion means left to that person's judgment or choice."
+    },
+    {
+      "word": "dispassionate",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "able to judge fairly without being swayed by emotion",
+          "example": "A dispassionate review of the evidence persuaded both sides to revise their claims."
+        }
+      ],
+      "synonyms": [
+        "impartial",
+        "objective"
+      ],
+      "antonyms": [
+        "emotional",
+        "partisan"
+      ]
+    },
+    {
+      "word": "elude",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to escape from or remain beyond someone's grasp or understanding",
+          "example": "A reliable explanation for the sudden decline continued to elude the research team."
+        }
+      ],
+      "synonyms": [
+        "evade",
+        "escape"
+      ],
+      "note": "Elude means escape; allude means refer indirectly."
+    },
+    {
+      "word": "entrench",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to establish an attitude or position so firmly that it is difficult to change",
+          "example": "Years of separate schooling entrenched divisions between the neighborhoods."
+        }
+      ],
+      "synonyms": [
+        "embed",
+        "establish"
+      ],
+      "antonyms": [
+        "dislodge"
+      ]
+    },
+    {
+      "word": "equivocate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to use deliberately unclear language to avoid committing to a position",
+          "example": "Asked whether the factory would close, the director equivocated rather than give a direct answer."
+        }
+      ],
+      "synonyms": [
+        "prevaricate",
+        "hedge"
+      ],
+      "antonyms": [
+        "declare"
+      ],
+      "note": "Equivocation involves ambiguity; a direct false statement is a lie."
+    },
+    {
+      "word": "estranged",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "no longer close or friendly after a previous relationship",
+          "example": "The estranged siblings met for the first time in years to settle their mother's estate."
+        }
+      ],
+      "synonyms": [
+        "alienated",
+        "distant"
+      ],
+      "antonyms": [
+        "reconciled"
+      ]
+    },
+    {
+      "word": "exempt",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "free from an obligation or requirement that applies to others",
+          "example": "Vehicles carrying emergency supplies were exempt from the usual bridge toll."
+        }
+      ],
+      "synonyms": [
+        "excused",
+        "immune"
+      ],
+      "antonyms": [
+        "liable",
+        "subject"
+      ]
+    },
+    {
+      "word": "extravagant",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "going beyond what is reasonable in cost, amount, or claim",
+          "example": "The newspaper questioned the extravagant spending on a ceremony for a nearly bankrupt town."
+        }
+      ],
+      "synonyms": [
+        "lavish",
+        "excessive"
+      ],
+      "antonyms": [
+        "frugal",
+        "restrained"
+      ]
+    },
+    {
+      "word": "falter",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to lose strength, confidence, or steadiness",
+          "example": "The witness's voice faltered when she described the loss of her home."
+        }
+      ],
+      "synonyms": [
+        "waver",
+        "hesitate"
+      ],
+      "antonyms": [
+        "persist"
+      ]
+    },
+    {
+      "word": "fortuitous",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "happening by chance rather than by design",
+          "example": "A fortuitous meeting on the train led the two scientists to collaborate."
+        }
+      ],
+      "synonyms": [
+        "accidental",
+        "chance"
+      ],
+      "antonyms": [
+        "planned",
+        "deliberate"
+      ],
+      "note": "Fortuitous stresses chance; fortunate stresses a favorable outcome."
+    },
+    {
+      "word": "fraught",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "filled with difficulty, danger, or tension",
+          "example": "With the bridge damaged and the river rising, the rescue was fraught with danger."
+        }
+      ],
+      "synonyms": [
+        "perilous",
+        "tense"
+      ],
+      "antonyms": [
+        "tranquil"
+      ],
+      "note": "Often followed by with; it can also stand alone, as in a fraught conversation."
+    },
+    {
+      "word": "frugality",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "care in spending money or using resources without waste",
+          "example": "Her frugality allowed the small grant to support the project for another year."
+        }
+      ],
+      "synonyms": [
+        "thrift",
+        "economy"
+      ],
+      "antonyms": [
+        "extravagance",
+        "prodigality"
+      ]
+    },
+    {
+      "word": "gravity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the seriousness or importance of a situation",
+          "example": "The silence in the room showed that everyone understood the gravity of the diagnosis."
+        },
+        {
+          "pos": "noun",
+          "definition": "the force of attraction between bodies that have mass",
+          "example": "The planet's gravity kept the satellite in orbit."
+        }
+      ],
+      "synonyms": [
+        "seriousness",
+        "solemnity"
+      ],
+      "antonyms": [
+        "levity",
+        "frivolity"
+      ],
+      "note": "Gravity also names the physical attraction between masses."
+    }
+  ]
+}
