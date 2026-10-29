@@ -57,6 +57,38 @@ class ObserveHistoryUseCaseTest {
     }
 
     @Test
+    fun recentWordsAreNewestFirstAndExcludeWordsNeverAnswered() = runTest {
+        progress.setProgress(
+            WordProgress("gre:abate", lastReviewed = TestData.NOW.minusSeconds(60), reviewCount = 3),
+            WordProgress("gre:vex", lastReviewed = TestData.NOW, reviewCount = 1),
+            WordProgress("gre:zeal", starred = true),
+        )
+
+        val history = ObserveHistoryUseCase(words, progress, TestData.clock)().first()
+
+        assertEquals(listOf("vex", "abate"), history.recentWords.map { it.headword })
+    }
+
+    @Test
+    fun recentWordsAreLimitedAndUpdateWhenAWordIsAnsweredAgain() = runTest {
+        val repository = FakeWordRepository.withProgress((0..24).map { TestData.word("word$it") })
+        val progress = repository.progressRepository
+        progress.setProgress(
+            *(0..24).map {
+                WordProgress("gre:word$it", lastReviewed = TestData.NOW.minusSeconds(it.toLong()), reviewCount = 1)
+            }.toTypedArray(),
+        )
+        val observe = ObserveHistoryUseCase(repository, progress, TestData.clock)
+        assertEquals((0..19).map { "word$it" }, observe().first().recentWords.map { it.headword })
+
+        progress.setProgress(WordProgress("gre:word24", lastReviewed = TestData.NOW.plusSeconds(1), reviewCount = 2))
+        val recent = observe().first().recentWords
+        assertEquals(History.RECENT_WORDS, recent.size)
+        assertEquals("word24", recent.first().headword)
+        assertEquals(1, recent.count { it.headword == "word24" })
+    }
+
+    @Test
     fun aStreakLastsUntilADayEndsWithoutAnswers() {
         val days = setOf(TODAY.minusDays(1), TODAY.minusDays(2), TODAY.minusDays(5))
 

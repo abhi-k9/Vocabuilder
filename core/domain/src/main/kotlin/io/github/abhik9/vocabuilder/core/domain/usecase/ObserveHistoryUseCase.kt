@@ -47,6 +47,9 @@ internal fun history(answers: List<Answer>, words: List<WordSummary>, today: Loc
         longestStreak = longestStreak(byDay.keys),
         totalAnswers = answers.size,
         studiedWords = words.count { !it.progress.isNew },
+        recentWords = words.filter { it.progress.lastReviewed != null }
+            .sortedWith(compareByDescending<WordSummary> { it.progress.lastReviewed }.thenBy { it.headword })
+            .take(History.RECENT_WORDS),
         mostMissed = words.filter { it.progress.lapseCount > 0 }
             .sortedWith(compareByDescending<WordSummary> { it.progress.lapseCount }.thenBy { it.headword })
             .take(History.MOST_MISSED),

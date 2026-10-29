@@ -82,4 +82,6 @@
         <item quantity="other">missed %d times</item>
     </plurals>
     <string name="feature_home_study_trouble">Study the words you often miss</string>
+    <string name="feature_home_recent_words">Recent words</string>
+    <string name="feature_home_recent_words_description">Your last 20 words answered, newest first. Tap a word to see its meaning.</string>
 </resources>

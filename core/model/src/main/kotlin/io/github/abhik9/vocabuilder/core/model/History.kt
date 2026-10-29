@@ -28,6 +28,7 @@ data class DayActivity(
  * @property totalAnswers answers ever given.
  * @property studiedWords words answered at least once.
  * @property mostMissed the words missed most, most first, at most [MOST_MISSED].
+ * @property recentWords the last [RECENT_WORDS] distinct words answered, newest first.
  */
 data class History(
     val recentDays: List<DayActivity>,
@@ -36,6 +37,7 @@ data class History(
     val totalAnswers: Int,
     val studiedWords: Int,
     val mostMissed: List<WordSummary>,
+    val recentWords: List<WordSummary> = emptyList(),
 ) {
     val recentAnswers: Int get() = recentDays.sumOf { it.answers }
 
@@ -44,5 +46,6 @@ data class History(
     companion object {
         const val RECENT_DAYS = 28
         const val MOST_MISSED = 10
+        const val RECENT_WORDS = 20
     }
 }

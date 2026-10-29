@@ -51,6 +51,7 @@ import io.github.abhik9.vocabuilder.core.model.DayActivity
 import io.github.abhik9.vocabuilder.core.model.History
 import io.github.abhik9.vocabuilder.core.model.WordSummary
 import io.github.abhik9.vocabuilder.core.ui.BackButton
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlin.math.roundToInt
@@ -111,6 +112,7 @@ internal fun HistoryScreen(
 @Composable
 private fun HistoryContent(history: History, onOpenWord: (String) -> Unit, onStudyTrouble: () -> Unit) {
     CardColumn {
+        if (history.recentWords.isNotEmpty()) RecentWordsCard(history.recentWords, onOpenWord)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatTile(
                 label = stringResource(R.string.feature_home_current_streak),
@@ -325,6 +327,36 @@ private fun MostMissedCard(words: List<WordSummary>, onOpenWord: (String) -> Uni
         if (words.any { it.progress.isTrouble }) {
             FilledTonalButton(onClick = onStudyTrouble, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.feature_home_study_trouble))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecentWordsCard(words: List<WordSummary>, onOpenWord: (String) -> Unit) {
+    val dateFormat = remember {
+        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault())
+    }
+    HomeCard {
+        Text(stringResource(R.string.feature_home_recent_words), style = MaterialTheme.typography.titleLarge)
+        Text(
+            stringResource(R.string.feature_home_recent_words_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Column {
+            words.forEach { word ->
+                ListItem(
+                    headlineContent = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
+                    supportingContent = {
+                        Column {
+                            Text(word.definition, maxLines = 1)
+                            word.progress.lastReviewed?.let { Text(dateFormat.format(it)) }
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(role = Role.Button) { onOpenWord(word.id) },
+                )
             }
         }
     }
