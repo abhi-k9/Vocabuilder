@@ -26,8 +26,10 @@ class WordSearchTest {
         word("applaud", "to show approval of", WordProgress("gre:applaud", stage = 5, reviewCount = 6)),
     )
 
+    private val index = WordSearchIndex(words)
+
     private fun search(query: String, filter: WordFilter = WordFilter.ALL) =
-        searchWords(words, query, filter).map { it.headword }
+        index.search(query, filter).map { it.headword }
 
     @Test
     fun listsEverythingAlphabeticallyWithoutAQuery() {

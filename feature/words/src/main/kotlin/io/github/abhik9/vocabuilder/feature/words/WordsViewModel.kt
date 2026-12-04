@@ -1,19 +1,20 @@
 package io.github.abhik9.vocabuilder.feature.words
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.abhik9.vocabuilder.core.common.WhileUiSubscribed
+import io.github.abhik9.vocabuilder.core.common.di.AppDispatcher
+import io.github.abhik9.vocabuilder.core.common.di.Dispatcher
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 import io.github.abhik9.vocabuilder.core.model.WordSummary
 import javax.inject.Inject
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 sealed interface WordsUiState {
@@ -28,26 +29,25 @@ sealed interface WordsUiState {
 @HiltViewModel
 class WordsViewModel @Inject constructor(
     wordRepository: WordRepository,
+    private val savedState: SavedStateHandle,
+    @param:Dispatcher(AppDispatcher.Default) dispatcher: CoroutineDispatcher,
 ) : ViewModel() {
-    /** Held as Compose state so the search field updates synchronously while typing. */
-    var query by mutableStateOf("")
-        private set
-
-    private val filter = MutableStateFlow(WordFilter.ALL)
+    val query: StateFlow<String> = savedState.getStateFlow("query", "")
+    private val filter = savedState.getStateFlow("filter", WordFilter.ALL)
 
     val uiState: StateFlow<WordsUiState> = combine(
-        wordRepository.observeWordSummaries(),
-        snapshotFlow { query },
+        wordRepository.observeWordSummaries().map(::WordSearchIndex),
+        query,
         filter,
-    ) { words, query, filter ->
-        WordsUiState.Success(words = searchWords(words, query, filter), filter = filter)
-    }.stateIn(viewModelScope, WhileUiSubscribed, WordsUiState.Loading)
+    ) { index, query, filter ->
+        WordsUiState.Success(words = index.search(query, filter), filter = filter)
+    }.flowOn(dispatcher).stateIn(viewModelScope, WhileUiSubscribed, WordsUiState.Loading)
 
     fun updateQuery(query: String) {
-        this.query = query
+        savedState["query"] = query
     }
 
     fun setFilter(filter: WordFilter) {
-        this.filter.value = filter
+        savedState["filter"] = filter
     }
 }

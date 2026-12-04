@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
@@ -23,11 +26,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -45,9 +50,10 @@ internal fun WordsRoute(
     viewModel: WordsViewModel,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val query by viewModel.query.collectAsStateWithLifecycle()
     WordsScreen(
         uiState = uiState,
-        query = viewModel.query,
+        query = query,
         onQueryChange = viewModel::updateQuery,
         onFilterChange = viewModel::setFilter,
         onWordClick = onWordClick,
@@ -64,6 +70,7 @@ internal fun WordsScreen(
     onWordClick: (WordSummary) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val focusManager = LocalFocusManager.current
     Scaffold(
         modifier = modifier,
         topBar = { TopAppBar(title = { Text(stringResource(R.string.feature_words_title)) }) },
@@ -93,6 +100,7 @@ internal fun WordsScreen(
                 },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 shape = MaterialTheme.shapes.extraLarge,
             )
             val selected = (uiState as? WordsUiState.Success)?.filter ?: WordFilter.ALL
@@ -117,8 +125,25 @@ internal fun WordsScreen(
                     EmptyState(
                         emoji = "🔍",
                         title = stringResource(R.string.feature_words_no_results_title),
-                        message = stringResource(R.string.feature_words_no_results_message),
-                    )
+                        message = stringResource(
+                            if (selected == WordFilter.ALL) {
+                                R.string.feature_words_no_results_message
+                            } else {
+                                R.string.feature_words_no_filtered_results
+                            },
+                        ),
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                    ) {
+                        if (query.isNotEmpty() || selected != WordFilter.ALL) {
+                            TextButton(onClick = {
+                                onQueryChange("")
+                                onFilterChange(WordFilter.ALL)
+                                focusManager.clearFocus()
+                            }) {
+                                Text(stringResource(R.string.feature_words_show_all))
+                            }
+                        }
+                    }
                 } else {
                     LazyColumn(
                         contentPadding = PaddingValues(bottom = innerPadding.calculateBottomPadding() + 16.dp),
