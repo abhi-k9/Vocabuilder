@@ -1,10 +1,8 @@
 # Vocabuilder: product and build plan
 
-Status: **1.3.0 released.** All of v1 is built, and from v1.1 the quiz (a word's meaning only), a
-history screen with the streak, the daily reminder and diagnostics, plus two things the plan didn't
-have: a dictionary for the synonyms and antonyms that aren't words of the app, and trouble words.
-[Section 6](#6-build-order-and-releases) has what's left, and [section 7](#7-decisions) the answers
-to the plan's open questions.
+This document records the original product plan and its early implementation milestones.
+Current behavior and developer entry points are in the [README](../README.md).
+Published changes are in the [changelog](../CHANGELOG.md).
 
 ## 1. Goal
 
