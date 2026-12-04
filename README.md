@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml)
 
-Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,200 words in 24 decks,
+Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,250 words in 25 decks,
 each coming back just as you're about to forget it. It's free, with no ads and no account, and it
 works offline: the app has no Internet access.
 
@@ -14,7 +14,7 @@ It runs on Android 8.0 and newer.
 - **Today** has your daily review: the words due today, plus a few new ones (10 a day by default).
   It also shows your streak (the days in a row you've studied) and offers the deck to continue
   with, your starred words, your trouble words and your overall progress.
-- **Decks** lists the 24 decks, from common to advanced words, with how much of each you've
+- **Decks** lists the 25 decks, from common to advanced words, with how much of each you've
   learned. Open one to study it, see its words or reset it.
 - **Cards** come in random order. Tap a card to turn it over, then answer *Knew it* or *Didn't
   know*, or swipe it right or left: a long drag or a quick flick. A card not yet turned over can't be

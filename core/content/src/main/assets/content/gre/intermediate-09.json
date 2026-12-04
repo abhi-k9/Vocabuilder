@@ -1,0 +1,756 @@
+{
+  "level": "intermediate",
+  "number": 9,
+  "words": [
+    {
+      "word": "adjudicate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to settle a dispute by weighing the evidence and issuing a decision",
+          "example": "An independent panel will adjudicate the two schools' competing claims to the grant."
+        }
+      ],
+      "synonyms": [
+        "judge",
+        "arbitrate"
+      ]
+    },
+    {
+      "word": "amplify",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to increase the strength or effect of something",
+          "example": "A small error in the first measurement was amplified each time the estimate was doubled."
+        }
+      ],
+      "synonyms": [
+        "intensify",
+        "magnify"
+      ],
+      "antonyms": [
+        "attenuate"
+      ]
+    },
+    {
+      "word": "annotate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to add notes that explain or comment on a text or image",
+          "example": "The editor annotated the map with the dates when each bridge was built."
+        }
+      ],
+      "synonyms": [
+        "gloss",
+        "comment"
+      ]
+    },
+    {
+      "word": "ascribe",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to explain an outcome by assigning it to a particular cause",
+          "example": "The growers ascribed the larger harvest to a wet spring, until they saw the figures for dry districts."
+        }
+      ],
+      "synonyms": [
+        "attribute",
+        "impute"
+      ]
+    },
+    {
+      "word": "baseline",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a starting measurement against which later changes are judged",
+          "example": "Before the buses changed routes, riders timed their trips for a week to establish a baseline."
+        }
+      ],
+      "synonyms": [
+        "benchmark",
+        "reference point"
+      ]
+    },
+    {
+      "word": "benchmark",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a standard used to judge the performance or quality of something",
+          "example": "The library uses the busiest branch's shelving time as a benchmark for every branch."
+        }
+      ],
+      "synonyms": [
+        "standard",
+        "yardstick"
+      ]
+    },
+    {
+      "word": "buffer",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reduce the impact of a shock or sudden change",
+          "example": "Years of savings buffered the theater against the loss of its largest grant."
+        }
+      ],
+      "synonyms": [
+        "cushion",
+        "soften"
+      ],
+      "antonyms": [
+        "intensify"
+      ]
+    },
+    {
+      "word": "causation",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a relationship in which one event produces a change in another",
+          "example": "The two curves rose together, but the authors needed a controlled trial to establish causation."
+        }
+      ],
+      "synonyms": [
+        "causality"
+      ],
+      "note": "A correlation can suggest a cause worth testing."
+    },
+    {
+      "word": "caveat",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a warning or qualification that limits a claim",
+          "example": "The guide recommends the trail with one caveat. Its only bridge is removed each winter."
+        }
+      ],
+      "synonyms": [
+        "qualification",
+        "proviso"
+      ]
+    },
+    {
+      "word": "coincide",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to occur at the same time or occupy the same position",
+          "example": "The two festivals coincide this year, so the town has hired twice as many buses."
+        }
+      ],
+      "synonyms": [
+        "overlap",
+        "concur"
+      ],
+      "antonyms": [
+        "diverge"
+      ]
+    },
+    {
+      "word": "complement",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to add a quality that makes something more complete or effective",
+          "example": "The oral histories complement the census by explaining why families moved away."
+        }
+      ],
+      "synonyms": [
+        "supplement",
+        "enhance"
+      ],
+      "note": "A compliment expresses praise."
+    },
+    {
+      "word": "confer",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to grant a right, distinction or benefit",
+          "example": "The charter confers voting rights on residents who have lived in the valley for a year."
+        }
+      ],
+      "synonyms": [
+        "bestow",
+        "grant"
+      ],
+      "antonyms": [
+        "withhold"
+      ],
+      "note": "Confer can also mean to consult someone before reaching a decision."
+    },
+    {
+      "word": "consolidate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to combine separate elements into a more unified whole",
+          "example": "The curator consolidated the three card catalogs so that visitors could search every collection at once."
+        }
+      ],
+      "synonyms": [
+        "unify",
+        "merge"
+      ],
+      "antonyms": [
+        "fragment"
+      ]
+    },
+    {
+      "word": "constitute",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to make up a whole or amount to something specified",
+          "example": "The unsigned sketches constitute nearly half of the museum's collection."
+        }
+      ],
+      "synonyms": [
+        "compose",
+        "form"
+      ]
+    },
+    {
+      "word": "contextualize",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to explain something by placing it in the circumstances surrounding it",
+          "example": "To contextualize the rent increase, the reporter compared it with changes in wages and local taxes."
+        }
+      ],
+      "synonyms": [
+        "situate"
+      ]
+    },
+    {
+      "word": "continuum",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a range along which adjacent points differ only slightly",
+          "example": "The soil samples formed a continuum from nearly pure clay to coarse sand."
+        }
+      ],
+      "synonyms": [
+        "spectrum",
+        "range"
+      ]
+    },
+    {
+      "word": "contradict",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to be incompatible with a statement or claim",
+          "example": "The footprints contradict the witness's claim that the path had been empty all morning."
+        }
+      ],
+      "synonyms": [
+        "conflict with",
+        "refute"
+      ],
+      "antonyms": [
+        "confirm"
+      ]
+    },
+    {
+      "word": "converge",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to move toward the same point or result",
+          "example": "Estimates from the three surveys converged as each team interviewed more households."
+        }
+      ],
+      "synonyms": [
+        "meet",
+        "approach"
+      ],
+      "antonyms": [
+        "diverge"
+      ]
+    },
+    {
+      "word": "correlation",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a tendency for two measured quantities to vary together",
+          "example": "The survey found a correlation between home size and energy use even within the same neighborhood."
+        }
+      ],
+      "synonyms": [
+        "association",
+        "relationship"
+      ],
+      "note": "A negative correlation means that higher values of one quantity tend to accompany lower values of the other."
+    },
+    {
+      "word": "counteract",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to act against an effect and reduce its force",
+          "example": "The gardeners used shade cloth to counteract the extra heat reflected from the wall."
+        }
+      ],
+      "synonyms": [
+        "offset",
+        "neutralize"
+      ],
+      "antonyms": [
+        "reinforce"
+      ]
+    },
+    {
+      "word": "counterbalance",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to offset one influence with another of comparable strength",
+          "example": "Savings on fuel counterbalanced the cost of fitting the ferries with new engines."
+        }
+      ],
+      "synonyms": [
+        "offset",
+        "compensate"
+      ]
+    },
+    {
+      "word": "counterexample",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a particular case that shows a general claim can fail",
+          "example": "One island with a native land mammal supplied a counterexample to the claim about all remote islands."
+        }
+      ],
+      "synonyms": [
+        "exception"
+      ]
+    },
+    {
+      "word": "counterfactual",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "describing an imagined alternative to what actually happened",
+          "example": "To assess the bridge's impact, the planners estimated traffic in a counterfactual scenario where it never opened."
+        }
+      ],
+      "synonyms": [
+        "hypothetical"
+      ],
+      "antonyms": [
+        "actual"
+      ]
+    },
+    {
+      "word": "counterpoint",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a contrasting idea or example that helps bring another into focus",
+          "example": "The diary of a kitchen worker provides a counterpoint to the ambassador's account of the banquet."
+        }
+      ],
+      "synonyms": [
+        "contrast",
+        "foil"
+      ]
+    },
+    {
+      "word": "criterion",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a standard used to judge or select something",
+          "example": "Of the four bids, only one met the committee's criterion for wheelchair access."
+        }
+      ],
+      "synonyms": [
+        "standard",
+        "benchmark"
+      ],
+      "note": "The plural is criteria."
+    },
+    {
+      "word": "cumulative",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "increasing as successive additions or effects build on one another",
+          "example": "No single fee looked large, but their cumulative cost exceeded a month's rent."
+        }
+      ],
+      "synonyms": [
+        "aggregate",
+        "combined"
+      ]
+    },
+    {
+      "word": "demarcate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to mark the boundary between areas or categories",
+          "example": "Stone posts demarcate the public path along the edge of the orchard."
+        }
+      ],
+      "synonyms": [
+        "delineate",
+        "delimit"
+      ]
+    },
+    {
+      "word": "denote",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to stand for something or explicitly indicate its meaning",
+          "example": "On this chart a hollow circle denotes a station that closes during winter."
+        }
+      ],
+      "synonyms": [
+        "signify",
+        "indicate"
+      ],
+      "note": "Connote refers to associations a word calls to mind."
+    },
+    {
+      "word": "derive",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to obtain a result or idea from a source or a chain of reasoning",
+          "example": "The astronomer derived the planet's mass from the motion of its moon."
+        }
+      ],
+      "synonyms": [
+        "deduce",
+        "obtain"
+      ]
+    },
+    {
+      "word": "differentiate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to distinguish things by identifying how they differ",
+          "example": "The sound engineer could differentiate the two recordings by the faint hum beneath the speech."
+        }
+      ],
+      "synonyms": [
+        "distinguish",
+        "discriminate"
+      ],
+      "antonyms": [
+        "conflate"
+      ]
+    },
+    {
+      "word": "diverge",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to move apart or become increasingly different",
+          "example": "The sisters' accounts diverge over who first noticed that the letter was missing."
+        }
+      ],
+      "synonyms": [
+        "differ",
+        "separate"
+      ],
+      "antonyms": [
+        "converge"
+      ]
+    },
+    {
+      "word": "entail",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to involve something as a necessary consequence",
+          "example": "Moving the rail stop would entail rebuilding the only road that serves the village."
+        }
+      ],
+      "synonyms": [
+        "necessitate",
+        "require"
+      ]
+    },
+    {
+      "word": "extrapolate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to extend a pattern from observed cases to cases beyond them",
+          "example": "The forecaster hesitated to extrapolate a century of rainfall from five unusually dry years."
+        }
+      ],
+      "synonyms": [
+        "project",
+        "infer"
+      ],
+      "note": "Interpolate means to estimate between known values."
+    },
+    {
+      "word": "generalize",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to draw a broader conclusion from particular cases",
+          "example": "The researchers surveyed farms in three climates before they generalized their findings to the whole region."
+        }
+      ],
+      "synonyms": [
+        "infer",
+        "extrapolate"
+      ]
+    },
+    {
+      "word": "gradient",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the rate or direction in which a quantity changes across a distance",
+          "example": "A row of sensors showed a steep temperature gradient between the kiln door and its back wall."
+        }
+      ],
+      "synonyms": [
+        "slope"
+      ]
+    },
+    {
+      "word": "hypothesize",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to propose an explanation that can be tested against evidence",
+          "example": "The restorers hypothesized that salt had damaged the paint and tested flakes from the wall."
+        }
+      ],
+      "synonyms": [
+        "propose",
+        "conjecture"
+      ]
+    },
+    {
+      "word": "infer",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reach a conclusion from evidence or reasoning",
+          "example": "From the narrow spacing of the rings, the botanist inferred that the tree had grown slowly for several years."
+        }
+      ],
+      "synonyms": [
+        "deduce",
+        "conclude"
+      ],
+      "note": "A speaker can imply something that a listener then infers."
+    },
+    {
+      "word": "interpolate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to estimate an unknown value between known values in a series",
+          "example": "The technician interpolated the noon reading from measurements taken at eleven and one."
+        }
+      ],
+      "synonyms": [
+        "estimate",
+        "approximate"
+      ],
+      "note": "Extrapolate extends an estimate beyond the observed range."
+    },
+    {
+      "word": "magnitude",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the size or extent of a quantity or effect",
+          "example": "Recording the direction of the change was easy, but measuring its magnitude required a finer scale."
+        }
+      ],
+      "synonyms": [
+        "size",
+        "extent"
+      ]
+    },
+    {
+      "word": "offset",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to reduce the effect of one thing by introducing an opposing effect",
+          "example": "Extra ticket sales offset the orchestra's higher travel costs."
+        }
+      ],
+      "synonyms": [
+        "counterbalance",
+        "counteract"
+      ],
+      "antonyms": [
+        "compound"
+      ]
+    },
+    {
+      "word": "outlier",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "an observation markedly different from the others in a group",
+          "example": "One trip took four hours because of a fallen tree, making it an outlier among the usual twenty-minute journeys."
+        }
+      ],
+      "synonyms": [
+        "anomaly",
+        "exception"
+      ]
+    },
+    {
+      "word": "parameter",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a quantity that sets a condition or controls how a model behaves",
+          "example": "Changing the growth parameter in the model doubled the predicted size of the colony."
+        }
+      ],
+      "synonyms": [
+        "factor"
+      ]
+    },
+    {
+      "word": "parity",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "equality in amount, standing or treatment",
+          "example": "The two libraries reached funding parity only after the smaller branch gained a permanent grant."
+        }
+      ],
+      "synonyms": [
+        "equality",
+        "equivalence"
+      ],
+      "antonyms": [
+        "disparity"
+      ]
+    },
+    {
+      "word": "provisional",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "accepted for the time being and open to revision",
+          "example": "The archaeologists published a provisional map while two rooms remained buried."
+        }
+      ],
+      "synonyms": [
+        "tentative",
+        "interim"
+      ],
+      "antonyms": [
+        "definitive"
+      ]
+    },
+    {
+      "word": "proxy",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a substitute measure or representative used when the original is unavailable",
+          "example": "Researchers used the number of lit windows as a proxy for nighttime occupancy."
+        }
+      ],
+      "synonyms": [
+        "substitute",
+        "stand-in"
+      ]
+    },
+    {
+      "word": "quantifiable",
+      "senses": [
+        {
+          "pos": "adjective",
+          "definition": "capable of being measured and expressed as a number",
+          "example": "The shorter queues were a quantifiable benefit because the guards had logged waiting times for years."
+        }
+      ],
+      "synonyms": [
+        "measurable"
+      ],
+      "antonyms": [
+        "immeasurable"
+      ]
+    },
+    {
+      "word": "rationale",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the reasoning that explains a decision or course of action",
+          "example": "The budget listed every purchase, but the council asked for the rationale behind the new vehicles."
+        }
+      ],
+      "synonyms": [
+        "justification",
+        "reasoning"
+      ]
+    },
+    {
+      "word": "replicate",
+      "senses": [
+        {
+          "pos": "verb",
+          "definition": "to repeat a procedure or study in order to check its result",
+          "example": "A second lab replicated the experiment using fresh samples from a different supplier."
+        }
+      ],
+      "synonyms": [
+        "repeat",
+        "reproduce"
+      ]
+    },
+    {
+      "word": "threshold",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "a level that must be reached before a particular effect or response begins",
+          "example": "Once the river crossed the warning threshold, the town closed the lower footbridge."
+        }
+      ],
+      "synonyms": [
+        "limit",
+        "boundary"
+      ]
+    },
+    {
+      "word": "variability",
+      "senses": [
+        {
+          "pos": "noun",
+          "definition": "the extent to which values or conditions differ across observations",
+          "example": "Both machines filled cups to the same average level, but the older one showed much greater variability."
+        }
+      ],
+      "synonyms": [
+        "variation",
+        "fluctuation"
+      ],
+      "antonyms": [
+        "uniformity"
+      ]
+    }
+  ]
+}
