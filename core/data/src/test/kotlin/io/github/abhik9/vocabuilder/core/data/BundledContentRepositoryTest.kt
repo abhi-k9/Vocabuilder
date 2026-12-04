@@ -146,13 +146,21 @@ class BundledContentRepositoryTest {
     }
 
     @Test
-    fun becomesReadyEvenIfAPackIsBroken() = runTest {
-        files["gre/common-01.json"] = "{ not json"
+    fun keepsThePreviousPackAndImportsLaterPacksAfterABadUpdate() = runTest {
         val content = repository(StandardTestDispatcher(testScheduler))
+        content.syncBundledContent()
+        files["index.json"] = """{ "packs": ["gre", "extra"] }"""
+        files["gre/common-01.json"] = "{ not json"
+        files["extra/pack.json"] = """{ "id": "extra", "name": "Extra", "decks": ["common-01"] }"""
+        files["extra/common-01.json"] = deck("laud")
 
-        runCatching { content.syncBundledContent() }
+        val afterRestart = repository(StandardTestDispatcher(testScheduler))
+        afterRestart.syncBundledContent()
 
-        assertTrue(content.isReady.value)
+        assertTrue(afterRestart.isReady.value)
+        assertTrue(log.messages.any { it.startsWith("content: skipped gre,") })
+        val words = RoomWordRepository(database.contentDao()).observeWordSummaries().first()
+        assertEquals(setOf("gre:abate", "gre:wane", "extra:laud"), words.map { it.id }.toSet())
     }
 
     private fun repository(dispatcher: CoroutineDispatcher) = BundledContentRepository(
