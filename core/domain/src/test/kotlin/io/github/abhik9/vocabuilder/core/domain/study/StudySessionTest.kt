@@ -66,6 +66,20 @@ class StudySessionTest {
     }
 
     @Test
+    fun canUndoEveryAnswerAcrossLongShortAndSingleCardQueues() {
+        val sessions = mutableListOf(StudySession(listOf("a", "b", "c", "d", "e", "f", "g")))
+        val answers = listOf(false, true, true, true, true, false, true, true, false, true)
+        answers.forEach { knew -> sessions += sessions.last().answer(knew) }
+        assertTrue(sessions.last().isFinished)
+
+        var current = sessions.last()
+        for (previous in sessions.dropLast(1).asReversed()) {
+            current = current.undo()
+            assertEquals(previous, current)
+        }
+    }
+
+    @Test
     fun undoWithoutAnswersDoesNothing() {
         val session = StudySession(listOf("a"))
         assertEquals(session, session.undo())

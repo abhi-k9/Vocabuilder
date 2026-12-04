@@ -42,13 +42,18 @@ data class StudySession(
             val index = REQUEUE_GAP.coerceAtMost(rest.size)
             rest.take(index) + wordId + rest.drop(index)
         }
-        return StudySession(queue = next, answers = answers + answer.copy(queueBefore = queue))
+        return StudySession(queue = next, answers = answers + answer)
     }
 
     /** Takes back the last answer, putting its card back on top. */
     fun undo(): StudySession {
         val last = answers.lastOrNull() ?: return this
-        return StudySession(queue = last.queueBefore, answers = answers.dropLast(1))
+        // Reverse answer(): a miss is still at its insertion index, even in a one-card queue.
+        // Keeping the answer alone avoids retaining a full queue snapshot for every turn.
+        val restored = queue.toMutableList()
+        if (!last.knew) restored.removeAt(REQUEUE_GAP.coerceAtMost(restored.lastIndex))
+        restored.add(0, last.wordId)
+        return StudySession(queue = restored, answers = answers.dropLast(1))
     }
 
     fun summary(): SessionSummary {
@@ -76,7 +81,6 @@ data class StudySession(
  * @property before the word's progress before the answer, or `null` if it had none.
  * @property after the word's progress after the answer.
  * @property reviewId the id of the saved review.
- * @property queueBefore the session's queue when the card was answered.
  */
 data class SessionAnswer(
     val wordId: String,
@@ -84,7 +88,6 @@ data class SessionAnswer(
     val before: WordProgress?,
     val after: WordProgress,
     val reviewId: Long,
-    val queueBefore: List<String> = emptyList(),
 )
 
 /** How a session went, for the summary at its end. */
