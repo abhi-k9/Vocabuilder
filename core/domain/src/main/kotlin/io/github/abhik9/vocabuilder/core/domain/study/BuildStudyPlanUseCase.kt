@@ -37,11 +37,10 @@ class BuildStudyPlanUseCase @Inject constructor(
             }
 
             StudyMode.DAILY_REVIEW -> {
-                // The most overdue words first, then mixed so cards from one deck don't come in a row.
+                // Select the oldest due dates before applying the limit or shuffling the final session.
                 val due = ordered.filter { it.progress.isDue(today) }
                     .sortedBy { it.progress.dueDay }
                     .take(MAX_DAILY_REVIEWS)
-                    .shuffled(random)
                 // New words come deck by deck. Shuffled, they're picked at random from the deck being
                 // learned, and mixed in with the reviews.
                 val new = ordered.filter { it.progress.isNewToStudy }
