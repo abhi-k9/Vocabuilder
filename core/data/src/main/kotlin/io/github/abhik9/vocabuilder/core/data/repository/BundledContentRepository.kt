@@ -3,6 +3,7 @@ package io.github.abhik9.vocabuilder.core.data.repository
 import io.github.abhik9.vocabuilder.core.common.di.AppDispatcher
 import io.github.abhik9.vocabuilder.core.common.di.Dispatcher
 import io.github.abhik9.vocabuilder.core.common.diagnostics.EventLog
+import io.github.abhik9.vocabuilder.core.content.ContentException
 import io.github.abhik9.vocabuilder.core.content.ContentLoader
 import io.github.abhik9.vocabuilder.core.database.dao.ContentDao
 import io.github.abhik9.vocabuilder.core.database.model.PackEntity
@@ -40,11 +41,11 @@ internal class BundledContentRepository @Inject constructor(
         withContext(ioDispatcher) {
             try {
                 loader.packIds().forEachIndexed { position, packId ->
-                    if (contentDao.fingerprint(packId) == loader.fingerprint(packId)) {
-                        log.record { "content: $packId is up to date" }
-                    } else {
-                        val (words, duration) = measureTimedValue { copyPack(packId, position) }
-                        log.record { "content: copied $packId, $words words in ${duration.inWholeMilliseconds} ms" }
+                    try {
+                        syncPack(packId, position)
+                    } catch (e: ContentException) {
+                        // Decoding finishes before the transaction starts, so the previous copy is still usable.
+                        log.record { "content: skipped $packId, ${e.message}" }
                     }
                 }
             } finally {
@@ -54,7 +55,17 @@ internal class BundledContentRepository @Inject constructor(
         }
     }
 
-    /** Returns the number of words copied. */
+    private suspend fun syncPack(packId: String, position: Int) {
+        // On a fresh install load() already computes the fingerprint as it decodes the files.
+        val installed = contentDao.fingerprint(packId)
+        if (installed != null && installed == loader.fingerprint(packId)) {
+            log.record { "content: $packId is up to date" }
+            return
+        }
+        val (words, duration) = measureTimedValue { copyPack(packId, position) }
+        log.record { "content: copied $packId, $words words in ${duration.inWholeMilliseconds} ms" }
+    }
+
     private suspend fun copyPack(packId: String, position: Int): Int {
         val bundled = loader.load(packId)
         contentDao.replacePack(

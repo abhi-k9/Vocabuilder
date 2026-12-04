@@ -48,6 +48,18 @@ A deck file looks like this:
   to keep their progress.
 - Decks hold up to 60 words, ordered by level, then numbered from 1 within each level.
 
+## Adding a deck
+
+Add the JSON file under its pack and list its file stem in `pack.json` at the end of the
+matching level. The next level follows it in the manifest. Deck IDs use the pack ID and file stem,
+so an insertion can shift the display order while preserving existing deck IDs. Word IDs are
+independent of their deck and position. The content fingerprint covers the manifest and the
+listed deck files in order, so editing either triggers a transactional import on the next launch.
+
+Refresh the related-word dictionary after adding headwords as well as after changing their
+links. A former dictionary entry can become a study word. Remove its entry from `written.json`
+if it had one there, regenerate `wordnet.json`, then run the content tests below.
+
 ## Style
 
 - **Definitions** start in lowercase and have no final period. They don't use the word itself.

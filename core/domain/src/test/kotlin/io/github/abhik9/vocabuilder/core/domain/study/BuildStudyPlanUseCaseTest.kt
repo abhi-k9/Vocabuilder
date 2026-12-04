@@ -82,6 +82,21 @@ class BuildStudyPlanUseCaseTest {
     }
 
     @Test
+    fun unshuffledDailyReviewKeepsDueDateOrderWithDeckOrderForTies() = runTest {
+        settings.set(inOrder.copy(newWordsPerDay = 1))
+        progress.setProgress(
+            studied("vex", stage = 3, dueDay = TODAY.minusDays(2)),
+            studied("wane", stage = 1, dueDay = TODAY),
+            studied("laud", stage = 1, dueDay = TODAY),
+        )
+
+        repeat(8) { seed ->
+            val plan = buildPlan(StudyRequest(StudyMode.DAILY_REVIEW), Random(seed))
+            assertEquals(listOf("gre:vex", "gre:laud", "gre:wane", "gre:abate"), plan.wordIds)
+        }
+    }
+
+    @Test
     fun shuffledDailyReviewPicksNewWordsAtRandomFromTheDeckBeingLearned() = runTest {
         settings.set(UserSettings(newWordsPerDay = 2))
         progress.setProgress(studied("vex", stage = 3, dueDay = TODAY))

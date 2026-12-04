@@ -25,30 +25,37 @@ enum class WordFilter {
 }
 
 /**
- * The words matching [filter] and [query], ignoring case and accents. Words whose headword starts
- * with the query come first, then those containing it, then those whose meaning contains it; each
- * group in alphabetical order.
+ * Searchable view of one repository snapshot. Fold accents and sort once when Room emits new
+ * summaries. Typing or switching filters only scans the sorted entries, so each rank stays alphabetical.
  */
-internal fun searchWords(words: List<WordSummary>, query: String, filter: WordFilter): List<WordSummary> {
-    val filtered = words.filter(filter::matches)
-    val needle = normalize(query.trim())
-    if (needle.isEmpty()) return filtered.sortedBy { normalize(it.headword) }
-    return filtered
-        .mapNotNull { word ->
-            val headword = normalize(word.headword)
-            val rank = when {
-                headword.startsWith(needle) -> 0
-                needle in headword -> 1
-                needle in normalize(word.definition) -> 2
-                else -> return@mapNotNull null
+internal class WordSearchIndex(words: List<WordSummary>) {
+    private class Entry(val word: WordSummary) {
+        val headword = normalize(word.headword)
+        val definition = normalize(word.definition)
+    }
+
+    private val entries = words.map(::Entry).sortedBy { it.headword }
+
+    fun search(query: String, filter: WordFilter): List<WordSummary> {
+        val needle = normalize(query.trim())
+        val prefixes = mutableListOf<WordSummary>()
+        val headwords = mutableListOf<WordSummary>()
+        val meanings = mutableListOf<WordSummary>()
+        for (entry in entries) {
+            if (!filter.matches(entry.word)) continue
+            when {
+                entry.headword.startsWith(needle) -> prefixes.add(entry.word)
+                needle in entry.headword -> headwords.add(entry.word)
+                needle in entry.definition -> meanings.add(entry.word)
             }
-            Triple(rank, headword, word)
         }
-        .sortedWith(compareBy({ it.first }, { it.second }))
-        .map { it.third }
+        prefixes.addAll(headwords)
+        prefixes.addAll(meanings)
+        return prefixes
+    }
 }
 
-internal fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD)
+private fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD)
     .replace(DIACRITICS, "")
     .lowercase()
 

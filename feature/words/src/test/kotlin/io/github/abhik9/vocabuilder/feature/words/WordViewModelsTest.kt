@@ -1,5 +1,6 @@
 package io.github.abhik9.vocabuilder.feature.words
 
+import androidx.lifecycle.SavedStateHandle
 import io.github.abhik9.vocabuilder.core.model.DictionaryEntry
 import io.github.abhik9.vocabuilder.core.model.DictionarySense
 import io.github.abhik9.vocabuilder.core.model.DictionarySource
@@ -15,6 +16,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -43,7 +45,7 @@ class WordViewModelsTest {
     @Test
     fun browserSearchesAndFilters() = runTest {
         words.progressRepository.setProgress(WordProgress("gre:vex", starred = true))
-        val viewModel = WordsViewModel(words)
+        val viewModel = WordsViewModel(words, SavedStateHandle(), StandardTestDispatcher(testScheduler))
         backgroundScope.launch { viewModel.uiState.collect {} }
 
         var state = assertIs<WordsUiState.Success>(viewModel.uiState.first { it is WordsUiState.Success })
@@ -56,6 +58,21 @@ class WordViewModelsTest {
             },
         )
         assertEquals(listOf("vex"), state.words.map { it.headword })
+    }
+
+    @Test
+    fun restoresTheSearchAndFilterWhenTheBrowserIsRecreated() = runTest {
+        val saved = SavedStateHandle()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val first = WordsViewModel(words, saved, dispatcher)
+        first.updateQuery("ABA")
+        first.setFilter(WordFilter.NEW)
+
+        val restored = WordsViewModel(words, saved, dispatcher)
+        assertEquals("ABA", restored.query.value)
+        val state = restored.uiState.first { it is WordsUiState.Success } as WordsUiState.Success
+        assertEquals(WordFilter.NEW, state.filter)
+        assertEquals(listOf("abate"), state.words.map { it.headword })
     }
 
     @Test

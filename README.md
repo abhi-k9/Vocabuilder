@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi-k9/Vocabuilder/actions/workflows/ci.yml)
 
-Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,200 words in 24 decks,
+Vocabuilder helps you learn the vocabulary of the GRE with flashcards: 1,250 words in 25 decks,
 each coming back just as you're about to forget it. It's free, with no ads and no account, and it
 works offline: the app has no Internet access.
 
@@ -14,7 +14,7 @@ It runs on Android 8.0 and newer.
 - **Today** has your daily review: the words due today, plus a few new ones (10 a day by default).
   It also shows your streak (the days in a row you've studied) and offers the deck to continue
   with, your starred words, your trouble words and your overall progress.
-- **Decks** lists the 24 decks, from common to advanced words, with how much of each you've
+- **Decks** lists the 25 decks, from common to advanced words, with how much of each you've
   learned. Open one to study it, see its words or reset it.
 - **Cards** come in random order. Tap a card to turn it over, then answer *Knew it* or *Didn't
   know*, or swipe it right or left: a long drag or a quick flick. A card not yet turned over can't be
@@ -35,7 +35,7 @@ It runs on Android 8.0 and newer.
 - **Words**: search by word or by its main meaning (ignoring case and accents), filter by
   progress or star, and open a word's page: its meanings with examples, synonyms and antonyms (to
   open, or to look up in the dictionary), a note on a look-alike word or a second meaning for some,
-  and when it's due.
+  and when it's due. On an empty search, **Show all words** clears both the search and the filter.
 - **Pronunciation**: the speaker button says a word aloud with your device's text-to-speech (when
   it has an English voice), or turn on *Pronounce automatically* to hear each word when its card
   is turned over.
@@ -43,7 +43,7 @@ It runs on Android 8.0 and newer.
   to review. It's set as an inexact alarm, so it can come a few minutes late while the phone
   sleeps. On Android 13 and newer, turning it on asks for permission to send notifications.
 - **Settings**: the number of new words a day (0 to 50), whether cards show the word or its meaning
-  first, pronouncing automatically, random or alphabetical order, the daily reminder, the theme,
+  first, pronouncing automatically, shuffling, the daily reminder, the theme,
   dynamic color (Android 12 and newer) and resetting all progress.
 
 Progress is included in Android's backup and device-to-device transfer.
@@ -108,7 +108,35 @@ and checks that the Room schema is committed, in one job. To save Actions minute
 main and pull requests, skips changes to docs and scripts, and runs for other branches from the
 Actions tab.
 
-The app is written in Kotlin with Jetpack Compose, Material 3, Hilt, Room and Navigation 3. The
-screens are in the `feature:*` modules, and the scheduler and study logic are plain Kotlin in
-`core:domain`, unit tested on the JVM. The [plan](docs/PLAN.md) lists every module, what's been
-built and what's still to come.
+### Follow a word through the app
+
+1. **Import.** `AppStartup` starts `BundledContentRepository` on process launch.
+   `ContentLoader` reads the pack manifest and its decks. A SHA-256 fingerprint identifies their
+   contents. Room replaces a changed pack in one transaction, including its new fingerprint.
+   The separate progress and review tables use stable word IDs, so an import preserves a
+   learner's history. The splash screen waits for the import check and the first settings value.
+2. **Browse.** `RoomWordRepository` exposes a flow of word summaries. Each row joins the headword,
+   its first sense and the learner's progress. In `feature:words`, `WordsViewModel` builds a
+   sorted search index when that flow emits. A keystroke scans the index for prefixes, headword
+   substrings and definition matches. Opening a word loads its full list of senses.
+3. **Study.** `BuildStudyPlanUseCase` selects eligible word IDs using the current date, mode and
+   preferences. `StudySession` holds their order in memory and moves a missed card back into the
+   queue. `AnswerCardUseCase` asks `Scheduler` for the next due date and saves the progress and
+   review together. Undo removes that review, restores the previous progress and returns the
+   card to the front of the queue.
+4. **Render.** Each feature's route collects its view model's state and passes events from the
+   Compose screen back to the view model. Hilt binds the domain repository interfaces to Room,
+   DataStore and the asset loader. JVM tests use the same interfaces with fakes in `core:testing`.
+
+For a content change, start with the [content guide](docs/CONTENT.md). For a scheduling change,
+start in [core:domain](core/domain) and its matching tests. The original [product plan](docs/PLAN.md)
+records the design decisions.
+
+### Release
+
+Push a tag such as `v1.5.0` on the tested commit, or run the Release workflow with a version.
+The workflow sets the app version from the tag or input, signs the APK with the repository's
+release keystore, and publishes the APK, SHA-256 checksum and R8 mapping. Local release builds
+use the debug key by default. The signing action writes the optional root `keystore.properties`
+file used by Gradle. See the [release workflow](.github/workflows/release.yml) and
+[signing action](.github/actions/release-signing/action.yml).
