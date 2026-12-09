@@ -38,6 +38,7 @@ internal class AlarmReminderScheduler @Inject constructor(
         alarmManager.cancel(alarm())
     }
 
+    // Schedule and cancel must build the same PendingIntent so changing the time replaces the previous alarm.
     private fun alarm(): PendingIntent = PendingIntent.getBroadcast(
         context,
         0,

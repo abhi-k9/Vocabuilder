@@ -26,6 +26,10 @@ sealed interface WordsUiState {
     ) : WordsUiState
 }
 
+/**
+ * Keeps the query and filter in the navigation entry's saved state. Rebuild the index when the repository
+ * emits a word list. Changes to the controls reuse that index on the injected background dispatcher.
+ */
 @HiltViewModel
 class WordsViewModel @Inject constructor(
     wordRepository: WordRepository,

@@ -23,7 +23,7 @@ class MainActivityViewModel @Inject constructor(
     settingsRepository: UserSettingsRepository,
     contentRepository: ContentRepository,
 ) : ViewModel() {
-    /** Loading until the settings are read and the words are in the database. */
+    /** Release the splash screen once settings arrive and the import check finishes, even if a pack was skipped. */
     val uiState: StateFlow<MainActivityUiState> =
         combine(settingsRepository.settings, contentRepository.isReady) { settings, contentReady ->
             if (contentReady) MainActivityUiState.Success(settings) else MainActivityUiState.Loading

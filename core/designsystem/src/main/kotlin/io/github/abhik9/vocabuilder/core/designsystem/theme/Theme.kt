@@ -37,6 +37,7 @@ fun VocabuilderTheme(
 
         else -> LightColors
     }
+    // Wallpaper colors apply to Material surfaces. Mastery and answer colors keep their study meanings in both themes.
     CompositionLocalProvider(
         LocalMasteryColors provides if (darkTheme) DarkMasteryColors else LightMasteryColors,
         LocalAnswerColors provides if (darkTheme) DarkAnswerColors else LightAnswerColors,

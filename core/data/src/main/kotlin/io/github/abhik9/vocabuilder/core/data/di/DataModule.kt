@@ -25,6 +25,10 @@ import io.github.abhik9.vocabuilder.core.domain.repository.ProgressRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.UserSettingsRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 
+/**
+ * Connects the domain repository interfaces to Android storage. The same ContentLoader reads pack files
+ * for Room import and dictionary files for related-word lookups.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 internal abstract class DataModule {

@@ -64,6 +64,7 @@ fun VocabuilderApp(eventLog: EventLog = EventLog.NONE) {
         NavDisplay(
             backStack = backStack,
             onBack = { navigator.goBack() },
+            // Each back-stack entry owns its saveable Compose state and view models while it remains on the stack.
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),

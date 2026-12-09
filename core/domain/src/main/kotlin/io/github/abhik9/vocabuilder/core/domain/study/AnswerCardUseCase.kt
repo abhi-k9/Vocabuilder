@@ -51,8 +51,9 @@ class UndoAnswerUseCase @Inject constructor(
 }
 
 /**
- * Marks the current card's word as already known, so it leaves the session and future ones. Returns
- * an answer that [UndoAnswerUseCase] can take back like any other.
+ * Marks the word as known and returns a successful session answer so the card leaves the queue.
+ * This changes eligibility for scheduled reviews without adding a review to history. Undo can
+ * restore the prior progress using the snapshot in the returned answer.
  */
 class MarkKnownUseCase @Inject constructor(
     private val progressRepository: ProgressRepository,

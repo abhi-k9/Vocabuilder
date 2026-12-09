@@ -19,6 +19,7 @@ internal class RoomProgressRepository @Inject constructor(
 ) : ProgressRepository {
     override suspend fun getProgress(wordId: String): WordProgress? = progressDao.get(wordId)?.asExternalModel()
 
+    // Room assigns the review ID in the same transaction that saves progress. Undo needs that exact ID.
     override suspend fun recordAnswer(progress: WordProgress, review: Review): Long =
         progressDao.recordAnswer(progress.asEntity(), review.copy(id = 0).asEntity())
 

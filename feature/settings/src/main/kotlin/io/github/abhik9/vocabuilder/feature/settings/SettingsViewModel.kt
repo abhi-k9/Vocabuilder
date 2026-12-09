@@ -58,6 +58,7 @@ class SettingsViewModel @Inject constructor(
     /** A dated default name for the diagnostics file, e.g. "vocabuilder-diagnostics-2026-10-10.txt". */
     val suggestedDiagnosticsFileName: String get() = "vocabuilder-diagnostics-${LocalDate.now(clock)}.txt"
 
+    // A snackbar reports the outcome once. Persistent preferences are exposed separately through settings.
     private val _events = Channel<SettingsEvent>(Channel.BUFFERED)
     val events: Flow<SettingsEvent> = _events.receiveAsFlow()
 

@@ -110,6 +110,11 @@ data class StudyTitle(
     val isPractice: Boolean,
 )
 
+/**
+ * Owns the queue and flip or quiz state for one navigation entry. Each answer goes through the domain
+ * use case before the queue advances. Leaving the entry discards the queue, while saved reviews
+ * and due dates remain available to the next session.
+ */
 @HiltViewModel(assistedFactory = StudyViewModel.Factory::class)
 class StudyViewModel @AssistedInject constructor(
     @Assisted private val request: StudyRequest,
@@ -188,6 +193,7 @@ class StudyViewModel @AssistedInject constructor(
                     word = word,
                     cardIndex = cardIndex,
                     quiz = if (request.quiz) {
+                        // Rebuilding UI state after a star or settings change must keep the same choice at each index.
                         QuizCard(
                             choices = QuizChoices.of(word, quizPool, Random(quizSeed + cardIndex)),
                             chosen = chosen?.takeIf { it.first == cardIndex }?.second,

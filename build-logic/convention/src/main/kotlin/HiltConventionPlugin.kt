@@ -4,6 +4,10 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.dependencies
 
+/**
+ * Runs Hilt's compiler through KSP in JVM and Android modules. Domain code uses Hilt core on the JVM,
+ * while Android modules also apply the Android plugin for framework entry points.
+ */
 abstract class HiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

@@ -13,7 +13,7 @@ import java.time.LocalDate
  * @property reviewCount answers given for the word, right or wrong.
  * @property lapseCount answers of "didn't know".
  * @property starred marked by the learner to study again.
- * @property alreadyKnown marked by the learner as known, so it's left out of study sessions.
+ * @property alreadyKnown excluded from scheduled reviews and deck study. Starred practice can still include it.
  */
 data class WordProgress(
     val wordId: String,

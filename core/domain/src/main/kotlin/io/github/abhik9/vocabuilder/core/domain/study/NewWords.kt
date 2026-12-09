@@ -7,6 +7,6 @@ import java.time.LocalDate
 /** Never studied, nor marked as known: a word the daily review can bring in. */
 internal val WordProgress.isNewToStudy: Boolean get() = isNew && !alreadyKnown
 
-/** How many new words the daily review can still bring in today: the day's allowance, less those it brought in. */
+/** The first recorded review in any study mode counts toward that day's allowance. Later reviews keep that date. */
 internal fun newWordsAllowedToday(words: List<WordSummary>, newWordsPerDay: Int, today: LocalDate): Int =
     (newWordsPerDay - words.count { it.progress.introducedDay == today }).coerceAtLeast(0)

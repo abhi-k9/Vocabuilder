@@ -13,8 +13,8 @@ import kotlinx.coroutines.launch
 
 /**
  * Receives the reminder's alarm, and the system's restarts and changes of clock, after which the alarm is set again.
- * Its dependencies come from an entry point: Hilt can't inject a receiver written in Kotlin that overrides
- * onReceive().
+ * Looks up process-scoped dependencies through the application and finishes the pending broadcast
+ * after the asynchronous reminder work completes.
  */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

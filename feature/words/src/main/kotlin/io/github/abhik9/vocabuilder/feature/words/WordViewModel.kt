@@ -46,6 +46,7 @@ data class LookedUpWord(
     val entry: DictionaryEntry?,
 )
 
+/** Resolves related headwords to study-word IDs for navigation. Other links open a dictionary sheet on this page. */
 @HiltViewModel(assistedFactory = WordViewModel.Factory::class)
 class WordViewModel @AssistedInject constructor(
     @Assisted private val wordId: String,

@@ -51,6 +51,10 @@ class ContentLoader(private val files: ContentFiles) {
         return digest.hex()
     }
 
+    /**
+     * Decodes one complete pack before the repository starts its database transaction.
+     * Hash the manifest first, then each deck in manifest order, to match [fingerprint].
+     */
     fun load(packId: String): BundledPack {
         val digest = MessageDigest.getInstance("SHA-256")
         fun readTracked(path: String): String = readFile(path).also { digest.update(it.toByteArray()) }

@@ -30,8 +30,8 @@ It runs on Android 8.0 and newer.
   studied each one. Tap a word to open its meaning.
 - **Synonyms and antonyms** on a card's back can be tapped to see their meanings and hear them:
   their own when they're words of the app, or else the dictionary's.
-- **I know this** takes a word you already know out of study (its page can bring it back); a
-  **star** marks a word to study with the other starred ones.
+- **I know this** skips a word in daily and deck reviews. Its page can bring it back into rotation.
+  A **star** includes the word in starred practice, even if you have marked it as known.
 - **Words**: search by word or by its main meaning (ignoring case and accents), filter by
   progress or star, and open a word's page: its meanings with examples, synonyms and antonyms (to
   open, or to look up in the dictionary), a note on a look-alike word or a second meaning for some,
@@ -93,24 +93,66 @@ crash the same way.
 
 ## Development
 
-Requirements: JDK 21 or newer, and the Android SDK (Android Studio sets this up for you).
+### First run
+
+1. Clone this repository and open its root folder in Android Studio. Select JDK 21 as the Gradle
+   JDK to match CI. In SDK Manager install Android SDK Platform 37, then sync the project.
+   The Gradle wrapper supplies the project's Gradle version.
+2. Select the `app` run configuration and an emulator or device running Android 8.0 (API 26)
+   or newer. Click **Run**. From a terminal at the repository root, `./gradlew :app:assembleDebug`
+   builds the APK and `./gradlew :app:installDebug` installs it on a connected device.
+   On Windows use `gradlew.bat`. The debug app has its own application ID and progress database.
+3. Launch the app and open **Words**. Search for **abate**, open it, and star it. Return to
+   **Words**, clear the query, and select **Starred**. Seeing the word there exercises the
+   bundled import, a saved progress change, and the list observing that change.
+
+### Where to make a change
+
+| If you're working on | Start here | A test to read |
+| --- | --- | --- |
+| Card intervals or today's review queue | [Study rules](core/domain/src/main/kotlin/io/github/abhik9/vocabuilder/core/domain/study/BuildStudyPlanUseCase.kt) and [scheduler](core/domain/src/main/kotlin/io/github/abhik9/vocabuilder/core/domain/study/Scheduler.kt) in `core:domain` | [SchedulerTest](core/domain/src/test/kotlin/io/github/abhik9/vocabuilder/core/domain/study/SchedulerTest.kt) |
+| Search ranking or filtering | [WordSearchIndex](feature/words/src/main/kotlin/io/github/abhik9/vocabuilder/feature/words/WordSearch.kt) in `feature:words` | [WordSearchTest](feature/words/src/test/kotlin/io/github/abhik9/vocabuilder/feature/words/WordSearchTest.kt) |
+| Vocabulary or related-word definitions | [Content guide](docs/CONTENT.md) and [asset loader](core/content/src/main/kotlin/io/github/abhik9/vocabuilder/core/content/ContentLoader.kt) | [BundledContentTest](core/content/src/test/kotlin/io/github/abhik9/vocabuilder/core/content/BundledContentTest.kt) |
+| Saving an answer or undoing it | [AnswerCardUseCase](core/domain/src/main/kotlin/io/github/abhik9/vocabuilder/core/domain/study/AnswerCardUseCase.kt) and [ProgressDao](core/database/src/main/kotlin/io/github/abhik9/vocabuilder/core/database/dao/ProgressDao.kt) | [ProgressDaoTest](core/database/src/test/kotlin/io/github/abhik9/vocabuilder/core/database/ProgressDaoTest.kt) |
+| How the UI handles a card flip, answer or undo | [StudyScreen](feature/study/src/main/kotlin/io/github/abhik9/vocabuilder/feature/study/StudyScreen.kt) and [StudyViewModel](feature/study/src/main/kotlin/io/github/abhik9/vocabuilder/feature/study/StudyViewModel.kt) | [StudyViewModelTest](feature/study/src/test/kotlin/io/github/abhik9/vocabuilder/feature/study/StudyViewModelTest.kt) |
+
+Feature screens live in `feature/*`. Each feature's `navigation` package connects its route
+to the app's back stack. For example, follow a tap from the word list through
+[WordsEntries](feature/words/src/main/kotlin/io/github/abhik9/vocabuilder/feature/words/navigation/WordsEntries.kt) to the detail route in [WordScreen](feature/words/src/main/kotlin/io/github/abhik9/vocabuilder/feature/words/WordScreen.kt).
+Look in [core/ui](core/ui) for components shared by screens and in
+[core/designsystem](core/designsystem) for their theme, colors and typography.
+
+Module build files apply convention plugins. For shared SDK levels, Kotlin settings or test
+configuration, start in [build-logic](build-logic/convention/src/main/kotlin).
+Dependency and plugin versions live in the [version catalog](gradle/libs.versions.toml).
+
+### Run checks
+
+From the repository root, run the task for the layer you changed. These tests run on the JVM.
 
 ```bash
-./gradlew installDebug       # build and install on a device
-./gradlew spotlessApply      # format the code
-./gradlew :core:common:test :core:model:test :core:domain:test testDebugUnitTest
-./gradlew :app:lintDebug     # Android Lint
+./gradlew :core:domain:test                 # study rules, including scheduling and undo
+./gradlew :core:content:testDebugUnitTest   # packaged decks and related-word lookups
+./gradlew :feature:words:testDebugUnitTest  # word search and screen state
 ```
 
-Debug builds have the application ID suffix `.debug`, so they can be installed next to a release.
-[CI](.github/workflows/ci.yml) runs the formatting check, unit tests, lint and a release build,
-and checks that the Room schema is committed, in one job. To save Actions minutes it runs only for
-main and pull requests, skips changes to docs and scripts, and runs for other branches from the
-Actions tab.
+For tests that need a particular date or saved progress, use the fixed clock in
+[TestData](core/testing/src/main/kotlin/io/github/abhik9/vocabuilder/core/testing/TestData.kt) and the [in-memory repositories](core/testing/src/main/kotlin/io/github/abhik9/vocabuilder/core/testing/repository).
+Room DAO tests use an in-memory database under Robolectric.
+
+```bash
+./gradlew spotlessCheck  # use spotlessApply to apply formatting
+./gradlew :core:common:test :core:model:test :core:domain:test testDebugUnitTest
+./gradlew :app:lintDebug assembleRelease
+```
+
+[CI](.github/workflows/ci.yml) runs these checks on pull requests and on `main` for changes that
+affect the build. It also checks the exported Room schema against the committed version.
 
 ### Follow a word through the app
 
-1. **Import.** `AppStartup` starts `BundledContentRepository` on process launch.
+1. **Import.** [AppStartup](app/src/main/kotlin/io/github/abhik9/vocabuilder/AppStartup.kt) starts
+   [BundledContentRepository](core/data/src/main/kotlin/io/github/abhik9/vocabuilder/core/data/repository/BundledContentRepository.kt) on process launch.
    `ContentLoader` reads the pack manifest and its decks. A SHA-256 fingerprint identifies their
    contents. Room replaces a changed pack in one transaction, including its new fingerprint.
    The separate progress and review tables use stable word IDs, so an import preserves a

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
+/** Maps Room rows to domain words. List screens observe summaries so they can skip fetching secondary senses. */
 internal class RoomWordRepository @Inject constructor(
     private val contentDao: ContentDao,
 ) : WordRepository {
@@ -33,6 +34,7 @@ internal class RoomWordRepository @Inject constructor(
         val byId = ids.distinct().chunked(MAX_QUERY_PARAMETERS)
             .flatMap { chunk -> contentDao.getWords(chunk) }
             .associate { it.word.id to it.asExternalModel() }
+        // SQL IN queries have no inherent order. Rebuild the caller's sequence, including repeated IDs.
         return ids.mapNotNull { byId[it] }
     }
 
