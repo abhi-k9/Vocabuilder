@@ -12,7 +12,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** Work started with the process. */
+/**
+ * Starts content import and reminder observation in the application scope so both survive activity recreation.
+ * MainActivityViewModel observes the import's readiness flag to decide when to show the first screen.
+ */
 class AppStartup @Inject constructor(
     @param:ApplicationScope private val applicationScope: CoroutineScope,
     private val contentRepository: ContentRepository,

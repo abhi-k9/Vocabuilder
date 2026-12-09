@@ -29,6 +29,7 @@ sealed interface DeckUiState {
     ) : DeckUiState
 }
 
+/** Scopes the word list and reset action to the deck ID supplied by the navigation entry. */
 @HiltViewModel(assistedFactory = DeckViewModel.Factory::class)
 class DeckViewModel @AssistedInject constructor(
     @Assisted private val deckId: String,

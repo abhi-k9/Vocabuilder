@@ -204,6 +204,11 @@ def clean_example(example):
 
 
 def choose_senses(wordnet, word, listed_by):
+    """Select meanings for a related word using the pack words that link to it as context.
+
+    Multiple WordNet entries may yield the same definition. Keep each definition once and attach
+    an example only when it uses the requested word or a recognized form of it.
+    """
     candidates = []  # (relevance, rank within its entry, synset id)
     for entry_id in wordnet.lemma_entries(word):
         for rank, sense_id in enumerate(wordnet.entries[entry_id][1]):

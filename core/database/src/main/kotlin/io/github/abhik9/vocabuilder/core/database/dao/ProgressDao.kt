@@ -53,6 +53,7 @@ interface ProgressDao {
         upsert((get(wordId) ?: ProgressEntity(wordId)).copy(alreadyKnown = alreadyKnown))
     }
 
+    /** Clear both the scheduling state and the answer history for words currently in this deck. */
     @Transaction
     suspend fun resetDeck(deckId: String) {
         deleteDeckReviews(deckId)

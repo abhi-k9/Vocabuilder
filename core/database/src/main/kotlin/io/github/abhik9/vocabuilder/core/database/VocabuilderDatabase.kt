@@ -14,7 +14,7 @@ import io.github.abhik9.vocabuilder.core.database.model.WordEntity
 import io.github.abhik9.vocabuilder.core.database.util.Converters
 
 /**
- * The app's single database. When changing the schema, bump [version] and add an
+ * The app's single database. When changing the schema, increment the database version and add an
  * [androidx.room.AutoMigration] (or a manual migration) so learners keep their progress.
  */
 @Database(

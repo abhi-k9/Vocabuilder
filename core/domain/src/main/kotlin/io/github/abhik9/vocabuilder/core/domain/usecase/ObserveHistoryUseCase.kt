@@ -34,6 +34,10 @@ class ObserveHistoryUseCase @Inject constructor(
     }
 }
 
+/**
+ * Daily counts and streaks use individual answers grouped in the learner's time zone. Recent words
+ * use each word's latest review timestamp, so answering a word twice still gives it one list entry.
+ */
 internal fun history(answers: List<Answer>, words: List<WordSummary>, today: LocalDate, zone: ZoneId): History {
     val byDay = answers.groupBy { it.day(zone) }
     val recentDays = (History.RECENT_DAYS - 1 downTo 0).map { daysAgo ->

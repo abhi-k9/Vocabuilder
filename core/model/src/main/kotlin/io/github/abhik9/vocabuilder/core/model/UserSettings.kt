@@ -11,7 +11,7 @@ data class UserSettings(
     val cardFront: CardFront = CardFront.WORD,
     /** Say the word aloud when the card is turned over. */
     val autoPronounce: Boolean = false,
-    /** Show cards in random order, rather than in their deck's order, which is alphabetical. */
+    /** Shuffle the selected cards. With shuffle off, each study mode keeps its own priority order. */
     val shuffleCards: Boolean = true,
     /** Notify the learner each day at [reminderTime], when there's something to study. */
     val reminderEnabled: Boolean = false,

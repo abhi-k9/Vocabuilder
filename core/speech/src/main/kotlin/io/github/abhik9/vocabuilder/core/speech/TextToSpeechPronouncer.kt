@@ -54,6 +54,7 @@ internal class TextToSpeechPronouncer @Inject constructor(
     override fun speak(text: String) {
         val tts = engine
         if (tts == null || !isReady) {
+            // Keep only the latest request, matching QUEUE_FLUSH once the engine is ready.
             pendingText = text
             return
         }

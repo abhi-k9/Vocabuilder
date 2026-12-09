@@ -10,6 +10,7 @@ import io.github.abhik9.vocabuilder.core.navigation.StudyNavKey
 import io.github.abhik9.vocabuilder.feature.study.StudyRoute
 import io.github.abhik9.vocabuilder.feature.study.StudyViewModel
 
+/** Builds the request from the saved navigation key. Practice and next-deck actions replace the finished session. */
 fun EntryProviderScope<NavKey>.studyEntry(navigator: Navigator) {
     entry<StudyNavKey> { key ->
         StudyRoute(

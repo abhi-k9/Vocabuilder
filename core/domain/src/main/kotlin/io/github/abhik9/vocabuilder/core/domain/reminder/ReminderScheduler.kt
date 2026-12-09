@@ -12,8 +12,8 @@ interface ReminderScheduler {
 }
 
 /**
- * When a reminder at [time] of day next comes after [now]: today if it's still to come, else tomorrow. On a day
- * the clocks go forward past [time], it comes just after the change.
+ * Returns today's occurrence of [time] if it is still ahead of [now], or tomorrow's otherwise.
+ * ZonedDateTime shifts a time in a daylight-saving gap forward by the length of the gap.
  */
 fun nextReminderAt(now: ZonedDateTime, time: LocalTime): ZonedDateTime {
     val today = ZonedDateTime.of(now.toLocalDate(), time, now.zone)

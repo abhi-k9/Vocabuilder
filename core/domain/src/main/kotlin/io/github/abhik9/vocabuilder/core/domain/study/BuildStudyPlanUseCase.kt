@@ -49,6 +49,7 @@ class BuildStudyPlanUseCase @Inject constructor(
                 (due + new).maybeShuffled(settings.shuffleCards, random)
             }
 
+            // Starring is an explicit request to practice, even for a word already marked as known.
             StudyMode.STARRED -> ordered.filter { it.progress.starred }.maybeShuffled(settings.shuffleCards, random)
 
             // The most missed first, so the worst ones make the cut.

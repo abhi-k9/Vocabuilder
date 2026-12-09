@@ -45,7 +45,10 @@ class FakeWordRepository private constructor(
     }
 
     companion object {
-        /** A word repository and the progress repository behind it, sharing the same words. */
+        /**
+         * Pass the returned fake's [FakeWordRepository.progressRepository] to any use case that records answers.
+         * Sharing it lets subscribed screens see the write through the word and summary flows.
+         */
         fun withProgress(words: List<Word> = TestData.words): FakeWordRepository {
             val progress =
                 FakeProgressRepository { deckId -> words.filter { it.deckId == deckId }.map { it.id }.toSet() }

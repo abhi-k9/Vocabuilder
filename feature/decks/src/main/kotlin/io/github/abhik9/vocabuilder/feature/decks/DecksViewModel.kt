@@ -44,6 +44,7 @@ class DecksViewModel @Inject constructor(
         }.stateIn(viewModelScope, WhileUiSubscribed, DecksUiState.Loading)
 }
 
+/** Keeps the supplied pack and deck order when grouping by level. Only packs with deck overviews are shown. */
 internal fun packSections(packs: List<Pack>, overviews: List<DeckOverview>): List<PackSection> {
     val byPack = overviews.groupBy { it.deck.packId }
     return packs.mapNotNull { pack ->

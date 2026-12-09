@@ -34,6 +34,7 @@ fun Word.asEntity(packId: String) = WordEntity(
     note = note,
 )
 
+/** Store the asset order explicitly so a Room relation can restore the primary sense at index zero. */
 fun Word.senseEntities() = senses.mapIndexed { index, sense ->
     SenseEntity(
         wordId = id,
@@ -46,6 +47,7 @@ fun Word.senseEntities() = senses.mapIndexed { index, sense ->
 
 fun PopulatedWord.asExternalModel() = word.asExternalModel(senses)
 
+/** A word can appear in a newly imported deck before the learner has a progress row for it. */
 fun PopulatedWordWithProgress.asExternalModel() = WordWithProgress(
     word = word.asExternalModel(senses),
     progress = progress?.asExternalModel() ?: WordProgress(word.id),

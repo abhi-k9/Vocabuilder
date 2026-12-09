@@ -32,6 +32,8 @@ interface ContentDao {
     )
     fun observeDecks(): Flow<List<DeckEntity>>
 
+    // One row per word for lists and study planning. Sense zero supplies its main meaning.
+    // The left join keeps new words visible before the learner has studied or starred them.
     @Query(
         """
         SELECT words.id, words.deckId, words.headword, words.position,

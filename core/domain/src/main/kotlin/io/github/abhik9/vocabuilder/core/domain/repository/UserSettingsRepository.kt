@@ -6,6 +6,7 @@ import io.github.abhik9.vocabuilder.core.model.UserSettings
 import java.time.LocalTime
 import kotlinx.coroutines.flow.Flow
 
+/** Preferences for study, display and reminders. Screens observe [settings] for persisted changes. */
 interface UserSettingsRepository {
     val settings: Flow<UserSettings>
 

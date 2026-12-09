@@ -67,7 +67,7 @@ internal fun HistoryRoute(
     HistoryScreen(uiState, onBack, onOpenWord, onStudyTrouble)
 }
 
-/** The learner's streak, their answers of the last four weeks and the words they miss most. */
+/** Shows recently studied words, streaks, four weeks of answers, and the words missed most often. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HistoryScreen(
