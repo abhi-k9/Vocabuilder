@@ -18,8 +18,8 @@ It runs on Android 8.0 and newer.
   learned. Open one to study it, see its words or reset it.
 - **Cards** come in random order. Tap a card to turn it over, then answer *Knew it* or *Didn't
   know*, or swipe it right or left: a long drag or a quick flick. A card not yet turned over can't be
-  swiped. A missed card comes back a few cards later, and the last answer can be undone. A session
-  ends with a summary.
+  swiped. A missed card comes back a few cards later. **Undo last answer** brings a card back,
+  including the final card while the session summary is open.
 - **Quiz**: the daily review and each deck can be studied as a quiz instead, picking the word's
   meaning among four. A right pick counts as *Knew it*, a wrong one as *Didn't know*.
 - **Trouble words** are the words you've missed at least twice and not yet mastered. Today offers
@@ -35,7 +35,7 @@ It runs on Android 8.0 and newer.
 - **Words**: search by word or by its main meaning (ignoring case and accents), filter by
   progress or star, and open a word's page: its meanings with examples, synonyms and antonyms (to
   open, or to look up in the dictionary), a note on a look-alike word or a second meaning for some,
-  and when it's due. On an empty search, **Show all words** clears both the search and the filter.
+  and its review date. Overdue words show their original due date. On an empty search, **Show all words** clears both the search and the filter.
 - **Pronunciation**: the speaker button says a word aloud with your device's text-to-speech (when
   it has an English voice), or turn on *Pronounce automatically* to hear each word when its card
   is turned over.

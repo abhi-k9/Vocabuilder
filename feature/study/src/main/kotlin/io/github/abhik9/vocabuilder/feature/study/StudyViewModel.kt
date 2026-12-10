@@ -175,9 +175,10 @@ class StudyViewModel @AssistedInject constructor(
     // Choice order belongs to a turn. Emit it with the session so taps, stars and settings
     // changes can update the screen without resampling the vocabulary pool.
     private val turns = session.map { current ->
-        val wordId = current?.currentWordId
-        val choices = if (request.quiz && current != null && wordId != null) {
-            QuizChoices.of(words.getValue(wordId), quizPool, Random(quizSeed + current.answers.size))
+        val choices = if (request.quiz && current != null) {
+            current.currentWordId?.let { id ->
+                QuizChoices.of(words.getValue(id), quizPool, Random(quizSeed + current.answers.size))
+            }
         } else {
             null
         }
@@ -204,7 +205,9 @@ class StudyViewModel @AssistedInject constructor(
                 StudyUiState.Studying(
                     word = word,
                     cardIndex = cardIndex,
-                    quiz = choices?.let { QuizCard(it, chosen?.takeIf { pick -> pick.first == cardIndex }?.second) },
+                    quiz = choices?.let {
+                        QuizCard(choices = it, chosen = chosen?.takeIf { pick -> pick.first == cardIndex }?.second)
+                    },
                     isFlipped = flipped,
                     cardFront = settings.cardFront,
                     doneCount = session.doneCount,

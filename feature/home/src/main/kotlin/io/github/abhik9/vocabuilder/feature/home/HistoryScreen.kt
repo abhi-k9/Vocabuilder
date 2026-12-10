@@ -183,10 +183,9 @@ private fun RecentDaysCard(history: History) {
     val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
     HomeCard {
         Text(stringResource(R.string.feature_home_recent_weeks), style = MaterialTheme.typography.titleLarge)
-        val day = selected
         Text(
-            text = if (day != null) {
-                day.description(dateFormat)
+            text = if (selected != null) {
+                selected.description(dateFormat)
             } else {
                 recentSummary(history.recentAnswers, history.recentKnew)
             },
