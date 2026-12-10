@@ -122,6 +122,24 @@ class StudyViewModelTest {
     }
 
     @Test
+    fun undoFromTheSummaryRestoresTheFinalCardAndRemovesOnlyItsReview() = runTest {
+        val viewModel = viewModel(StudyRequest(StudyMode.DECK, TestData.advancedDeck.id))
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.state()
+        viewModel.answer(knew = true)
+        viewModel.answer(knew = true)
+        assertIs<StudyUiState.Finished>(viewModel.uiState.value)
+
+        viewModel.undo()
+
+        val restored = assertIs<StudyUiState.Studying>(viewModel.uiState.value)
+        assertEquals("vex", restored.word.headword)
+        assertEquals(1, restored.doneCount)
+        assertEquals("gre:pique", progress.reviews.value.single().wordId)
+        assertNull(progress.getProgress("gre:vex"))
+    }
+
+    @Test
     fun undoBringsBackTheLastCardAndItsProgress() = runTest {
         val viewModel = viewModel(StudyRequest(StudyMode.DECK, TestData.advancedDeck.id))
         backgroundScope.launch { viewModel.uiState.collect {} }

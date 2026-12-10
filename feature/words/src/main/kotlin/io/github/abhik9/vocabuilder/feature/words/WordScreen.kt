@@ -318,10 +318,10 @@ private fun WordProgress.statusText(today: LocalDate): String {
 
         isNew || due == null -> stringResource(R.string.feature_words_status_new)
 
-        !due.isAfter(today) -> stringResource(R.string.feature_words_status_due_today)
+        due == today -> stringResource(R.string.feature_words_status_due_today)
 
         else -> stringResource(
-            R.string.feature_words_status_due,
+            if (due.isBefore(today)) R.string.feature_words_status_overdue else R.string.feature_words_status_due,
             due.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
         )
     }

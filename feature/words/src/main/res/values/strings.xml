@@ -19,8 +19,9 @@
     <string name="feature_words_antonyms">Antonyms</string>
     <string name="feature_words_progress">Your progress</string>
     <string name="feature_words_status_new">You haven\'t studied this word yet.</string>
-    <string name="feature_words_status_known">You marked this word as known, so it\'s left out of study sessions.</string>
+    <string name="feature_words_status_known">Marked as known. Skipped in daily reviews and deck sessions.</string>
     <string name="feature_words_status_due_today">Due for review today.</string>
+    <string name="feature_words_status_overdue">Overdue since %1$s.</string>
     <string name="feature_words_status_due">Next review on %1$s.</string>
     <plurals name="feature_words_answered">
         <item quantity="one">Answered %d time</item>

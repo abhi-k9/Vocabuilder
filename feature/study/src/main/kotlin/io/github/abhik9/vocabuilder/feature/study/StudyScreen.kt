@@ -191,6 +191,7 @@ internal fun StudyScreen(
                     title = title,
                     nextDeck = uiState.nextDeck,
                     onNextDeck = onNextDeck,
+                    onUndo = onUndo,
                     onDone = onClose,
                 )
             }
@@ -307,6 +308,7 @@ private fun StudyingContent(
 private fun EmptySession(title: StudyTitle, onPractice: () -> Unit, onDone: () -> Unit) {
     val canPractice = title.mode == StudyMode.DECK && !title.isPractice
     EmptyState(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
         emoji = when (title.mode) {
             StudyMode.STARRED -> "⭐"
             StudyMode.TROUBLE -> "💪"
@@ -340,6 +342,7 @@ private fun FinishedContent(
     title: StudyTitle,
     nextDeck: Deck?,
     onNextDeck: (Deck) -> Unit,
+    onUndo: () -> Unit,
     onDone: () -> Unit,
 ) {
     Column(
@@ -373,6 +376,7 @@ private fun FinishedContent(
             StatTile(summary.missed, stringResource(R.string.feature_study_stat_missed), Modifier.weight(1f))
             StatTile(summary.newlyMastered, stringResource(R.string.feature_study_stat_mastered), Modifier.weight(1f))
         }
+        TextButton(onClick = onUndo) { Text(stringResource(R.string.feature_study_undo)) }
         nextDeck?.let { deck ->
             Button(onClick = { onNextDeck(deck) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.feature_study_next_deck, deck.title()))
