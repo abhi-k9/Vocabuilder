@@ -24,6 +24,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertSame
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
@@ -273,7 +274,7 @@ class StudyViewModelTest {
         viewModel.choose(quiz.choices.indexOfFirst { it.wordId == card.word.id })
         val answered = assertIs<StudyUiState.Studying>(viewModel.uiState.value)
         assertEquals(wrong, answered.quiz?.chosen)
-        assertEquals(quiz.choices, answered.quiz?.choices)
+        assertSame(quiz.choices, answered.quiz?.choices)
 
         viewModel.continueQuiz()
 

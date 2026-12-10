@@ -172,13 +172,25 @@ class StudyViewModel @AssistedInject constructor(
         .distinctUntilChanged()
         .flatMapLatest { id -> if (id == null) flowOf(null) else wordRepository.observeWord(id).map { it?.progress } }
 
+    // Choice order belongs to a turn. Emit it with the session so taps, stars and settings
+    // changes can update the screen without resampling the vocabulary pool.
+    private val turns = session.map { current ->
+        val wordId = current?.currentWordId
+        val choices = if (request.quiz && current != null && wordId != null) {
+            QuizChoices.of(words.getValue(wordId), quizPool, Random(quizSeed + current.answers.size))
+        } else {
+            null
+        }
+        current to choices
+    }
+
     val uiState: StateFlow<StudyUiState> = combine(
-        session,
+        turns,
         isFlipped,
         combine(settings, currentProgress, ::Pair),
         nextDeck,
         chosen,
-    ) { session, flipped, (settings, progress), nextDeck, chosen ->
+    ) { (session, choices), flipped, (settings, progress), nextDeck, chosen ->
         when {
             session == null -> StudyUiState.Loading
 
@@ -192,15 +204,7 @@ class StudyViewModel @AssistedInject constructor(
                 StudyUiState.Studying(
                     word = word,
                     cardIndex = cardIndex,
-                    quiz = if (request.quiz) {
-                        // Rebuilding UI state after a star or settings change must keep the same choice at each index.
-                        QuizCard(
-                            choices = QuizChoices.of(word, quizPool, Random(quizSeed + cardIndex)),
-                            chosen = chosen?.takeIf { it.first == cardIndex }?.second,
-                        )
-                    } else {
-                        null
-                    },
+                    quiz = choices?.let { QuizCard(it, chosen?.takeIf { pick -> pick.first == cardIndex }?.second) },
                     isFlipped = flipped,
                     cardFront = settings.cardFront,
                     doneCount = session.doneCount,
@@ -218,14 +222,17 @@ class StudyViewModel @AssistedInject constructor(
             val plan = buildPlan(request)
             val loaded = wordRepository.getWords(plan.wordIds).associateBy { it.id }
             val summaries = wordRepository.observeWordSummaries().first()
-            wordIdsByHeadword = summaries.associate { it.headword.lowercase() to it.id }
-            quizPool = summaries
+            if (request.quiz) {
+                quizPool = summaries
+            } else {
+                wordIdsByHeadword = summaries.associate { it.headword.lowercase() to it.id }
+            }
             words = loaded
             val started = StudySession(plan.wordIds.filter { it in loaded })
             log.record { "study: started $request, ${started.queue.size} cards" }
             session.value = started
-            // For the synonyms and antonyms on the cards.
-            dictionaryRepository.preload()
+            // Only flashcards offer related-word lookups.
+            if (!request.quiz && !started.isFinished) dictionaryRepository.preload()
         }
     }
 
@@ -278,7 +285,9 @@ class StudyViewModel @AssistedInject constructor(
     fun choose(index: Int) {
         val state = uiState.value as? StudyUiState.Studying ?: return
         val quiz = state.quiz ?: return
-        if (quiz.chosen != null || index !in quiz.choices.indices) return
+        // Input may arrive before combine publishes the first tap or the next turn.
+        if (session.value?.answers?.size != state.cardIndex || chosen.value?.first == state.cardIndex) return
+        if (index !in quiz.choices.indices) return
         chosen.value = state.cardIndex to index
         if (settings.value.autoPronounce) pronounce()
     }
@@ -286,6 +295,7 @@ class StudyViewModel @AssistedInject constructor(
     /** Answers the current quiz card as its choice was right or wrong, and moves on. */
     fun continueQuiz() {
         val state = uiState.value as? StudyUiState.Studying ?: return
+        if (session.value?.answers?.size != state.cardIndex) return
         val chosenIndex = state.quiz?.chosen ?: return
         answer(knew = state.quiz.choices[chosenIndex].wordId == state.word.id)
     }
