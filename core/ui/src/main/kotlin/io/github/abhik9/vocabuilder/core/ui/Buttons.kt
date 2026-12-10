@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
@@ -18,10 +19,10 @@ fun BackButton(onBack: () -> Unit) {
     }
 }
 
-/** Stars a word, or takes its star away. */
+/** Exposes the current star state to accessibility services on both the card and the word page. */
 @Composable
 fun StarButton(starred: Boolean, onToggle: () -> Unit) {
-    IconButton(onClick = onToggle) {
+    IconToggleButton(checked = starred, onCheckedChange = { onToggle() }) {
         Icon(
             imageVector = if (starred) Icons.Filled.Star else Icons.Outlined.StarBorder,
             contentDescription = stringResource(if (starred) R.string.core_ui_unstar else R.string.core_ui_star),

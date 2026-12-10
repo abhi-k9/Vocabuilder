@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +52,7 @@ import io.github.abhik9.vocabuilder.core.model.DayActivity
 import io.github.abhik9.vocabuilder.core.model.History
 import io.github.abhik9.vocabuilder.core.model.WordSummary
 import io.github.abhik9.vocabuilder.core.ui.BackButton
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -175,14 +177,15 @@ private fun StatTile(label: String, days: Int, highlighted: Boolean, modifier: M
  */
 @Composable
 private fun RecentDaysCard(history: History) {
-    var selected by remember { mutableStateOf<DayActivity?>(null) }
+    // Save the date across recreation and resolve its counts from each new history snapshot.
+    var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
+    val selected = history.recentDays.firstOrNull { it.day == selectedDate }
     val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
     HomeCard {
         Text(stringResource(R.string.feature_home_recent_weeks), style = MaterialTheme.typography.titleLarge)
-        val day = selected
         Text(
-            text = if (day != null) {
-                day.description(dateFormat)
+            text = if (selected != null) {
+                selected.description(dateFormat)
             } else {
                 recentSummary(history.recentAnswers, history.recentKnew)
             },
@@ -194,7 +197,7 @@ private fun RecentDaysCard(history: History) {
             DayBars(
                 days = history.recentDays,
                 selected = selected,
-                onSelect = { tapped -> selected = tapped.takeIf { it != selected } },
+                onSelect = { tapped -> selectedDate = tapped.day.takeUnless { it == selectedDate } },
                 dateFormat = dateFormat,
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

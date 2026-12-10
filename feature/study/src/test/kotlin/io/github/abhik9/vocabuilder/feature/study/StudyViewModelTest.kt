@@ -25,6 +25,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -118,6 +119,24 @@ class StudyViewModelTest {
         repeat(TestData.commonWords.size) { viewModel.answer(knew = true) }
 
         assertEquals(TestData.advancedDeck, assertIs<StudyUiState.Finished>(viewModel.uiState.value).nextDeck)
+    }
+
+    @Test
+    fun undoFromTheSummaryRestoresTheFinalCardAndRemovesOnlyItsReview() = runTest {
+        val viewModel = viewModel(StudyRequest(StudyMode.DECK, TestData.advancedDeck.id))
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.state()
+        viewModel.answer(knew = true)
+        viewModel.answer(knew = true)
+        assertIs<StudyUiState.Finished>(viewModel.uiState.value)
+
+        viewModel.undo()
+
+        val restored = assertIs<StudyUiState.Studying>(viewModel.uiState.value)
+        assertEquals("vex", restored.word.headword)
+        assertEquals(1, restored.doneCount)
+        assertEquals("gre:pique", progress.reviews.value.single().wordId)
+        assertNull(progress.getProgress("gre:vex"))
     }
 
     @Test
@@ -273,7 +292,7 @@ class StudyViewModelTest {
         viewModel.choose(quiz.choices.indexOfFirst { it.wordId == card.word.id })
         val answered = assertIs<StudyUiState.Studying>(viewModel.uiState.value)
         assertEquals(wrong, answered.quiz?.chosen)
-        assertEquals(quiz.choices, answered.quiz?.choices)
+        assertSame(quiz.choices, answered.quiz?.choices)
 
         viewModel.continueQuiz()
 

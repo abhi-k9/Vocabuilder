@@ -71,6 +71,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -398,8 +400,9 @@ private fun NewWordsRow(newWordsPerDay: Int, onChange: (Int) -> Unit) {
     val range = UserSettings.NEW_WORDS_PER_DAY_RANGE
     var value by remember(newWordsPerDay) { mutableFloatStateOf(newWordsPerDay.toFloat()) }
     val shown = value.roundToInt()
+    val label = stringResource(R.string.feature_settings_new_words)
     ListItem(
-        headlineContent = { Text(stringResource(R.string.feature_settings_new_words)) },
+        headlineContent = { Text(label) },
         leadingContent = { Icon(Icons.Outlined.WbSunny, contentDescription = null) },
         supportingContent = {
             Column {
@@ -411,6 +414,7 @@ private fun NewWordsRow(newWordsPerDay: Int, onChange: (Int) -> Unit) {
                     },
                 )
                 Slider(
+                    modifier = Modifier.semantics { contentDescription = label },
                     value = value,
                     onValueChange = { value = it },
                     onValueChangeFinished = { onChange(value.roundToInt()) },

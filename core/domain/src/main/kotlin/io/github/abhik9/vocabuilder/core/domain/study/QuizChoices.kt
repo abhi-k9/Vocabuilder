@@ -29,11 +29,13 @@ object QuizChoices {
         }
         val (samePos, otherPos) = candidates.partition { it.partOfSpeech == sense.partOfSpeech }
         val (sameDeck, otherDecks) = samePos.partition { it.deckId == word.deckId }
-        val others = listOf(sameDeck, otherDecks, otherPos)
+        // Most decks supply all three alternatives. Shuffle a fallback group only if it is needed.
+        val others = sequenceOf(sameDeck, otherDecks, otherPos)
             .flatMap { it.shuffled(random) }
             .distinctBy { it.definition }
             .take(COUNT - 1)
             .map { QuizChoice(it.id, it.headword, it.definition) }
+            .toList()
         return (others + QuizChoice(word.id, word.headword, sense.definition)).shuffled(random)
     }
 }

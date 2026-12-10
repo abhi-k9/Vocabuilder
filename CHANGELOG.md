@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.1
+
+- Undo the final answer directly from the session summary. Empty-session actions can be reached
+  by scrolling on short screens.
+- Quiz choices stay in place when selecting an answer or starring a card. A quiz now generates
+  choices once per turn and skips the flashcard dictionary preload. Today and Decks also allocate
+  fewer objects when counting learning progress.
+- Word details show the date an overdue review was due. History keeps its selected day across
+  screen recreation and reads the latest counts for that day.
+- Screen readers can announce a word's star state and identify the new-words-per-day slider.
+- Expanded the developer guide with first-run instructions and focused test commands.
+
 ## 1.5.0
 
 - Added 50 words for reasoning about evidence and arguments, with original examples, usage notes
