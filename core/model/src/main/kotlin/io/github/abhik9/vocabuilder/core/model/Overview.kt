@@ -29,16 +29,20 @@ data class MasteryCounts(
 
     companion object {
         fun of(states: Iterable<MasteryState>): MasteryCounts {
-            var counts = MasteryCounts()
-            states.forEach { state ->
-                counts = when (state) {
-                    MasteryState.NEW -> counts.copy(new = counts.new + 1)
-                    MasteryState.LEARNING -> counts.copy(learning = counts.learning + 1)
-                    MasteryState.REVIEWING -> counts.copy(reviewing = counts.reviewing + 1)
-                    MasteryState.MASTERED -> counts.copy(mastered = counts.mastered + 1)
+            // These totals are recalculated on each progress update for both Today and the decks.
+            var new = 0
+            var learning = 0
+            var reviewing = 0
+            var mastered = 0
+            for (state in states) {
+                when (state) {
+                    MasteryState.NEW -> new++
+                    MasteryState.LEARNING -> learning++
+                    MasteryState.REVIEWING -> reviewing++
+                    MasteryState.MASTERED -> mastered++
                 }
             }
-            return counts
+            return MasteryCounts(new = new, learning = learning, reviewing = reviewing, mastered = mastered)
         }
     }
 }
