@@ -18,17 +18,25 @@ class Navigator(private val backStack: MutableList<NavKey>) {
     val currentTopLevelKey: NavKey get() = backStack.last { isTopLevel(it) }
 
     fun navigate(key: NavKey) {
+        if (key == currentKey) return
         if (isTopLevel(key)) {
-            resetTo(*listOfNotNull(ROOT, key.takeIf { it != ROOT }).toTypedArray())
+            backStack.subList(1, backStack.size).clear()
         } else {
-            backStack.add(key)
+            // Related words can link back to one another. Reuse that entry and its saved state.
+            val existing = backStack.indexOf(key)
+            if (existing >= 0) {
+                backStack.subList(existing + 1, backStack.size).clear()
+                return
+            }
         }
+        if (key != ROOT) backStack.add(key)
     }
 
     /** Replaces the current screen, so Back skips it: used to go from one session to the next. */
     fun replace(key: NavKey) {
-        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
-        backStack.add(key)
+        if (currentKey == key) return
+        goBack()
+        navigate(key)
     }
 
     /** Returns false when there is nothing to go back to, so the caller can finish the app. */
@@ -36,11 +44,6 @@ class Navigator(private val backStack: MutableList<NavKey>) {
         if (backStack.size <= 1) return false
         backStack.removeAt(backStack.lastIndex)
         return true
-    }
-
-    private fun resetTo(vararg keys: NavKey) {
-        backStack.clear()
-        backStack.addAll(keys)
     }
 
     companion object {

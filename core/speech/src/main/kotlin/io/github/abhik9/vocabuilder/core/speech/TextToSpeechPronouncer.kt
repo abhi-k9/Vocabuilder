@@ -27,7 +27,6 @@ internal class TextToSpeechPronouncer @Inject constructor(
     override val isAvailable: StateFlow<Boolean> = _isAvailable.asStateFlow()
 
     private var engine: TextToSpeech? = null
-    private var isReady = false
 
     /** Asked for before the engine was ready; said once it is. */
     private var pendingText: String? = null
@@ -41,9 +40,8 @@ internal class TextToSpeechPronouncer @Inject constructor(
         engine = TextToSpeech(context) { status ->
             val tts = engine
             val language = if (tts != null && status == TextToSpeech.SUCCESS) tts.setLanguage(Locale.US) else null
-            isReady = language != null && language >= TextToSpeech.LANG_AVAILABLE
-            state = "engine ${tts?.defaultEngine}, " +
-                (if (language == null) "connection failed ($status)" else "US English: ${languageState(language)}")
+            val isReady = language != null && language >= TextToSpeech.LANG_AVAILABLE
+            state = if (language == null) "connection failed ($status)" else "US English: ${languageState(language)}"
             log.record { "speech: $state" }
             _isAvailable.value = isReady
             pendingText?.takeIf { isReady }?.let(::speak)
@@ -53,7 +51,7 @@ internal class TextToSpeechPronouncer @Inject constructor(
 
     override fun speak(text: String) {
         val tts = engine
-        if (tts == null || !isReady) {
+        if (tts == null || !_isAvailable.value) {
             // Keep only the latest request, matching QUEUE_FLUSH once the engine is ready.
             pendingText = text
             return

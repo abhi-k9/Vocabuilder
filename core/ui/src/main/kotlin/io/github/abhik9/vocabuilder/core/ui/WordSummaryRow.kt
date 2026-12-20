@@ -23,7 +23,7 @@ import io.github.abhik9.vocabuilder.core.model.WordSummary
 @Composable
 fun WordSummaryRow(word: WordSummary, onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
+        content = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
         supportingContent = {
             Text(
                 text = "${word.partOfSpeech.label(short = true)} ${word.definition}",

@@ -34,6 +34,7 @@ import io.github.abhik9.vocabuilder.core.model.WordProgress
 import io.github.abhik9.vocabuilder.core.model.WordSummary
 import kotlin.random.Random
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -151,6 +152,7 @@ class StudyViewModel @AssistedInject constructor(
     /** The choice picked on a quiz card, and which card it was, so it never shows on another. */
     private val chosen = MutableStateFlow<Pair<Int, Int>?>(null)
 
+    private var lookup: Job? = null
     private val _relatedWord = MutableStateFlow<RelatedWord?>(null)
 
     /** The synonym or antonym looked up from the card, while it's shown. */
@@ -224,7 +226,7 @@ class StudyViewModel @AssistedInject constructor(
         viewModelScope.launch {
             val plan = buildPlan(request)
             val loaded = wordRepository.getWords(plan.wordIds).associateBy { it.id }
-            val summaries = wordRepository.observeWordSummaries().first()
+            val summaries = plan.vocabulary
             if (request.quiz) {
                 quizPool = summaries
             } else {
@@ -253,7 +255,8 @@ class StudyViewModel @AssistedInject constructor(
 
     /** Shows one of the card's synonyms or antonyms with its meanings: its own if it's a word of the app. */
     fun lookUp(headword: String) {
-        viewModelScope.launch {
+        lookup?.cancel()
+        lookup = viewModelScope.launch {
             val id = wordIdsByHeadword[headword.lowercase()]
             val word = id?.let { wordRepository.getWords(listOf(it)).firstOrNull() }
             val entry = if (word == null) dictionaryRepository.getEntry(headword) else null
@@ -270,6 +273,7 @@ class StudyViewModel @AssistedInject constructor(
     }
 
     fun dismissRelatedWord() {
+        lookup?.cancel()
         _relatedWord.value = null
     }
 
@@ -312,8 +316,9 @@ class StudyViewModel @AssistedInject constructor(
 
     fun toggleStar() {
         val wordId = session.value?.currentWordId ?: return
-        val starred = (uiState.value as? StudyUiState.Studying)?.isStarred ?: return
-        viewModelScope.launch { progressRepository.setStarred(wordId, !starred) }
+        val state = uiState.value as? StudyUiState.Studying ?: return
+        if (state.word.id != wordId || session.value?.answers?.size != state.cardIndex) return
+        viewModelScope.launch { progressRepository.setStarred(wordId, !state.isStarred) }
     }
 
     fun undo() {
@@ -322,6 +327,7 @@ class StudyViewModel @AssistedInject constructor(
         saveOnce {
             undoAnswer(last)
             log.record { "study: undid the answer to ${last.wordId}" }
+            dismissRelatedWord()
             isFlipped.value = false
             chosen.value = null
             session.value = current.undo()
@@ -332,12 +338,15 @@ class StudyViewModel @AssistedInject constructor(
     private fun answerCurrent(save: suspend (wordId: String) -> SessionAnswer) {
         val current = session.value ?: return
         val wordId = current.currentWordId ?: return
+        val visible = uiState.value as? StudyUiState.Studying ?: return
+        if (visible.cardIndex != current.answers.size || visible.word.id != wordId) return
         saveOnce {
             val next = current.answer(save(wordId))
             if (next.isFinished) {
                 log.record { "study: finished, ${next.summary()}" }
                 nextDeck.value = findNextDeck()
             }
+            dismissRelatedWord()
             isFlipped.value = false
             session.value = next
         }

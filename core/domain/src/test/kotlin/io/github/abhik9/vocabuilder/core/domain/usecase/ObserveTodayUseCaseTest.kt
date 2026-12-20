@@ -9,9 +9,15 @@ import io.github.abhik9.vocabuilder.core.testing.TestData
 import io.github.abhik9.vocabuilder.core.testing.TestData.TODAY
 import io.github.abhik9.vocabuilder.core.testing.repository.FakeUserSettingsRepository
 import io.github.abhik9.vocabuilder.core.testing.repository.FakeWordRepository
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 
 class ObserveTodayUseCaseTest {
@@ -55,5 +61,26 @@ class ObserveTodayUseCaseTest {
         assertEquals(MasteryCounts(new = 1, reviewing = 1), overviews[1].counts)
         assertEquals(1, overviews[1].dueCount)
         assertEquals(MasteryCounts(new = 4), overviews[0].counts)
+    }
+
+    @Test
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun midnightUpdatesDueCardsAndDailyAllowanceWithoutAWrite() = runTest {
+        val start = TODAY.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().minusMillis(500)
+        val clock = object : Clock() {
+            override fun getZone(): ZoneId = ZoneOffset.UTC
+            override fun withZone(zone: ZoneId): Clock = fixed(instant(), zone)
+            override fun instant(): Instant = start.plusMillis(testScheduler.currentTime)
+        }
+        progress.setProgress(
+            WordProgress("gre:abate", reviewCount = 1, stage = 1, dueDay = TODAY.plusDays(1), introducedDay = TODAY),
+        )
+
+        val (before, after) = ObserveTodayUseCase(words, progress, settings, clock)().take(2).toList()
+
+        assertEquals(0, before.dueCount)
+        assertEquals(2, before.newCount)
+        assertEquals(1, after.dueCount)
+        assertEquals(3, after.newCount)
     }
 }

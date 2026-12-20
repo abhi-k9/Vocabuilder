@@ -48,6 +48,8 @@ internal class BundledContentRepository @Inject constructor(
                         log.record { "content: skipped $packId, ${e.message}" }
                     }
                 }
+            } catch (e: ContentException) {
+                log.record { "content: skipped index, ${e.message}" }
             } finally {
                 // Never keep the app waiting: with a broken pack, the others are still usable.
                 _isReady.value = true
@@ -59,6 +61,7 @@ internal class BundledContentRepository @Inject constructor(
         // On a fresh install load() already computes the fingerprint as it decodes the files.
         val installed = contentDao.fingerprint(packId)
         if (installed != null && installed == loader.fingerprint(packId)) {
+            contentDao.updatePosition(packId, position)
             log.record { "content: $packId is up to date" }
             return
         }

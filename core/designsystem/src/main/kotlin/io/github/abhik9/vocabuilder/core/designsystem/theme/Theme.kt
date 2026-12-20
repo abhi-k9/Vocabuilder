@@ -45,7 +45,7 @@ fun VocabuilderTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography(),
+            typography = VocabuilderTypography,
             shapes = VocabuilderShapes,
             content = content,
         )
@@ -71,6 +71,8 @@ object VocabuilderTheme {
 
 @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
 fun supportsDynamicTheming(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+private val VocabuilderTypography = Typography()
 
 private val VocabuilderShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),

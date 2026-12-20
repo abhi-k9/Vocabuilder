@@ -1,6 +1,7 @@
 package io.github.abhik9.vocabuilder.core.domain.study
 
 import io.github.abhik9.vocabuilder.core.model.StudyMode
+import io.github.abhik9.vocabuilder.core.model.WordSummary
 
 /** What to study: a deck, the daily review, or the starred or trouble words. */
 data class StudyRequest(
@@ -13,5 +14,5 @@ data class StudyRequest(
     val quiz: Boolean = false,
 )
 
-/** The cards of a study session, in order. */
-data class StudyPlan(val wordIds: List<String>)
+/** The ordered queue and the vocabulary snapshot for related words and quiz choices. */
+data class StudyPlan(val wordIds: List<String>, val vocabulary: List<WordSummary>)

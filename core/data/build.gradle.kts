@@ -13,6 +13,7 @@ dependencies {
     implementation(projects.core.content)
     implementation(projects.core.database)
     implementation(projects.core.datastore)
+    implementation(libs.androidx.core.ktx)
 
     testImplementation(projects.core.testing)
     testImplementation(libs.androidx.room.runtime)

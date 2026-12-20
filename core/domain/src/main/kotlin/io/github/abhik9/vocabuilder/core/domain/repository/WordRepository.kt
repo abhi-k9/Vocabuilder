@@ -15,6 +15,9 @@ interface WordRepository {
     /** Every deck, ordered by pack, then by position within the pack. */
     fun observeDecks(): Flow<List<Deck>>
 
+    /** Lowercase headwords to study IDs, independent of changes to the learner's progress. */
+    fun observeHeadwordIds(): Flow<Map<String, String>>
+
     /** Every word with its first meaning and progress, updated whenever progress changes. */
     fun observeWordSummaries(): Flow<List<WordSummary>>
 

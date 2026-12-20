@@ -7,6 +7,7 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.abhik9.vocabuilder.core.common.WhileUiSubscribed
+import io.github.abhik9.vocabuilder.core.common.localDay
 import io.github.abhik9.vocabuilder.core.domain.repository.DictionaryRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.ProgressRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
@@ -16,6 +17,7 @@ import io.github.abhik9.vocabuilder.core.model.DictionaryEntry
 import io.github.abhik9.vocabuilder.core.model.WordWithProgress
 import java.time.Clock
 import java.time.LocalDate
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,7 +56,7 @@ class WordViewModel @AssistedInject constructor(
     private val dictionaryRepository: DictionaryRepository,
     private val progressRepository: ProgressRepository,
     private val pronouncer: Pronouncer,
-    private val clock: Clock,
+    clock: Clock,
 ) : ViewModel() {
     /** Whether words can be said aloud on this device. */
     val canPronounce: StateFlow<Boolean> = pronouncer.isAvailable
@@ -62,18 +64,20 @@ class WordViewModel @AssistedInject constructor(
     val uiState: StateFlow<WordUiState> = combine(
         wordRepository.observeWord(wordId),
         wordRepository.observeDecks(),
-        wordRepository.observeWordSummaries(),
-    ) { word, decks, summaries ->
+        wordRepository.observeHeadwordIds(),
+        clock.localDay(),
+    ) { word, decks, ids, day ->
         if (word == null) return@combine WordUiState.NotFound
-        val related = (word.word.synonyms + word.word.antonyms).toSet()
+        val related = word.word.synonyms + word.word.antonyms
         WordUiState.Success(
             word = word,
             deck = decks.firstOrNull { it.id == word.word.deckId },
-            relatedWordIds = summaries.filter { it.headword in related }.associate { it.headword to it.id },
-            today = LocalDate.now(clock),
+            relatedWordIds = related.mapNotNull { link -> ids[link.lowercase()]?.let { link to it } }.toMap(),
+            today = day.toLocalDate(),
         )
     }.stateIn(viewModelScope, WhileUiSubscribed, WordUiState.Loading)
 
+    private var lookup: Job? = null
     private val _lookedUp = MutableStateFlow<LookedUpWord?>(null)
 
     /** The synonym or antonym looked up in the dictionary, while it's shown. */
@@ -90,7 +94,8 @@ class WordViewModel @AssistedInject constructor(
 
     /** Shows the meanings of a synonym or antonym that isn't a word of the app, from the dictionary. */
     fun lookUp(word: String) {
-        viewModelScope.launch { _lookedUp.value = LookedUpWord(word, dictionaryRepository.getEntry(word)) }
+        lookup?.cancel()
+        lookup = viewModelScope.launch { _lookedUp.value = LookedUpWord(word, dictionaryRepository.getEntry(word)) }
     }
 
     fun pronounceLookedUp() {
@@ -98,6 +103,7 @@ class WordViewModel @AssistedInject constructor(
     }
 
     fun dismissLookedUp() {
+        lookup?.cancel()
         _lookedUp.value = null
     }
 

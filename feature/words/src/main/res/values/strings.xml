@@ -15,8 +15,6 @@
     <string name="feature_words_no_filtered_results">No words match the selected filter and search.</string>
     <string name="feature_words_show_all">Show all words</string>
 
-    <string name="feature_words_synonyms">Synonyms</string>
-    <string name="feature_words_antonyms">Antonyms</string>
     <string name="feature_words_progress">Your progress</string>
     <string name="feature_words_status_new">You haven\'t studied this word yet.</string>
     <string name="feature_words_status_known">Marked as known. Skipped in daily reviews and deck sessions.</string>

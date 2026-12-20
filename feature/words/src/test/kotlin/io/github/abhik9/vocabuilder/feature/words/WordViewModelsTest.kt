@@ -1,6 +1,7 @@
 package io.github.abhik9.vocabuilder.feature.words
 
 import androidx.lifecycle.SavedStateHandle
+import io.github.abhik9.vocabuilder.core.domain.repository.DictionaryRepository
 import io.github.abhik9.vocabuilder.core.model.DictionaryEntry
 import io.github.abhik9.vocabuilder.core.model.DictionarySense
 import io.github.abhik9.vocabuilder.core.model.DictionarySource
@@ -14,6 +15,7 @@ import io.github.abhik9.vocabuilder.core.testing.repository.FakeWordRepository
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -33,10 +35,13 @@ class WordViewModelsTest {
         source = DictionarySource.WORDNET,
     )
 
-    private fun wordViewModel(wordId: String) = WordViewModel(
+    private fun wordViewModel(
+        wordId: String,
+        dictionary: DictionaryRepository = FakeDictionaryRepository(subside),
+    ) = WordViewModel(
         wordId = wordId,
         wordRepository = words,
-        dictionaryRepository = FakeDictionaryRepository(subside),
+        dictionaryRepository = dictionary,
         progressRepository = words.progressRepository,
         pronouncer = pronouncer,
         clock = TestData.clock,
@@ -117,5 +122,19 @@ class WordViewModelsTest {
         val viewModel = wordViewModel("gre:missing")
 
         assertEquals(WordUiState.NotFound, viewModel.uiState.first { it != WordUiState.Loading })
+    }
+
+    @Test
+    fun aSlowLookupCannotReplaceANewerSelection() = runTest {
+        val slow = CompletableDeferred<DictionaryEntry>()
+        val dictionary = object : DictionaryRepository {
+            override suspend fun getEntry(word: String) = if (word == "subside") slow.await() else null
+            override suspend fun preload() = Unit
+        }
+        val viewModel = wordViewModel("gre:abate", dictionary)
+        viewModel.lookUp("subside")
+        viewModel.lookUp("ebb")
+        slow.complete(subside)
+        assertEquals(LookedUpWord("ebb", null), viewModel.lookedUp.value)
     }
 }

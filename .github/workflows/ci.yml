@@ -1,17 +1,12 @@
 name: CI
 
-# One job, so Gradle is set up and the project configured once rather than for each check. It runs
-# for main and pull requests, and from the Actions tab (Run workflow) for any other branch, not on
-# every push to every branch. Changes that can't affect the build, such as docs or the on-demand
-# workflows, don't run it.
+# Branches can opt in through workflow_dispatch. Pull requests and main run the same checks.
 on:
   push:
     branches: [ main ]
     paths-ignore:
       - "**.md"
       - "docs/**"
-      - "scripts/**"
-      - ".github/scripts/**"
       - ".github/workflows/device-test.yml"
       - ".github/workflows/release.yml"
       - ".github/workflows/retrace.yml"
@@ -19,8 +14,6 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**"
-      - "scripts/**"
-      - ".github/scripts/**"
       - ".github/workflows/device-test.yml"
       - ".github/workflows/release.yml"
       - ".github/workflows/retrace.yml"
@@ -39,17 +32,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Check formatting
-        run: ./gradlew spotlessCheck
-      # Unit tests also generate the Room schema, checked below. The release build is signed with
-      # the debug key: it's there to check that R8 builds the app, and the Release workflow signs.
+      - name: Check Python scripts
+        run: python3 -m py_compile scripts/build-dictionary.py .github/scripts/device-test.py
+      - name: Check formatting and convention plugins
+        run: ./gradlew spotlessCheck :build-logic:convention:validatePlugins
+      # The app lint task covers production dependencies. The test helpers need their own lint task.
       - name: Unit tests, lint and release build
         run: >-
-          ./gradlew --continue
+          ./gradlew --continue -PwarningsAsErrors=true
           :core:common:test :core:model:test :core:domain:test testDebugUnitTest
-          :app:lintDebug assembleRelease
+          :app:lintDebug :core:testing:lint assembleRelease
       - name: Check that the Room schema is committed
         run: |
           if [ -n "$(git status --porcelain core/database/schemas)" ]; then
@@ -60,10 +56,10 @@ jobs:
           fi
       - name: Upload test and lint reports
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reports
           path: |
             **/build/reports/tests
-            app/build/reports/lint-results-*
+            **/build/reports/lint-results-*
           retention-days: 7

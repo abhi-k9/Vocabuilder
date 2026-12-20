@@ -9,6 +9,7 @@ import io.github.abhik9.vocabuilder.core.model.Pack
 import io.github.abhik9.vocabuilder.core.model.PartOfSpeech
 import io.github.abhik9.vocabuilder.core.model.Sense
 import io.github.abhik9.vocabuilder.core.model.Word
+import java.io.IOException
 import java.security.MessageDigest
 import java.text.Normalizer
 import kotlinx.serialization.json.Json
@@ -33,57 +34,54 @@ class ContentLoader(private val files: ContentFiles) {
     private val json = Json { ignoreUnknownKeys = false }
 
     /** The ids of the bundled packs, in order. */
-    fun packIds(): List<String> = decode<IndexFile>(INDEX).packs
+    fun packIds(): List<String> = decode<IndexFile>(INDEX).packs.also {
+        validateNames(INDEX, it)
+    }
 
     fun loadAll(): List<BundledPack> = packIds().map(::load)
 
-    /**
-     * The fingerprint [load] would give the pack, computed from its files without decoding its
-     * decks, to check cheaply whether the pack changed.
-     */
-    fun fingerprint(packId: String): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        val packPath = "$packId/pack.json"
-        val packText = readFile(packPath).also { digest.update(it.toByteArray()) }
-        decodeText<PackFile>(packPath, packText).decks.forEach { deckName ->
-            digest.update(readFile("$packId/$deckName.json").toByteArray())
+    /** Hash the same files in the same order as [load], without decoding every deck. */
+    fun fingerprint(packId: String): String = readPack(packId) { _, _, _ -> }.second
+
+    fun load(packId: String): BundledPack {
+        val decks = mutableListOf<Deck>()
+        val words = mutableListOf<Word>()
+        val ids = mutableSetOf<String>()
+        val (pack, fingerprint) = readPack(packId) { deckIndex, deckName, text ->
+            val deckId = "$packId/$deckName"
+            val deckFile = decodeText<DeckFile>("$deckId.json", text)
+            if (deckFile.words.isEmpty()) throw ContentException("Empty deck $deckId")
+            decks += Deck(deckId, packId, deckFile.level.toModel(), deckFile.number, deckIndex)
+            deckFile.words.forEachIndexed { wordIndex, value ->
+                val word = value.toModel(packId, deckId, wordIndex)
+                if (word.senses.isEmpty()) throw ContentException("Missing senses for ${word.id}")
+                if (!word.id.startsWith("$packId:") || !ids.add(word.id)) {
+                    throw ContentException("Invalid or duplicate word ID ${word.id}")
+                }
+                words += word
+            }
         }
-        return digest.hex()
+        return BundledPack(pack, decks, words, fingerprint)
     }
 
-    /**
-     * Decodes one complete pack before the repository starts its database transaction.
-     * Hash the manifest first, then each deck in manifest order, to match [fingerprint].
-     */
-    fun load(packId: String): BundledPack {
+    private fun readPack(packId: String, readDeck: (Int, String, String) -> Unit): Pair<Pack, String> {
         val digest = MessageDigest.getInstance("SHA-256")
         fun readTracked(path: String): String = readFile(path).also { digest.update(it.toByteArray()) }
 
-        val packPath = "$packId/pack.json"
-        val packFile = decodeText<PackFile>(packPath, readTracked(packPath))
-        if (packFile.id != packId) throw ContentException("$packPath has id \"${packFile.id}\", expected \"$packId\"")
-
-        val decks = mutableListOf<Deck>()
-        val words = mutableListOf<Word>()
-        packFile.decks.forEachIndexed { deckIndex, deckName ->
-            val deckPath = "$packId/$deckName.json"
-            val deckFile = decodeText<DeckFile>(deckPath, readTracked(deckPath))
-            val deck = Deck(
-                id = "$packId/$deckName",
-                packId = packId,
-                level = deckFile.level.toModel(),
-                number = deckFile.number,
-                position = deckIndex,
-            )
-            decks += deck
-            deckFile.words.forEachIndexed { wordIndex, value -> words += value.toModel(packId, deck.id, wordIndex) }
+        val path = "$packId/pack.json"
+        val manifest = decodeText<PackFile>(path, readTracked(path))
+        if (manifest.id != packId) throw ContentException("$path has id ${manifest.id}, expected $packId")
+        validateNames(path, manifest.decks)
+        manifest.decks.forEachIndexed { index, name ->
+            readDeck(index, name, readTracked("$packId/$name.json"))
         }
-        return BundledPack(
-            pack = Pack(id = packFile.id, name = packFile.name),
-            decks = decks,
-            words = words,
-            fingerprint = digest.hex(),
-        )
+        return Pack(manifest.id, manifest.name) to digest.digest().toHexString()
+    }
+
+    private fun validateNames(path: String, names: List<String>) {
+        if (names.isEmpty() || names.distinct().size != names.size || names.any { !it.matches(FILE_NAME) }) {
+            throw ContentException("Expected a nonempty list of unique file names in $path")
+        }
     }
 
     /**
@@ -94,10 +92,11 @@ class ContentLoader(private val files: ContentFiles) {
         decode<DictionaryFile>(WRITTEN_DICTIONARY).entries.map { it.toModel(DictionarySource.VOCABUILDER) } +
             decode<DictionaryFile>(WORDNET_DICTIONARY).entries.map { it.toModel(DictionarySource.WORDNET) }
 
-    private fun MessageDigest.hex(): String = digest().joinToString("") { "%02x".format(it) }
-
-    private fun readFile(path: String): String =
+    private fun readFile(path: String): String = try {
         files.read(path) ?: throw ContentException("Missing content file $path")
+    } catch (e: IOException) {
+        throw ContentException("Could not read $path", e)
+    }
 
     private inline fun <reified T> decode(path: String): T = decodeText(path, readFile(path))
 
@@ -121,6 +120,7 @@ class ContentLoader(private val files: ContentFiles) {
             .replace(NOT_SLUG, "-")
             .trim('-')
 
+        private val FILE_NAME = Regex("[a-zA-Z0-9_-]+")
         private val MARKS = Regex("\\p{M}+")
         private val NOT_SLUG = Regex("[^a-z0-9]+")
     }

@@ -3,26 +3,20 @@ package io.github.abhik9.vocabuilder.core.domain.study
 import io.github.abhik9.vocabuilder.core.model.MasteryState
 import io.github.abhik9.vocabuilder.core.model.WordProgress
 
-/**
- * The cards left in a study session and the answers given so far, as in Magoosh's decks: a missed
- * card comes back a few cards later, until the learner knows it. Immutable: each answer returns a
- * new session.
- *
- * @property queue the cards still to answer; the first is the current card.
- */
-data class StudySession(
+/** A missed card returns later. Only a known answer shortens the queue. */
+@ConsistentCopyVisibility
+data class StudySession private constructor(
     val queue: List<String>,
-    val answers: List<SessionAnswer> = emptyList(),
+    val answers: List<SessionAnswer>,
+    val wordCount: Int,
 ) {
+    constructor(queue: List<String>) : this(queue, emptyList(), queue.size) {
+        require(queue.distinct().size == queue.size) { "The initial queue must contain unique word IDs" }
+    }
+
     val currentWordId: String? get() = queue.firstOrNull()
-
     val isFinished: Boolean get() = queue.isEmpty()
-
-    /** Distinct words in the session, answered or not. */
-    val wordCount: Int get() = (queue + answers.map { it.wordId }).distinct().size
-
-    /** Distinct words answered "knew it", so done for this session. */
-    val doneCount: Int get() = answers.filter { it.knew }.map { it.wordId }.distinct().size
+    val doneCount: Int get() = wordCount - queue.size
 
     val canUndo: Boolean get() = answers.isNotEmpty()
 
@@ -35,14 +29,9 @@ data class StudySession(
     fun answer(answer: SessionAnswer): StudySession {
         val wordId = checkNotNull(currentWordId) { "The session is finished" }
         require(answer.wordId == wordId) { "Answered ${answer.wordId}, but the current card is $wordId" }
-        val rest = queue.drop(1)
-        val next = if (answer.knew) {
-            rest
-        } else {
-            val index = REQUEUE_GAP.coerceAtMost(rest.size)
-            rest.take(index) + wordId + rest.drop(index)
-        }
-        return StudySession(queue = next, answers = answers + answer)
+        val next = queue.subList(1, queue.size).toMutableList()
+        if (!answer.knew) next.add(REQUEUE_GAP.coerceAtMost(next.size), wordId)
+        return copy(queue = next, answers = answers + answer)
     }
 
     /** Takes back the last answer, putting its card back on top. */
@@ -53,7 +42,7 @@ data class StudySession(
         val restored = queue.toMutableList()
         if (!last.knew) restored.removeAt(REQUEUE_GAP.coerceAtMost(restored.lastIndex))
         restored.add(0, last.wordId)
-        return StudySession(queue = restored, answers = answers.dropLast(1))
+        return copy(queue = restored, answers = answers.dropLast(1))
     }
 
     fun summary(): SessionSummary {

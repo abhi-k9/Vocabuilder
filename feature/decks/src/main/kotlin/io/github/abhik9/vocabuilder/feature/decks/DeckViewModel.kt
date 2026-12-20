@@ -8,12 +8,11 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.abhik9.vocabuilder.core.common.WhileUiSubscribed
 import io.github.abhik9.vocabuilder.core.domain.repository.ProgressRepository
-import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 import io.github.abhik9.vocabuilder.core.domain.usecase.ObserveDeckOverviewsUseCase
 import io.github.abhik9.vocabuilder.core.model.DeckOverview
 import io.github.abhik9.vocabuilder.core.model.WordSummary
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -33,17 +32,12 @@ sealed interface DeckUiState {
 @HiltViewModel(assistedFactory = DeckViewModel.Factory::class)
 class DeckViewModel @AssistedInject constructor(
     @Assisted private val deckId: String,
-    wordRepository: WordRepository,
     observeDeckOverviews: ObserveDeckOverviewsUseCase,
     private val progressRepository: ProgressRepository,
 ) : ViewModel() {
     val uiState: StateFlow<DeckUiState> =
-        combine(observeDeckOverviews(), wordRepository.observeWordSummaries()) { overviews, words ->
-            val overview = overviews.firstOrNull { it.deck.id == deckId } ?: return@combine DeckUiState.NotFound
-            DeckUiState.Success(
-                overview = overview,
-                words = words.filter { it.deckId == deckId }.sortedBy { it.position },
-            )
+        observeDeckOverviews.observeDeck(deckId).map { details ->
+            if (details == null) DeckUiState.NotFound else DeckUiState.Success(details.overview, details.words)
         }.stateIn(viewModelScope, WhileUiSubscribed, DeckUiState.Loading)
 
     fun resetProgress() {

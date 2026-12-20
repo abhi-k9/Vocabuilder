@@ -22,12 +22,11 @@ import kotlin.test.assertIs
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
@@ -74,19 +73,18 @@ class StudyViewModelMainThreadTest {
             settingsRepository = settings,
             log = EventLog.NONE,
         )
-        val screen = launch(main) { viewModel.uiState.collect {} }
-        delay(WATCHING_MILLIS)
-
-        loaded.complete(Unit)
-
-        // Before the fix, the state saw the session before its words, and the app crashed.
-        val state = withTimeout(TIMEOUT_MILLIS) { viewModel.uiState.first { it != StudyUiState.Loading } }
+        val state = withTimeout(TIMEOUT_MILLIS) {
+            withContext(main) {
+                viewModel.uiState.first { state ->
+                    if (state == StudyUiState.Loading) loaded.complete(Unit)
+                    state != StudyUiState.Loading
+                }
+            }
+        }
         assertEquals("pique", assertIs<StudyUiState.Studying>(state).word.headword)
-        screen.cancel()
     }
 
     private companion object {
-        const val WATCHING_MILLIS = 300L
         const val TIMEOUT_MILLIS = 5_000L
     }
 }

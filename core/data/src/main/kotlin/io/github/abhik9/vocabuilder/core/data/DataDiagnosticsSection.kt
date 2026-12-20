@@ -6,7 +6,6 @@ import io.github.abhik9.vocabuilder.core.common.diagnostics.DiagnosticsSection
 import io.github.abhik9.vocabuilder.core.content.ContentLoader
 import io.github.abhik9.vocabuilder.core.database.dao.ContentDao
 import io.github.abhik9.vocabuilder.core.domain.repository.ProgressRepository
-import io.github.abhik9.vocabuilder.core.domain.repository.UserSettingsRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 import io.github.abhik9.vocabuilder.core.model.MasteryState
 import java.time.Clock
@@ -17,13 +16,12 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
-/** The words in the database, how far the learner got with them, and the settings: counts only. */
+/** Pack fingerprints and aggregate progress counts. */
 internal class DataDiagnosticsSection @Inject constructor(
     private val loader: ContentLoader,
     private val contentDao: ContentDao,
     private val wordRepository: WordRepository,
     private val progressRepository: ProgressRepository,
-    private val settingsRepository: UserSettingsRepository,
     private val clock: Clock,
     @param:Dispatcher(AppDispatcher.IO) private val ioDispatcher: CoroutineDispatcher,
 ) : DiagnosticsSection {
@@ -51,7 +49,6 @@ internal class DataDiagnosticsSection @Inject constructor(
         val startOfToday = today.atStartOfDay(clock.zone).toInstant()
         val reviewsToday = progressRepository.observeReviewCountSince(startOfToday).first()
         add("Reviews: ${progressRepository.observeReviewCountSince(Instant.EPOCH).first()}, today: $reviewsToday")
-        add("Settings: ${settingsRepository.settings.first()}")
     }
 
     private companion object {

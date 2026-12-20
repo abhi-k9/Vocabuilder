@@ -23,8 +23,6 @@
     <string name="feature_study_knew">Knew it</string>
     <string name="feature_study_did_not_know">Didn\'t know</string>
     <string name="feature_study_swipe_hint">Swipe right if you knew it, left if you didn\'t</string>
-    <string name="feature_study_synonyms">Synonyms</string>
-    <string name="feature_study_antonyms">Antonyms</string>
 
     <string name="feature_study_empty_title">All caught up</string>
     <string name="feature_study_empty_deck">No words in this deck are due right now. They\'ll come back when it\'s time to review them.</string>

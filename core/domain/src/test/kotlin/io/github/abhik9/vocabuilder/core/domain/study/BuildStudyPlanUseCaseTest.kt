@@ -143,4 +143,11 @@ class BuildStudyPlanUseCaseTest {
 
         assertEquals(listOf("gre:laud", "gre:vex"), plan(StudyRequest(StudyMode.TROUBLE)))
     }
+
+    @Test
+    fun noNewCardsWhenTheAllowanceIsZeroEvenWithShuffling() = runTest {
+        settings.set(UserSettings(newWordsPerDay = 0))
+        progress.setProgress(studied("wane", 1, TODAY))
+        assertEquals(listOf("gre:wane"), plan(StudyRequest(StudyMode.DAILY_REVIEW)))
+    }
 }

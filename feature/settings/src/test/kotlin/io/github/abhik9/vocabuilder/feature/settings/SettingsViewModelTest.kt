@@ -2,6 +2,7 @@ package io.github.abhik9.vocabuilder.feature.settings
 
 import io.github.abhik9.vocabuilder.core.common.AppInfo
 import io.github.abhik9.vocabuilder.core.domain.diagnostics.ExportDiagnosticsUseCase
+import io.github.abhik9.vocabuilder.core.domain.repository.UserSettingsRepository
 import io.github.abhik9.vocabuilder.core.model.CardFront
 import io.github.abhik9.vocabuilder.core.model.ThemeMode
 import io.github.abhik9.vocabuilder.core.model.UserSettings
@@ -13,6 +14,7 @@ import io.github.abhik9.vocabuilder.core.testing.diagnostics.FakeDocumentStore
 import io.github.abhik9.vocabuilder.core.testing.diagnostics.RecordingEventLog
 import io.github.abhik9.vocabuilder.core.testing.repository.FakeProgressRepository
 import io.github.abhik9.vocabuilder.core.testing.repository.FakeUserSettingsRepository
+import java.io.IOException
 import java.time.LocalTime
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -38,7 +40,7 @@ class SettingsViewModelTest {
     private val documents = FakeDocumentStore()
 
     // Created in each test, once the rule has replaced the main dispatcher that viewModelScope uses.
-    private fun viewModel() = SettingsViewModel(
+    private fun viewModel(settings: UserSettingsRepository = this.settings) = SettingsViewModel(
         settingsRepository = settings,
         progressRepository = progress,
         diagnosticsRepository = diagnostics,
@@ -112,5 +114,16 @@ class SettingsViewModelTest {
         documents.failing = true
         viewModel.exportDiagnosticsTo("content://failing")
         assertFalse(assertIs<SettingsEvent.DiagnosticsExported>(viewModel.events.first()).success)
+    }
+
+    @Test
+    fun aFailedPreferenceWriteReportsTheFailure() = runTest {
+        val viewModel = viewModel(object : UserSettingsRepository by settings {
+            override suspend fun setShuffleCards(shuffle: Boolean) = throw IOException()
+        })
+
+        viewModel.setShuffleCards(false)
+        assertEquals(SettingsEvent.SaveFailed, viewModel.events.first())
+        assertTrue(settings.settings.value.shuffleCards)
     }
 }

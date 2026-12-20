@@ -48,7 +48,7 @@ import io.github.abhik9.vocabuilder.core.ui.MasteryPill
 import io.github.abhik9.vocabuilder.core.ui.PronounceButton
 import io.github.abhik9.vocabuilder.core.ui.StarButton
 import io.github.abhik9.vocabuilder.core.ui.WordMeaningSheet
-import io.github.abhik9.vocabuilder.core.ui.label
+import io.github.abhik9.vocabuilder.core.ui.WordMeanings
 import io.github.abhik9.vocabuilder.core.ui.title
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -184,93 +184,12 @@ private fun WordContent(
             }
         }
 
-        word.senses.forEachIndexed { index, sense -> SenseBlock(index + 1, sense, numbered = word.senses.size > 1) }
-
-        RelatedWords(
-            title = stringResource(R.string.feature_words_synonyms),
-            words = word.synonyms,
-            wordIds = state.relatedWordIds,
-            onOpenWord = onOpenWord,
-            onLookUp = onLookUp,
-        )
-        RelatedWords(
-            title = stringResource(R.string.feature_words_antonyms),
-            words = word.antonyms,
-            wordIds = state.relatedWordIds,
-            onOpenWord = onOpenWord,
-            onLookUp = onLookUp,
-        )
-
-        word.note?.let { note ->
-            Surface(
-                color = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(text = note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
-            }
+        WordMeanings(word, state.relatedWordIds.keys) { related ->
+            val id = state.relatedWordIds[related]
+            if (id != null) onOpenWord(id) else onLookUp(related)
         }
 
         ProgressCard(state.word.progress, state.today, onToggleKnown)
-    }
-}
-
-@Composable
-private fun SenseBlock(number: Int, sense: Sense, numbered: Boolean) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (numbered) Text("$number.", style = MaterialTheme.typography.titleMedium)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = sense.partOfSpeech.label(),
-                style = MaterialTheme.typography.labelLarge,
-                fontStyle = FontStyle.Italic,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(sense.definition, style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = sense.example,
-                style = MaterialTheme.typography.bodyLarge,
-                fontStyle = FontStyle.Italic,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-/** Related words as chips: those that are words of the app open their page, the others show their meanings. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun RelatedWords(
-    title: String,
-    words: List<String>,
-    wordIds: Map<String, String>,
-    onOpenWord: (String) -> Unit,
-    onLookUp: (String) -> Unit,
-) {
-    if (words.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            words.forEach { related ->
-                val id = wordIds[related]
-                if (id != null) {
-                    AssistChip(onClick = { onOpenWord(id) }, label = { Text(related) })
-                } else {
-                    AssistChip(
-                        onClick = { onLookUp(related) },
-                        label = { Text(related) },
-                        leadingIcon = {
-                            Icon(
-                                Icons.AutoMirrored.Outlined.MenuBook,
-                                contentDescription = null,
-                                modifier = Modifier.size(AssistChipDefaults.IconSize),
-                            )
-                        },
-                    )
-                }
-            }
-        }
     }
 }
 

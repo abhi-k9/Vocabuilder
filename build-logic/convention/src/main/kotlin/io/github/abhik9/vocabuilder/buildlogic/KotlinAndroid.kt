@@ -15,6 +15,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 internal fun Project.configureKotlinAndroid(commonExtension: CommonExtension) {
     commonExtension.apply {
         compileSdk = AndroidSdk.COMPILE
+        compileSdkMinor = AndroidSdk.COMPILE_MINOR
+        sourceSets.getByName("test").resources.directories.add(rootProject.file("gradle/test-resources").path)
 
         defaultConfig.apply {
             minSdk = AndroidSdk.MIN

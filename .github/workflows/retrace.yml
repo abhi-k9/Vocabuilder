@@ -10,7 +10,7 @@ on:
         description: Version the trace comes from, such as 1.1.0 ("Version" in the diagnostics)
         required: true
       stacktrace:
-        description: The stack trace
+        description: Redacted stack trace only. Inputs and logs are public.
         required: true
 
 permissions:
@@ -38,8 +38,9 @@ jobs:
           if [ "$(wc -l < "$RUNNER_TEMP/stacktrace.txt")" -le 1 ]; then
             sed -E -i 's/[[:space:]]+(at [^ ]+\()/\n\t\1/g; s/[[:space:]]+(Caused by: )/\n\1/g' "$RUNNER_TEMP/stacktrace.txt"
           fi
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: refs/tags/v${{ env.VERSION }}
       - name: Download the mapping from the release
         id: download
@@ -59,12 +60,12 @@ jobs:
         run: |
           # Same version, so the same code and the same R8 output as the release.
           ./gradlew :app:minifyReleaseWithR8 "-Pvocabuilder.versionName=$VERSION"
-          cp "$(find app/build -name mapping.txt -path "*release*" | sort | head -1)" "$RUNNER_TEMP/mapping.txt"
+          cp app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/mapping.txt"
       - name: Retrace
         run: |
-          # R8 names stack frames' source files after the mapping's hash, so a mismatch shows up here.
-          expected=$(grep -o 'r8-map-id-[0-9a-f]*' "$RUNNER_TEMP/stacktrace.txt" | head -1 | sed 's/r8-map-id-//')
-          actual=$(sed -n 's/^# pg_map_hash: SHA-256 //p' "$RUNNER_TEMP/mapping.txt")
+          # The DEX source marker carries pg_map_id. Recent R8 versions use a separate pg_map_hash.
+          expected=$(sed -nE 's/.*r8-map-id-([0-9a-f]+).*/\1/p' "$RUNNER_TEMP/stacktrace.txt" | head -1)
+          actual=$(sed -n 's/^# pg_map_id: //p' "$RUNNER_TEMP/mapping.txt")
           if [ -n "$expected" ] && [ "$expected" != "$actual" ]; then
             echo "::warning::The trace's mapping is $expected, but the mapping found is $actual. Check the version."
           fi
@@ -79,6 +80,7 @@ jobs:
                 com.android.tools.r8.retrace.Retrace "$@"
             fi
           }
+          set -o pipefail
           retrace "$RUNNER_TEMP/mapping.txt" "$RUNNER_TEMP/stacktrace.txt" | tee "$RUNNER_TEMP/retraced.txt"
           {
             echo '```'

@@ -49,4 +49,17 @@ class NavigatorTest {
         navigator.navigate(HomeNavKey)
         assertEquals(listOf<NavKey>(HomeNavKey), backStack)
     }
+
+    @Test
+    fun repeatedTapsAndCircularWordLinksReuseTheExistingEntry() {
+        navigator.navigate(WordsNavKey)
+        val abate = WordNavKey("gre:abate")
+        navigator.navigate(abate)
+        navigator.navigate(abate)
+        navigator.navigate(WordNavKey("gre:wane"))
+        navigator.navigate(abate)
+        assertEquals(listOf<NavKey>(HomeNavKey, WordsNavKey, abate), backStack)
+        navigator.replace(HomeNavKey)
+        assertEquals(listOf<NavKey>(HomeNavKey), backStack)
+    }
 }

@@ -15,8 +15,8 @@ class ExportDiagnosticsUseCase @Inject constructor(
     suspend operator fun invoke(uri: String): Boolean = try {
         documentStore.writeText(uri, diagnostics.report())
         true
-    } catch (e: IOException) {
-        log.record { "diagnostics: export failed: $e" }
+    } catch (_: IOException) {
+        log.record { "diagnostics: export failed" }
         false
     }
 }

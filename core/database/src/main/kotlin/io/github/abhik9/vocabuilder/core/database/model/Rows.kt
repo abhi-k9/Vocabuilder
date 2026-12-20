@@ -5,6 +5,8 @@ import androidx.room.Relation
 import io.github.abhik9.vocabuilder.core.model.Answer
 import java.time.Instant
 
+data class HeadwordRow(val id: String, val headword: String)
+
 /** A word with its first sense and its progress, if any, for lists. */
 data class WordSummaryRow(
     val id: String,

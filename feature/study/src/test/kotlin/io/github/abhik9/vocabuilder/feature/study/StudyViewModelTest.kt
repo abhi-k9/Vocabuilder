@@ -301,4 +301,15 @@ class StudyViewModelTest {
         assertEquals("vex", next.word.headword)
         assertNull(next.quiz?.chosen)
     }
+
+    @Test
+    fun answeringDismissesThePreviousCardsLookup() = runTest {
+        val viewModel = viewModel(StudyRequest(StudyMode.DECK, TestData.advancedDeck.id))
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.state()
+        viewModel.lookUp("irk")
+        assertNotNull(viewModel.relatedWord.value)
+        viewModel.answer(knew = true)
+        assertNull(viewModel.relatedWord.value)
+    }
 }

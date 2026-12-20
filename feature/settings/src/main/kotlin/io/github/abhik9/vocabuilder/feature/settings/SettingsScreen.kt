@@ -44,6 +44,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -56,7 +57,6 @@ import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -98,6 +98,8 @@ internal fun SettingsRoute(viewModel: SettingsViewModel) {
         viewModel.events.collect { event ->
             val message = when (event) {
                 SettingsEvent.ProgressReset -> R.string.feature_settings_reset_done
+
+                SettingsEvent.SaveFailed -> R.string.feature_settings_save_failed
 
                 is SettingsEvent.DiagnosticsExported -> if (event.success) {
                     R.string.feature_settings_diagnostics_exported
@@ -341,7 +343,7 @@ private fun AppearanceSection(
 ) {
     SectionHeader(stringResource(R.string.feature_settings_section_appearance))
     ListItem(
-        headlineContent = { Text(stringResource(R.string.feature_settings_theme)) },
+        content = { Text(stringResource(R.string.feature_settings_theme)) },
         leadingContent = { Icon(Icons.Outlined.DarkMode, contentDescription = null) },
         supportingContent = {
             SegmentedChoices(ThemeMode.entries, settings.themeMode, onThemeModeChange) { it.label() }
@@ -369,7 +371,7 @@ private fun StudySection(
     SectionHeader(stringResource(R.string.feature_settings_section_study))
     NewWordsRow(settings.newWordsPerDay, onNewWordsPerDayChange)
     ListItem(
-        headlineContent = { Text(stringResource(R.string.feature_settings_card_front)) },
+        content = { Text(stringResource(R.string.feature_settings_card_front)) },
         leadingContent = { Icon(Icons.Outlined.Style, contentDescription = null) },
         supportingContent = {
             Column {
@@ -398,11 +400,17 @@ private fun StudySection(
 @Composable
 private fun NewWordsRow(newWordsPerDay: Int, onChange: (Int) -> Unit) {
     val range = UserSettings.NEW_WORDS_PER_DAY_RANGE
-    var value by remember(newWordsPerDay) { mutableFloatStateOf(newWordsPerDay.toFloat()) }
-    val shown = value.roundToInt()
+    val slider = remember(newWordsPerDay) {
+        SliderState(
+            value = newWordsPerDay.toFloat(),
+            steps = (range.last - range.first) / NEW_WORDS_STEP - 1,
+            trackRange = range.first.toFloat()..range.last.toFloat(),
+        )
+    }
+    val shown = slider.value.roundToInt()
     val label = stringResource(R.string.feature_settings_new_words)
     ListItem(
-        headlineContent = { Text(label) },
+        content = { Text(label) },
         leadingContent = { Icon(Icons.Outlined.WbSunny, contentDescription = null) },
         supportingContent = {
             Column {
@@ -415,11 +423,9 @@ private fun NewWordsRow(newWordsPerDay: Int, onChange: (Int) -> Unit) {
                 )
                 Slider(
                     modifier = Modifier.semantics { contentDescription = label },
-                    value = value,
-                    onValueChange = { value = it },
-                    onValueChangeFinished = { onChange(value.roundToInt()) },
-                    valueRange = range.first.toFloat()..range.last.toFloat(),
-                    steps = (range.last - range.first) / NEW_WORDS_STEP - 1,
+                    state = slider,
+                    onValueChange = { slider.value = it },
+                    onValueChangeFinished = { onChange(slider.value.roundToInt()) },
                 )
             }
         },
@@ -495,7 +501,7 @@ private fun AboutSection(appInfo: AppInfo) {
 @Composable
 private fun SettingsRow(icon: ImageVector, title: String, subtitle: String, onClick: (() -> Unit)? = null) {
     ListItem(
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         supportingContent = { Text(subtitle) },
         leadingContent = { Icon(icon, contentDescription = null) },
         modifier = if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier,
@@ -512,7 +518,7 @@ private fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         supportingContent = { Text(subtitle) },
         leadingContent = { Icon(icon, contentDescription = null) },
         trailingContent = { Switch(checked = checked, onCheckedChange = null) },

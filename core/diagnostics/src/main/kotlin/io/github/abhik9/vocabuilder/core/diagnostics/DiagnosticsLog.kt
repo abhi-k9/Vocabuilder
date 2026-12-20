@@ -35,7 +35,7 @@ class DiagnosticsLog internal constructor(
     context: Context,
     private val clock: Clock,
     private val writer: Executor,
-    private val maxFileBytes: Long,
+    private val maxFileBytes: Int,
 ) : EventLog {
     @Inject
     constructor(@ApplicationContext context: Context, clock: Clock) : this(
@@ -89,8 +89,11 @@ class DiagnosticsLog internal constructor(
         val default = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             // Never let diagnostics get in the way of the regular crash handling.
-            runCatching { recordNow { "crash in ${thread.name}: ${error.stackTraceToString()}" } }
-            default?.uncaughtException(thread, error)
+            try {
+                recordNow { "crash in ${thread.name}: ${error.diagnosticTrace()}" }
+            } finally {
+                default?.uncaughtException(thread, error)
+            }
         }
     }
 
@@ -106,6 +109,7 @@ class DiagnosticsLog internal constructor(
             previous.delete()
             current.delete()
             _size.value = storedSize()
+            if (previous.exists() || current.exists()) throw IOException("Could not clear diagnostics")
         }
     }
 
@@ -118,7 +122,7 @@ class DiagnosticsLog internal constructor(
         val text = try {
             message()
         } catch (e: RuntimeException) {
-            "<message failed: $e>"
+            "<message failed: ${e.javaClass.name}>"
         }
         val now = OffsetDateTime.now(clock).truncatedTo(ChronoUnit.MILLIS)
         return "$now [${Thread.currentThread().name}] $text\n"
@@ -127,13 +131,21 @@ class DiagnosticsLog internal constructor(
     private fun append(line: String) = synchronized(lock) {
         try {
             dir.mkdirs()
-            if (current.length() >= maxFileBytes) {
-                previous.delete()
-                current.renameTo(previous)
+            val bytes = line.toByteArray()
+            val entry = if (bytes.size <= maxFileBytes) {
+                bytes
+            } else {
+                // Cut before a complete UTF-8 character and keep the next entry on its own line.
+                var end = maxFileBytes - 1
+                while (end > 0 && (bytes[end].toInt() and 0xc0) == 0x80) end--
+                bytes.copyOf(end + 1).also { it[end] = '\n'.code.toByte() }
             }
-            current.appendText(line)
-        } catch (e: IOException) {
-            Log.w(TAG, "Couldn't record diagnostics", e)
+            if (current.length() + entry.size > maxFileBytes && !current.renameTo(previous)) {
+                throw IOException("Could not rotate log")
+            }
+            current.appendBytes(entry)
+        } catch (_: IOException) {
+            Log.w(TAG, "Couldn't record diagnostics")
         }
         _size.value = storedSize()
     }
@@ -144,9 +156,18 @@ class DiagnosticsLog internal constructor(
         const val TAG = "Vocabuilder"
         const val PREFERENCES_NAME = "diagnostics"
         const val KEY_RECORDING = "recording"
-        const val MAX_FILE_BYTES = 256 * 1024L
+        const val MAX_FILE_BYTES = 256 * 1024
     }
 }
 
 internal val Context.isDebuggable: Boolean
     get() = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+// Provider exception messages can include private document names. Keep retraceable frames and types only.
+internal fun Throwable.diagnosticTrace(): String = buildString {
+    generateSequence(this@diagnosticTrace) { it.cause }.take(10).forEachIndexed { index, error ->
+        if (index > 0) append("\nCaused by: ")
+        append(error.javaClass.name)
+        for (frame in error.stackTrace.take(128)) append("\n\tat ").append(frame)
+    }
+}

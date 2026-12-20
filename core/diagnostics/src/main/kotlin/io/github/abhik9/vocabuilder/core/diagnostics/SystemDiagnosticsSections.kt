@@ -11,11 +11,6 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.pm.PackageInfoCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.abhik9.vocabuilder.core.common.diagnostics.DiagnosticsSection
-import java.time.Instant
-import java.time.OffsetDateTime
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
-import java.util.Locale
 import javax.inject.Inject
 
 internal class AppDiagnosticsSection @Inject constructor(
@@ -28,7 +23,6 @@ internal class AppDiagnosticsSection @Inject constructor(
         return listOf(
             "Version: ${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)}), ${context.packageName}",
             "Debuggable: ${context.isDebuggable}",
-            "Installed: ${info.firstInstallTime.asDateTime()}, updated: ${info.lastUpdateTime.asDateTime()}",
         )
     }
 
@@ -50,9 +44,7 @@ internal class DeviceDiagnosticsSection @Inject constructor(
         val metrics = context.resources.displayMetrics
         val nightMode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         return listOf(
-            "Device: ${Build.MANUFACTURER} ${Build.MODEL}, build ${Build.DISPLAY}",
             "Android: ${Build.VERSION.RELEASE} (API $SDK_INT)",
-            "Locale: ${Locale.getDefault().toLanguageTag()}, time zone: ${ZoneId.systemDefault()}",
             "Screen: ${metrics.widthPixels}x${metrics.heightPixels} px, density ${metrics.density}, " +
                 "font scale ${configuration.fontScale}, dark: $nightMode",
         )
@@ -76,8 +68,7 @@ internal class ProcessExitsDiagnosticsSection @Inject constructor(
         .getHistoricalProcessExitReasons(context.packageName, 0, MAX_EXITS)
         .map { exit ->
             val reason = EXIT_REASONS.getOrNull(exit.reason) ?: "reason ${exit.reason}"
-            "${exit.timestamp.asDateTime()} $reason, status ${exit.status}, importance ${exit.importance}: " +
-                exit.description.orEmpty()
+            "$reason, status ${exit.status}, importance ${exit.importance}"
         }
 
     private companion object {
@@ -91,6 +82,3 @@ internal class ProcessExitsDiagnosticsSection @Inject constructor(
         )
     }
 }
-
-private fun Long.asDateTime(): OffsetDateTime =
-    OffsetDateTime.ofInstant(Instant.ofEpochMilli(this), ZoneId.systemDefault()).truncatedTo(ChronoUnit.SECONDS)
