@@ -2,14 +2,23 @@ package io.github.abhik9.vocabuilder.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,16 +28,79 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import io.github.abhik9.vocabuilder.core.designsystem.theme.VocabuilderTheme
 import io.github.abhik9.vocabuilder.core.model.Meaning
+import io.github.abhik9.vocabuilder.core.model.Word
+
+/** Cards open a sheet for every link. Word pages can also navigate directly to other study words. */
+@Composable
+fun WordMeanings(
+    word: Word,
+    linkedWords: Set<String> = emptySet(),
+    compact: Boolean = false,
+    onLookUp: (String) -> Unit,
+) {
+    Senses(word.senses, compact)
+    RelatedWords(stringResource(R.string.core_ui_synonyms), word.synonyms, linkedWords, compact, onLookUp)
+    RelatedWords(stringResource(R.string.core_ui_antonyms), word.antonyms, linkedWords, compact, onLookUp)
+    word.note?.let { note ->
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = note,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(if (compact) 12.dp else 16.dp),
+            )
+        }
+    }
+}
+
+/** Related words as chips: those that are words of the app open their page, the others show their meanings. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RelatedWords(
+    title: String,
+    words: List<String>,
+    linkedWords: Set<String>,
+    compact: Boolean,
+    onLookUp: (String) -> Unit,
+) {
+    if (words.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(if (compact) 0.dp else 4.dp)) {
+        val dictionaryIcon: @Composable () -> Unit = {
+            Icon(
+                Icons.AutoMirrored.Outlined.MenuBook,
+                contentDescription = null,
+                modifier = Modifier.size(AssistChipDefaults.IconSize),
+            )
+        }
+        val labelStyle = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmall
+        Text(title, style = labelStyle, color = MaterialTheme.colorScheme.primary)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            words.forEach { related ->
+                AssistChip(
+                    onClick = { onLookUp(related) },
+                    label = { Text(related) },
+                    leadingIcon = if (related in linkedWords) null else dictionaryIcon,
+                )
+            }
+        }
+    }
+}
 
 /** A word's meanings, one after the other in the enclosing column, numbered if there are several. */
 @Composable
-fun Senses(senses: List<Meaning>) {
+private fun Senses(senses: List<Meaning>, compact: Boolean) {
+    val definitionStyle = if (compact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium
+    val exampleStyle = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge
     senses.forEachIndexed { index, sense ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (senses.size > 1) {
                 Text(
                     text = stringResource(R.string.core_ui_sense_number, index + 1),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = definitionStyle,
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -38,11 +110,11 @@ fun Senses(senses: List<Meaning>) {
                     fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(text = sense.definition, style = MaterialTheme.typography.bodyLarge)
+                Text(text = sense.definition, style = definitionStyle)
                 sense.example?.let { example ->
                     Text(
                         text = example,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = exampleStyle,
                         fontStyle = FontStyle.Italic,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -91,7 +163,7 @@ fun WordMeaningSheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                Senses(meanings)
+                Senses(meanings, compact = true)
             }
             if (fromWordNet) {
                 Text(

@@ -20,8 +20,10 @@ import json
 import os
 import re
 import sys
+import tempfile
 import unicodedata
 import urllib.request
+from functools import cache
 import xml.etree.ElementTree as ElementTree
 
 WORDNET_URL = "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz"
@@ -48,13 +50,13 @@ def load_packs():
     """For every synonym or antonym that isn't a word of the packs, the words listing it, with their parts of speech."""
     headwords = set()
     listed_by = collections.defaultdict(list)
-    with open(os.path.join(CONTENT, "index.json")) as file:
+    with open(os.path.join(CONTENT, "index.json"), encoding="utf-8") as file:
         packs = json.load(file)["packs"]
     for pack in packs:
-        with open(os.path.join(CONTENT, pack, "pack.json")) as file:
+        with open(os.path.join(CONTENT, pack, "pack.json"), encoding="utf-8") as file:
             decks = json.load(file)["decks"]
         for deck in decks:
-            with open(os.path.join(CONTENT, pack, f"{deck}.json")) as file:
+            with open(os.path.join(CONTENT, pack, f"{deck}.json"), encoding="utf-8") as file:
                 for word in json.load(file)["words"]:
                     headwords.add(word["word"].lower())
                     parts_of_speech = {sense["pos"] for sense in word["senses"]}
@@ -68,7 +70,7 @@ class WordNet:
     """The parts of Open English WordNet needed here: entries by written form, their senses, and synsets."""
 
     def __init__(self, path):
-        self.entries_by_form = collections.defaultdict(list)  # lowercase lemma or form -> [(entry id, is lemma)]
+        self.lemmas = collections.defaultdict(list)
         self.entries = {}  # entry id -> (lemma, [sense ids])
         self.senses = {}  # sense id -> (synset id, [(relation, target sense id)])
         self.synsets = {}  # synset id -> (part of speech, definition, [examples], [(relation, target synset id)])
@@ -105,9 +107,7 @@ class WordNet:
             self.senses[sense.get("id")] = (sense.get("synset"), relations)
         entry_id = element.get("id")
         self.entries[entry_id] = (lemma, sense_ids)
-        self.entries_by_form[lemma.lower()].append((entry_id, True))
-        for form in element.findall("Form"):
-            self.entries_by_form[form.get("writtenForm").lower()].append((entry_id, False))
+        self.lemmas[lemma.lower()].append(entry_id)
 
     def _add_synset(self, element):
         definition = element.find("Definition")
@@ -133,15 +133,17 @@ class WordNet:
         WordNet writes "blase" and "buildup". Inflected forms it lists ("copied") are left out: listed as synonyms,
         they're adjectives, which WordNet doesn't have."""
         for variant in variants(word):
-            lemmas = [entry_id for entry_id, is_lemma in self.entries_by_form.get(variant, []) if is_lemma]
+            lemmas = self.lemmas.get(variant)
             if lemmas:
                 return lemmas
         return []
 
+    @cache
     def siblings(self, synset_id):
         """The synsets that share a broader meaning with this one, as "launch" and "instigate" share "start"."""
         return {sibling for parent in self.hypernyms[synset_id] for sibling in self.hyponyms[parent]}
 
+    @cache
     def synsets_of(self, word):
         return {self.senses[sense_id][0] for entry_id in self.lemma_entries(word) for sense_id in self.entries[entry_id][1]}
 
@@ -238,7 +240,7 @@ def choose_senses(wordnet, word, listed_by):
             continue
         definitions.add(definition)
         sense = {"pos": POS_NAMES[pos], "definition": definition}
-        example = next((clean_example(e) for e in examples if uses_word(word, clean_example(e))), None)
+        example = next((e for e in map(clean_example, examples) if uses_word(word, e)), None)
         if example:
             sense["example"] = example
         senses.append(sense)
@@ -246,22 +248,37 @@ def choose_senses(wordnet, word, listed_by):
 
 
 def wordnet_file():
-    if len(sys.argv) > 1:
-        return sys.argv[1]
-    path = os.path.join(ROOT, "build", "english-wordnet-2025.xml.gz")
-    if not os.path.exists(path):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        print(f"Downloading {WORDNET_URL}", file=sys.stderr)
-        urllib.request.urlretrieve(WORDNET_URL, path)
+    if len(sys.argv) > 2:
+        sys.exit("Usage: build-dictionary.py [english-wordnet-2025.xml.gz]")
+    if len(sys.argv) == 2:
+        return verify_source(sys.argv[1])
+    directory = os.path.join(ROOT, "build")
+    path = os.path.join(directory, "english-wordnet-2025.xml.gz")
+    if os.path.exists(path):
+        return verify_source(path)
+
+    os.makedirs(directory, exist_ok=True)
+    print(f"Downloading {WORDNET_URL}", file=sys.stderr)
+    with tempfile.TemporaryDirectory(dir=directory) as temporary:
+        download = os.path.join(temporary, "wordnet.gz")
+        urllib.request.urlretrieve(WORDNET_URL, download)
+        os.replace(verify_source(download), path)
+    return path
+
+
+def verify_source(path):
+    digest = hashlib.sha256()
     with open(path, "rb") as file:
-        if hashlib.sha256(file.read()).hexdigest() != WORDNET_SHA256:
-            sys.exit(f"{path} isn't Open English WordNet 2025: its checksum doesn't match")
+        for block in iter(lambda: file.read(65536), b""):
+            digest.update(block)
+    if digest.hexdigest() != WORDNET_SHA256:
+        sys.exit(f"{path} does not match Open English WordNet 2025. Check the source or remove the cached file.")
     return path
 
 
 def main():
     listed_by = load_packs()
-    with open(os.path.join(DICTIONARY, "written.json")) as file:
+    with open(os.path.join(DICTIONARY, "written.json"), encoding="utf-8") as file:
         written = {entry["word"] for entry in json.load(file)["entries"]}
     wordnet = WordNet(wordnet_file())
     entries, missing = [], []
@@ -273,10 +290,13 @@ def main():
             entries.append({"word": word, "senses": senses})
         else:
             missing.append(word)
-    with open(os.path.join(DICTIONARY, "wordnet.json"), "w") as file:
-        file.write('{"entries": [\n')
-        file.write(",\n".join(json.dumps(entry, ensure_ascii=False) for entry in entries))
-        file.write("\n]}\n")
+    with tempfile.TemporaryDirectory(dir=DICTIONARY) as temporary:
+        output = os.path.join(temporary, "wordnet.json")
+        with open(output, "w", encoding="utf-8", newline="\n") as file:
+            file.write('{"entries": [\n')
+            file.write(",\n".join(json.dumps(entry, ensure_ascii=False) for entry in entries))
+            file.write("\n]}\n")
+        os.replace(output, os.path.join(DICTIONARY, "wordnet.json"))
     print(f"{len(entries)} words from WordNet, {len(written)} written, {len(missing)} missing", file=sys.stderr)
     for word in missing:
         listing = ", ".join(sorted({headword for headword, _ in listed_by[word]}))

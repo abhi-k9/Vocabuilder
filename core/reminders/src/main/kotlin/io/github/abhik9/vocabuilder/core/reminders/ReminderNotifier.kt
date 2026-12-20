@@ -14,11 +14,14 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Shows the reminder's notification, which opens the app. */
-class ReminderNotifier @Inject constructor(
+fun interface ReminderNotifier {
+    fun show(cards: Int): Boolean
+}
+
+internal class AndroidReminderNotifier @Inject constructor(
     @param:ApplicationContext private val context: Context,
-) {
-    /** Returns false if notifications aren't allowed. */
-    fun show(cards: Int): Boolean {
+) : ReminderNotifier {
+    override fun show(cards: Int): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
@@ -34,6 +37,9 @@ class ReminderNotifier @Inject constructor(
                 .setDescription(context.getString(R.string.core_reminders_channel_description))
                 .build(),
         )
+        if (manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManagerCompat.IMPORTANCE_NONE) {
+            return false
+        }
         val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
             ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             ?.let { PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_IMMUTABLE) }
@@ -45,8 +51,13 @@ class ReminderNotifier @Inject constructor(
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        manager.notify(NOTIFICATION_ID, notification)
-        return true
+        return try {
+            manager.notify(NOTIFICATION_ID, notification)
+            true
+        } catch (_: SecurityException) {
+            // Permission may have been revoked since the check.
+            false
+        }
     }
 
     private companion object {

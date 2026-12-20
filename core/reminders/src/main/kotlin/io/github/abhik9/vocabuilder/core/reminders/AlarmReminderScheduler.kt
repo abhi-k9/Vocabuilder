@@ -10,7 +10,6 @@ import io.github.abhik9.vocabuilder.core.domain.reminder.ReminderScheduler
 import io.github.abhik9.vocabuilder.core.domain.reminder.nextReminderAt
 import java.time.Clock
 import java.time.LocalTime
-import java.time.ZoneId
 import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -28,8 +27,7 @@ internal class AlarmReminderScheduler @Inject constructor(
     private val alarmManager: AlarmManager get() = context.getSystemService(AlarmManager::class.java)
 
     override fun schedule(time: LocalTime) {
-        // The zone as it is now, as the phone may have moved to another since the app started.
-        val at = nextReminderAt(ZonedDateTime.ofInstant(clock.instant(), ZoneId.systemDefault()), time)
+        val at = nextReminderAt(ZonedDateTime.now(clock), time)
         alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), alarm())
         log.record { "reminder: set for $at" }
     }

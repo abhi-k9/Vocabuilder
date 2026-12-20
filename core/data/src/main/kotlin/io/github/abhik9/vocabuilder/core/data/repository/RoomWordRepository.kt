@@ -23,6 +23,9 @@ internal class RoomWordRepository @Inject constructor(
     override fun observeDecks(): Flow<List<Deck>> =
         contentDao.observeDecks().map { decks -> decks.map { it.asExternalModel() } }.distinctUntilChanged()
 
+    override fun observeHeadwordIds(): Flow<Map<String, String>> =
+        contentDao.observeHeadwords().map { rows -> rows.associate { it.headword.lowercase() to it.id } }
+
     override fun observeWordSummaries(): Flow<List<WordSummary>> =
         contentDao.observeWordSummaries().map { rows -> rows.map { it.asExternalModel() } }.distinctUntilChanged()
 

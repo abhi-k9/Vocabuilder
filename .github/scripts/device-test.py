@@ -19,10 +19,11 @@ import xml.etree.ElementTree as ElementTree
 
 NAMESPACE = "io.github.abhik9.vocabuilder"
 
-apk, out = sys.argv[1], sys.argv[2]
+if len(sys.argv) != 3:
+    sys.exit("Usage: device-test.py <APK> <output directory>")
+apk, out = sys.argv[1:]
 os.makedirs(out, exist_ok=True)
 steps = 0
-package = None
 
 
 def adb(*args, check=True, timeout=120):
@@ -41,11 +42,12 @@ def log(message):
 
 def save_logs():
     with open(os.path.join(out, "logcat.txt"), "w") as file:
-        file.write(adb("logcat", "-d", "-v", "time", check=False))
-    crash = adb("logcat", "-d", "-b", "crash", check=False)
-    if crash.strip():
-        with open(os.path.join(out, "crash.txt"), "w") as file:
-            file.write(crash)
+        file.write(adb("logcat", "-d", "--pid", app_pid, "-v", "time", check=False))
+    crash = adb("logcat", "-d", "--pid", app_pid, "-b", "crash", check=False)
+    if "FATAL EXCEPTION" not in crash and "Fatal signal" not in crash and "backtrace:" not in crash:
+        return ""
+    with open(os.path.join(out, "crash.txt"), "w") as file:
+        file.write(crash)
     return crash
 
 
@@ -68,8 +70,9 @@ def fail(message):
 
 
 def check_alive(step):
-    if not adb("shell", "pidof", package, check=False).strip():
-        fail(f"the app is no longer running after: {step}")
+    current = adb("shell", "pidof", package, check=False).strip()
+    if not current or current != app_pid:
+        fail(f"the app stopped or restarted after: {step}")
 
 
 def screen():
@@ -102,7 +105,7 @@ def snapshot(name):
     steps += 1
     base = os.path.join(out, f"{steps:02d}-{name}")
     with open(base + ".png", "wb") as file:
-        file.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+        file.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, check=True, timeout=60).stdout)
     hierarchy = screen()
     with open(base + ".xml", "w") as file:
         file.write(hierarchy)
@@ -110,8 +113,8 @@ def snapshot(name):
 
 
 def wait_for(pattern, step, timeout=30):
-    deadline = time.time() + timeout
-    while time.time() < deadline:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
         check_alive(step)
         node = find(screen(), pattern)
         if node is not None:
@@ -240,6 +243,8 @@ def wait_until_ready():
         if system_ready():
             break
         time.sleep(3)
+    else:
+        sys.exit("Android services did not become ready")
     time.sleep(10)
 
 
@@ -263,15 +268,22 @@ for attempt in range(4):
         time.sleep(15)
         wait_until_ready()
 packages = adb("shell", "pm", "list", "packages", NAMESPACE).split()
-package = next(p.removeprefix("package:") for p in packages if p.startswith("package:"))
+installed = [p.removeprefix("package:") for p in packages if p in {f"package:{NAMESPACE}", f"package:{NAMESPACE}.debug"}]
+if len(installed) != 1:
+    sys.exit("Expected one Vocabuilder build on the test device")
+package = installed[0]
 log(f"Installed {package}")
-adb("logcat", "-b", "all", "-c", check=False)
 
 # Just installed, the app's activity may not be registered yet on a system still settling, as on Android 17
 # emulators: "Activity class ... does not exist".
 for attempt in range(5):
     try:
-        adb("shell", "am", "start", "-W", "-n", f"{package}/{NAMESPACE}.MainActivity")
+        result = adb("shell", "am", "start", "-W", "-n", f"{package}/{NAMESPACE}.MainActivity")
+        app_pid = adb("shell", "pidof", package, check=False).strip()
+        if "Error:" in result:
+            raise RuntimeError(f"Could not launch {package}: {result}")
+        if not app_pid:
+            sys.exit(f"{package} exited during startup")
         break
     except RuntimeError as e:
         if attempt == 4:
@@ -296,15 +308,15 @@ back()
 
 # The daily review.
 tap("Today")
-if find(screen(), "Start") is not None:
-    tap("Start")
-    study_one_card("Knew it")
-    back()
+tap("Start")
+study_one_card("Knew it")
+back()
 
 tap("Words")
 tap("Settings")
 
 if not looked_up:
     log("warning: no card showed a synonym to look up")
-save_logs()
+if save_logs():
+    sys.exit("A crash was recorded during the device test")
 log("PASS: no crash")

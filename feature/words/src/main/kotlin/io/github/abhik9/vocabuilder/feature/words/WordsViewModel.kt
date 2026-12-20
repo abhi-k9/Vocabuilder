@@ -34,7 +34,7 @@ sealed interface WordsUiState {
 class WordsViewModel @Inject constructor(
     wordRepository: WordRepository,
     private val savedState: SavedStateHandle,
-    @param:Dispatcher(AppDispatcher.Default) dispatcher: CoroutineDispatcher,
+    @Dispatcher(AppDispatcher.Default) dispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     val query: StateFlow<String> = savedState.getStateFlow("query", "")
     private val filter = savedState.getStateFlow("filter", WordFilter.ALL)

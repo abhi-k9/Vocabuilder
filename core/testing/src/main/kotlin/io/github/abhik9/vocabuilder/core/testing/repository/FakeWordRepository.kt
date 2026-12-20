@@ -21,6 +21,9 @@ class FakeWordRepository private constructor(
 
     override fun observeDecks(): Flow<List<Deck>> = flowOf(TestData.decks)
 
+    override fun observeHeadwordIds(): Flow<Map<String, String>> =
+        flowOf(words.associate { it.headword.lowercase() to it.id })
+
     override fun observeWordSummaries(): Flow<List<WordSummary>> = progressRepository.progress.map { progress ->
         words.map { word ->
             WordSummary(

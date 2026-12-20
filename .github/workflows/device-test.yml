@@ -2,7 +2,7 @@ name: Device test
 
 # Installs Vocabuilder on an Android emulator and goes through its main screens as a user would, studying a deck and
 # the daily review, then fails if the app crashed. A crash is retraced with the build's R8 mapping, and the results
-# (screenshots, screen dumps, logcat, the app's diagnostics log) are uploaded. See .github/scripts/device-test.py.
+# (screenshots, screen dumps, logcat) are uploaded. See .github/scripts/device-test.py.
 #
 # On demand only (Actions → Device test → Run workflow): it takes several minutes, and emulators are less reliable
 # than the unit tests of the CI workflow.
@@ -36,7 +36,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Download the release
         if: inputs.release != ''
@@ -44,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE: ${{ inputs.release }}
         run: |
+          [[ "$RELEASE" =~ ^v[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || exit 1
           gh release download "$RELEASE" --pattern "*.apk" --pattern "*-mapping.txt" --dir dist
           mv dist/*.apk dist/app.apk
           mv dist/*-mapping.txt dist/mapping.txt
@@ -76,6 +79,7 @@ jobs:
         env:
           API: ${{ inputs.api }}
         run: |
+          [[ "$API" =~ ^[0-9]{2}$ ]] || exit 1
           sdkmanager=$(find "$ANDROID_HOME/cmdline-tools" -path "*/bin/sdkmanager" | sort -V | tail -n 1)
           packages=$("$sdkmanager" --list 2>/dev/null | awk '{ print $1 }' | sort -u)
           platform=$(grep -E "^platforms;android-${API}(\.[0-9]+)?$" <<< "$packages" | sort -V | tail -n 1 || true)
@@ -95,7 +99,7 @@ jobs:
 
       # Creates the AVD, boots the emulator, runs the script, then shuts the emulator down.
       - name: Go through the app
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ steps.sdk.outputs.api-level }}
           system-image-api-level: ${{ steps.sdk.outputs.image-api-level }}
@@ -121,7 +125,7 @@ jobs:
 
       - name: Upload the results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: device-test-api-${{ inputs.api }}
           path: ${{ runner.temp }}/device-test

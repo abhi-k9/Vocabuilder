@@ -30,7 +30,7 @@ internal object DataStoreModule {
         @Dispatcher(AppDispatcher.IO) ioDispatcher: CoroutineDispatcher,
         @ApplicationScope scope: CoroutineScope,
     ): DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        // A corrupt settings file shouldn't crash the app: fall back to the defaults.
+        // A corrupt settings file falls back to defaults.
         corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
         scope = scope + ioDispatcher,
         produceFile = { context.preferencesDataStoreFile("user_settings") },

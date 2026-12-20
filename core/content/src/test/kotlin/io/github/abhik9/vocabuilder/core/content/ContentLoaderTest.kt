@@ -165,4 +165,22 @@ class ContentLoaderTest {
         assertEquals("gre:laissez-faire", ContentLoader.wordId("gre", "laissez-faire"))
         assertEquals("sat:abate", ContentLoader.wordId("sat", "Abate"))
     }
+
+    @Test
+    fun rejectsDuplicateDecksAndMissingSensesBeforeImport() {
+        val pack = files.getValue("gre/pack.json")
+        files["gre/pack.json"] = pack.replace("common-01", "advanced-01")
+        assertFailsWith<ContentException> { loader.load("gre") }
+
+        files["gre/pack.json"] = pack
+        files["gre/advanced-01.json"] =
+            """{"level":"advanced","number":1,"words":[{"word":"obviate","senses":[]}]}"""
+        assertFailsWith<ContentException> { loader.load("gre") }
+    }
+
+    @Test
+    fun ioFailuresUseTheSameRecoveryPathAsMissingFiles() {
+        val broken = ContentLoader { throw java.io.IOException("read failed") }
+        assertFailsWith<ContentException> { broken.loadDictionary() }
+    }
 }

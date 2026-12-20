@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import io.github.abhik9.vocabuilder.core.database.model.DeckEntity
+import io.github.abhik9.vocabuilder.core.database.model.HeadwordRow
 import io.github.abhik9.vocabuilder.core.database.model.PackEntity
 import io.github.abhik9.vocabuilder.core.database.model.PopulatedWord
 import io.github.abhik9.vocabuilder.core.database.model.PopulatedWordWithProgress
@@ -20,6 +21,9 @@ interface ContentDao {
     @Query("SELECT fingerprint FROM packs WHERE id = :packId")
     suspend fun fingerprint(packId: String): String?
 
+    @Query("UPDATE packs SET position = :position WHERE id = :packId AND position != :position")
+    suspend fun updatePosition(packId: String, position: Int)
+
     @Query("SELECT * FROM packs ORDER BY position")
     fun observePacks(): Flow<List<PackEntity>>
 
@@ -31,6 +35,9 @@ interface ContentDao {
         """,
     )
     fun observeDecks(): Flow<List<DeckEntity>>
+
+    @Query("SELECT id, headword FROM words")
+    fun observeHeadwords(): Flow<List<HeadwordRow>>
 
     // One row per word for lists and study planning. Sense zero supplies its main meaning.
     // The left join keeps new words visible before the learner has studied or starred them.

@@ -103,4 +103,15 @@ class StudySessionTest {
         assertTrue(session.isFinished)
         assertEquals(SessionSummary(studied = 3, knewFirstTime = 2, missed = 1, newlyMastered = 1), session.summary())
     }
+
+    @Test
+    fun repeatedMissesAndUndoKeepTheOriginalWordCount() {
+        var session = StudySession(listOf("a"))
+        repeat(100) { session = session.answer(knew = false) }
+        assertEquals(1, session.wordCount)
+        assertEquals(0, session.doneCount)
+        val finished = session.answer(knew = true)
+        assertEquals(1, finished.doneCount)
+        assertEquals(session, finished.undo())
+    }
 }

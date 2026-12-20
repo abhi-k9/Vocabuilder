@@ -56,7 +56,7 @@ import androidx.compose.ui.unit.dp
 import io.github.abhik9.vocabuilder.core.designsystem.theme.VocabuilderTheme
 import io.github.abhik9.vocabuilder.core.model.CardFront
 import io.github.abhik9.vocabuilder.core.model.Word
-import io.github.abhik9.vocabuilder.core.ui.Senses
+import io.github.abhik9.vocabuilder.core.ui.WordMeanings
 import io.github.abhik9.vocabuilder.core.ui.label
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -279,48 +279,7 @@ private fun CardBackFace(word: Word, onLookUp: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(text = word.headword, style = VocabuilderTheme.wordTypography.title)
-        Senses(word.senses)
-        RelatedWords(stringResource(R.string.feature_study_synonyms), word.synonyms, onLookUp)
-        RelatedWords(stringResource(R.string.feature_study_antonyms), word.antonyms, onLookUp)
-        word.note?.let { note ->
-            Surface(
-                color = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(text = note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
-            }
-        }
-    }
-}
-
-/** Synonyms or antonyms as chips that look the word up: its meanings, and a button to hear it. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun RelatedWords(
-    title: String,
-    words: List<String>,
-    onLookUp: (String) -> Unit,
-) {
-    if (words.isEmpty()) return
-    Column {
-        Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            words.forEach { related ->
-                AssistChip(
-                    onClick = { onLookUp(related) },
-                    label = { Text(related) },
-                    leadingIcon = {
-                        Icon(
-                            Icons.AutoMirrored.Outlined.MenuBook,
-                            contentDescription = null,
-                            modifier = Modifier.size(AssistChipDefaults.IconSize),
-                        )
-                    },
-                )
-            }
-        }
+        WordMeanings(word, compact = true, onLookUp = onLookUp)
     }
 }
 

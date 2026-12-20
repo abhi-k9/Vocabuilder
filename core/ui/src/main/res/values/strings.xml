@@ -26,6 +26,8 @@
     <string name="core_ui_pos_adjective_short">adj.</string>
     <string name="core_ui_pos_adverb_short">adv.</string>
 
+    <string name="core_ui_synonyms">Synonyms</string>
+    <string name="core_ui_antonyms">Antonyms</string>
     <string name="core_ui_sense_number">%1$d.</string>
     <string name="core_ui_pronounce">Say the word</string>
     <string name="core_ui_back">Back</string>

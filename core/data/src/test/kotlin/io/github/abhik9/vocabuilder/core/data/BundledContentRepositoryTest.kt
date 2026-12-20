@@ -75,6 +75,7 @@ class BundledContentRepositoryTest {
         val words = RoomWordRepository(database.contentDao())
         assertEquals(listOf("abate", "wane"), words.observeWordSummaries().first().map { it.headword }.sorted())
         assertEquals(listOf("gre/common-01"), words.observeDecks().first().map { it.id })
+        assertEquals(mapOf("abate" to "gre:abate", "wane" to "gre:wane"), words.observeHeadwordIds().first())
         assertTrue(log.messages.single().startsWith("content: copied gre, 2 words in "), log.messages.single())
     }
 
@@ -169,4 +170,33 @@ class BundledContentRepositoryTest {
         ioDispatcher = dispatcher,
         log = log,
     )
+
+    @Test
+    fun reorderingTheIndexUpdatesUnchangedPacks() = runTest {
+        files["index.json"] = """{"packs":["gre","extra"]}"""
+        files["extra/pack.json"] = """{"id":"extra","name":"Extra","decks":["common-01"]}"""
+        files["extra/common-01.json"] = deck("laud")
+        val content = repository(StandardTestDispatcher(testScheduler))
+        content.syncBundledContent()
+
+        files["index.json"] = """{"packs":["extra","gre"]}"""
+        content.syncBundledContent()
+        assertEquals(listOf("extra", "gre"), database.contentDao().observePacks().first().map { it.id })
+    }
+
+    @Test
+    fun malformedIndexAndDuplicateWordIdsKeepTheInstalledPackUsable() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        repository(dispatcher).syncBundledContent()
+        files["gre/common-01.json"] = deck("abate", "abate")
+        repository(dispatcher).syncBundledContent()
+        files.remove("index.json")
+        val restarted = repository(dispatcher)
+        restarted.syncBundledContent()
+        assertTrue(restarted.isReady.value)
+        assertEquals(
+            setOf("gre:abate", "gre:wane"),
+            database.contentDao().observeWordSummaries().first().map { it.id }.toSet(),
+        )
+    }
 }

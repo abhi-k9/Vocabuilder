@@ -1,5 +1,6 @@
 package io.github.abhik9.vocabuilder.core.domain.usecase
 
+import io.github.abhik9.vocabuilder.core.common.localDay
 import io.github.abhik9.vocabuilder.core.domain.repository.ProgressRepository
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 import io.github.abhik9.vocabuilder.core.model.Answer
@@ -12,8 +13,6 @@ import java.time.ZoneId
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.emitAll
-import kotlinx.coroutines.flow.flow
 
 /** The learner's history of answers, for the history screen. */
 class ObserveHistoryUseCase @Inject constructor(
@@ -21,17 +20,11 @@ class ObserveHistoryUseCase @Inject constructor(
     private val progressRepository: ProgressRepository,
     private val clock: Clock,
 ) {
-    // Built anew for each collection, so a screen shown again after midnight counts the new day.
-    operator fun invoke(): Flow<History> = flow {
-        val today = LocalDate.now(clock)
-        val histories = combine(progressRepository.observeAnswers(), wordRepository.observeWordSummaries()) {
-                answers,
-                words,
-            ->
-            history(answers, words, today, clock.zone)
-        }
-        emitAll(histories)
-    }
+    operator fun invoke(): Flow<History> = combine(
+        progressRepository.observeAnswers(),
+        wordRepository.observeWordSummaries(),
+        clock.localDay(),
+    ) { answers, words, day -> history(answers, words, day.toLocalDate(), day.zone) }
 }
 
 /**

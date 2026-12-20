@@ -12,6 +12,7 @@ import io.github.abhik9.vocabuilder.core.domain.repository.UserSettingsRepositor
 import io.github.abhik9.vocabuilder.core.model.CardFront
 import io.github.abhik9.vocabuilder.core.model.ThemeMode
 import io.github.abhik9.vocabuilder.core.model.UserSettings
+import java.io.IOException
 import java.time.Clock
 import java.time.LocalDate
 import java.time.LocalTime
@@ -26,6 +27,8 @@ import kotlinx.coroutines.launch
 
 sealed interface SettingsEvent {
     data object ProgressReset : SettingsEvent
+
+    data object SaveFailed : SettingsEvent
 
     data class DiagnosticsExported(val success: Boolean) : SettingsEvent
 }
@@ -92,6 +95,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun launch(block: suspend () -> Unit) {
-        viewModelScope.launch { block() }
+        viewModelScope.launch {
+            try {
+                block()
+            } catch (_: IOException) {
+                _events.send(SettingsEvent.SaveFailed)
+            }
+        }
     }
 }

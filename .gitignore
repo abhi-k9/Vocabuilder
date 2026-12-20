@@ -8,6 +8,14 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pem
+.env
+.env.*
+*.hprof
+__pycache__/
+dist/
 
 # IDE
 .idea/

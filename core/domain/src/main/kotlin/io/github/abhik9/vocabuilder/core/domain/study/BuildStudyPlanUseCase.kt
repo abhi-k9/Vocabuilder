@@ -24,7 +24,7 @@ class BuildStudyPlanUseCase @Inject constructor(
         val today = LocalDate.now(clock)
         val ordered = words.sortedWith(deckOrder(decks))
 
-        val ids = when (request.mode) {
+        val selected = when (request.mode) {
             StudyMode.DECK -> {
                 val deckWords = ordered.filter { it.deckId == request.deckId && !it.progress.alreadyKnown }
                 if (request.practice) {
@@ -43,9 +43,8 @@ class BuildStudyPlanUseCase @Inject constructor(
                     .take(MAX_DAILY_REVIEWS)
                 // New words come deck by deck. Shuffled, they're picked at random from the deck being
                 // learned, and mixed in with the reviews.
-                val new = ordered.filter { it.progress.isNewToStudy }
-                    .let { if (settings.shuffleCards) it.shuffledWithinDecks(random) else it }
-                    .take(newWordsAllowedToday(words, settings.newWordsPerDay, today))
+                val allowance = newWordsAllowedToday(words, settings.newWordsPerDay, today)
+                val new = ordered.newCards(allowance, settings.shuffleCards, random)
                 (due + new).maybeShuffled(settings.shuffleCards, random)
             }
 
@@ -58,7 +57,7 @@ class BuildStudyPlanUseCase @Inject constructor(
                 .take(MAX_TROUBLE_WORDS)
                 .maybeShuffled(settings.shuffleCards, random)
         }
-        return StudyPlan(wordIds = ids.map { it.id })
+        return StudyPlan(wordIds = selected.map { it.id }, vocabulary = words)
     }
 
     private fun WordSummary.isStudyable(today: LocalDate) = progress.isNew || progress.isDue(today)
@@ -66,9 +65,13 @@ class BuildStudyPlanUseCase @Inject constructor(
     private fun List<WordSummary>.maybeShuffled(shuffle: Boolean, random: Random) =
         if (shuffle) shuffled(random) else this
 
-    /** Shuffles the words of each deck, keeping the decks in order. */
-    private fun List<WordSummary>.shuffledWithinDecks(random: Random) =
-        groupBy { it.deckId }.values.flatMap { it.shuffled(random) }
+    /** Stop at the last deck that can contribute a card to today's allowance. */
+    private fun List<WordSummary>.newCards(limit: Int, shuffle: Boolean, random: Random): List<WordSummary> {
+        if (limit == 0) return emptyList()
+        val new = asSequence().filter { it.progress.isNewToStudy }
+        if (!shuffle) return new.take(limit).toList()
+        return new.groupBy { it.deckId }.values.asSequence().flatMap { it.shuffled(random) }.take(limit).toList()
+    }
 
     private fun deckOrder(decks: List<Deck>): Comparator<WordSummary> {
         val deckIndex = decks.withIndex().associate { (index, deck) -> deck.id to index }

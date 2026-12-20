@@ -6,13 +6,28 @@ plugins {
     alias(libs.plugins.vocabuilder.hilt)
 }
 
-// Release signing reads keystore.properties (not checked in) when present; see README.
-val keystoreProperties = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
-    Properties().apply { file.inputStream().use(::load) }
+// Publication requires the runner's key. Local credentials are optional and stay outside Git.
+val keystoreProperties = if (providers.gradleProperty("vocabuilder.requireSigning").orNull == "true") {
+    fun required(name: String) = requireNotNull(System.getenv(name)?.takeIf { it.isNotBlank() }) {
+        "Missing release signing input $name"
+    }
+    Properties().apply {
+        setProperty("storeFile", required("RELEASE_KEYSTORE"))
+        setProperty("storePassword", required("RELEASE_KEYSTORE_PASSWORD"))
+        setProperty("keyAlias", required("RELEASE_KEY_ALIAS"))
+        setProperty(
+            "keyPassword",
+            System.getenv("RELEASE_KEY_PASSWORD").orEmpty().ifEmpty { getProperty("storePassword") },
+        )
+    }
+} else {
+    rootProject.file("keystore.properties").takeIf { it.isFile }?.let { file ->
+        Properties().apply { file.inputStream().use(::load) }
+    }
 }
 
 // The release workflow passes the version from the git tag, e.g. -Pvocabuilder.versionName=1.2.3.
-val appVersionName: String = providers.gradleProperty("vocabuilder.versionName").getOrElse("1.0.0")
+val appVersionName: String = providers.gradleProperty("vocabuilder.versionName").getOrElse("1.5.1")
 
 /** Turns "1.2.3" into 10203, so every release has a higher version code than the one before. */
 fun versionCodeOf(versionName: String): Int {
@@ -41,10 +56,12 @@ android {
     signingConfigs {
         if (keystoreProperties != null) {
             create("release") {
-                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile")).also {
+                    require(it.isFile && it.length() > 0) { "Release keystore is missing or empty" }
+                }
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                keyPassword = keystoreProperties.getProperty("keyPassword", storePassword)
             }
         }
     }
@@ -80,7 +97,6 @@ dependencies {
     implementation(projects.core.navigation)
     implementation(projects.core.reminders)
     implementation(projects.core.speech)
-    implementation(projects.core.ui)
     implementation(projects.feature.decks)
     implementation(projects.feature.home)
     implementation(projects.feature.settings)
@@ -96,4 +112,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewModel.navigation3)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
+
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
 }

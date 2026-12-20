@@ -32,13 +32,25 @@ class FakeProgressRepository(
 
     override suspend fun recordAnswer(progress: WordProgress, review: Review): Long {
         val id = nextReviewId++
-        _progress.update { it + (progress.wordId to progress) }
+        _progress.update {
+            val starred = it[progress.wordId]?.starred ?: progress.starred
+            it + (progress.wordId to progress.copy(starred = starred))
+        }
         _reviews.update { it + review.copy(id = id) }
         return id
     }
 
     override suspend fun undoAnswer(wordId: String, previous: WordProgress?, reviewId: Long) {
-        _progress.update { if (previous == null) it - wordId else it + (wordId to previous) }
+        _progress.update {
+            val starred = it[wordId]?.starred == true
+            if (previous == null && !starred) {
+                it - wordId
+            } else {
+                it + (
+                    wordId to (previous ?: WordProgress(wordId)).copy(starred = starred)
+                    )
+            }
+        }
         _reviews.update { reviews -> reviews.filterNot { it.id == reviewId } }
     }
 

@@ -27,6 +27,6 @@ class ExportDiagnosticsUseCaseTest {
 
         assertFalse(export("content://diagnostics.txt"))
         assertEquals(1, log.messages.size)
-        assertTrue(log.messages.single().startsWith("diagnostics: export failed"))
+        assertEquals("diagnostics: export failed", log.messages.single())
     }
 }

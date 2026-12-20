@@ -16,7 +16,7 @@ interface ProgressRepository {
 
     /**
      * Takes an answer back: restores the progress the word had before it ([previous], or none) and
-     * deletes the review.
+     * deletes the review. Both recording and undo preserve the latest star in the same transaction.
      */
     suspend fun undoAnswer(wordId: String, previous: WordProgress?, reviewId: Long)
 

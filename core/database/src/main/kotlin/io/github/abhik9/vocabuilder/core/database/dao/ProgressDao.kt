@@ -32,15 +32,24 @@ interface ProgressDao {
     /** Saves the progress after an answer and the answer itself. Returns the review's id. */
     @Transaction
     suspend fun recordAnswer(progress: ProgressEntity, review: ReviewEntity): Long {
-        upsert(progress)
+        require(progress.wordId == review.wordId)
+        // A star may have changed while the answer was being calculated.
+        val starred = get(progress.wordId)?.starred ?: progress.starred
+        upsert(progress.copy(starred = starred))
         return insertReview(review)
     }
 
     /** Restores the progress from before an answer ([previous], or none) and deletes its review. */
     @Transaction
     suspend fun undoAnswer(wordId: String, previous: ProgressEntity?, reviewId: Long) {
-        if (previous == null) delete(wordId) else upsert(previous)
-        deleteReview(reviewId)
+        require(previous == null || previous.wordId == wordId)
+        val starred = get(wordId)?.starred == true
+        when {
+            previous != null -> upsert(previous.copy(starred = starred))
+            starred -> upsert(ProgressEntity(wordId, starred = true))
+            else -> delete(wordId)
+        }
+        if (reviewId != 0L) deleteReview(reviewId)
     }
 
     @Transaction

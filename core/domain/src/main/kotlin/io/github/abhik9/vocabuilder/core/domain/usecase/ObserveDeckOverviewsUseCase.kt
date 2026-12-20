@@ -1,5 +1,6 @@
 package io.github.abhik9.vocabuilder.core.domain.usecase
 
+import io.github.abhik9.vocabuilder.core.common.localDay
 import io.github.abhik9.vocabuilder.core.domain.repository.WordRepository
 import io.github.abhik9.vocabuilder.core.model.Deck
 import io.github.abhik9.vocabuilder.core.model.DeckOverview
@@ -19,17 +20,30 @@ class ObserveDeckOverviewsUseCase @Inject constructor(
     operator fun invoke(): Flow<List<DeckOverview>> = combine(
         wordRepository.observeDecks(),
         wordRepository.observeWordSummaries(),
-    ) { decks, words -> deckOverviews(decks, words, LocalDate.now(clock)) }
+        clock.localDay(),
+    ) { decks, words, day -> deckOverviews(decks, words, day.toLocalDate()) }
+
+    /** Keep the header and rows on a single progress snapshot. */
+    fun observeDeck(deckId: String): Flow<DeckDetails?> = combine(
+        wordRepository.observeDecks(),
+        wordRepository.observeWordSummaries(),
+        clock.localDay(),
+    ) { decks, words, day ->
+        val deck = decks.firstOrNull { it.id == deckId } ?: return@combine null
+        val rows = words.filter { it.deckId == deckId }.sortedBy { it.position }
+        DeckDetails(deck.overview(rows, day.toLocalDate()), rows)
+    }
 }
 
 internal fun deckOverviews(decks: List<Deck>, words: List<WordSummary>, today: LocalDate): List<DeckOverview> {
     val wordsByDeck = words.groupBy { it.deckId }
-    return decks.map { deck ->
-        val deckWords = wordsByDeck[deck.id].orEmpty()
-        DeckOverview(
-            deck = deck,
-            counts = MasteryCounts.of(deckWords.map { it.progress.masteryState }),
-            dueCount = deckWords.count { it.progress.isDue(today) },
-        )
-    }
+    return decks.map { it.overview(wordsByDeck[it.id].orEmpty(), today) }
 }
+
+private fun Deck.overview(words: List<WordSummary>, today: LocalDate) = DeckOverview(
+    deck = this,
+    counts = MasteryCounts.of(words.map { it.progress.masteryState }),
+    dueCount = words.count { it.progress.isDue(today) },
+)
+
+data class DeckDetails(val overview: DeckOverview, val words: List<WordSummary>)

@@ -129,4 +129,20 @@ class ProgressDaoTest {
             progressDao.observeAnswers().first(),
         )
     }
+
+    @Test
+    fun answerAndUndoKeepTheLatestStarEvenWhenTheSnapshotIsStale() = runTest {
+        val id = progress.wordId
+        progressDao.setStarred(id, true)
+        val reviewId = progressDao.recordAnswer(progress, review(id))
+        assertEquals(progress.copy(starred = true), progressDao.get(id))
+
+        progressDao.undoAnswer(id, previous = null, reviewId = reviewId)
+        assertEquals(ProgressEntity(id, starred = true), progressDao.get(id))
+
+        val second = progressDao.recordAnswer(progress, review(id))
+        progressDao.setStarred(id, false)
+        progressDao.undoAnswer(id, previous = ProgressEntity(id, starred = true), reviewId = second)
+        assertEquals(ProgressEntity(id), progressDao.get(id))
+    }
 }

@@ -2,7 +2,7 @@
 
 The word packs ship inside the app, in
 [`core/content/src/main/assets/content`](../core/content/src/main/assets/content). Every definition
-and example sentence in the packs is original, written for Vocabuilder; the [dictionary](#dictionary)
+and example sentence in the packs is original. The [dictionary](#dictionary)
 of their synonyms and antonyms mostly comes from Open English WordNet.
 
 ## Files
@@ -17,7 +17,7 @@ content/
   dictionary/         meanings of the synonyms and antonyms that aren't words of the packs
 ```
 
-A deck file looks like this:
+This example shows a single word in a deck.
 
 ```json
 {
@@ -41,11 +41,13 @@ A deck file looks like this:
 }
 ```
 
-- `level` is `common`, `intermediate` or `advanced`; `pos` is `noun`, `verb`, `adjective` or
-  `adverb`. Unknown keys are rejected, so typos fail the build.
+- Pack and deck lists must be nonempty. Use unique names containing only letters A–Z or a–z,
+  digits, hyphens and underscores. The pack ID must match its folder.
+- `level` is `common`, `intermediate` or `advanced`. The allowed values for `pos` are `noun`,
+  `verb`, `adjective` and `adverb`. Every word needs at least one sense. Unknown keys fail validation.
 - A word's id is the pack and the word, such as `gre:abate` (`gre:bete-noire` for "bête noire").
   Learners' progress is keyed by it, so when correcting a word's spelling, add `"id"` with the old id
-  to keep their progress.
+  to keep their progress. An explicit ID must be unique and start with the pack ID and a colon.
 - Decks hold up to 60 words, ordered by level, then numbered from 1 within each level.
 
 ## Adding a deck
@@ -55,6 +57,8 @@ matching level. The next level follows it in the manifest. Deck IDs use the pack
 so an insertion can shift the display order while preserving existing deck IDs. Word IDs are
 independent of their deck and position. The content fingerprint covers the manifest and the
 listed deck files in order, so editing either triggers a transactional import on the next launch.
+If an updated pack fails validation during import, the installed copy remains available.
+Reordering packs in `index.json` changes their display order without replacing unchanged decks.
 
 Refresh the related-word dictionary after adding headwords as well as after changing their
 links. A former dictionary entry can become a study word. Remove its entry from `written.json`
@@ -63,18 +67,18 @@ if it had one there, regenerate `wordnet.json`, then run the content tests below
 ## Style
 
 - **Definitions** start in lowercase and have no final period. They don't use the word itself.
-  Qualifiers go first in parentheses: "(of a disease) not harmful".
+  Put qualifiers first in parentheses, as in "(of a disease) not harmful".
 - **Examples** are full sentences that use the word, or one of its forms ("abated" for "abate"),
   in a way that makes its meaning clear from context.
-- List the most common sense first; add more senses only when they are tested or commonly met.
+- List the most common sense first. Add other senses when they are tested or commonly encountered.
 - **Synonyms and antonyms** are lowercase, a few of each, closest first.
-- **Notes** are for what a learner could get wrong: a confusable word ("adverse" and "averse"), a
+- **Notes** explain potential mistakes, such as a confusable word ("adverse" and "averse"), a
   secondary meaning, or a meaning that's the opposite of what it looks like ("enervate").
 
 ## Dictionary
 
 Synonyms and antonyms that aren't words of the packs show meanings from the dictionary, in
-`content/dictionary` (see the [README](../README.md#words) for its credit):
+`content/dictionary`. The [README](../README.md#words) credits the source.
 
 ```
 dictionary/
@@ -83,7 +87,7 @@ dictionary/
   LICENSE.txt         Open English WordNet's license, which must ship with its meanings
 ```
 
-Both files list entries like this, with an optional example:
+Each JSON file contains entries with one or more senses. WordNet examples are optional.
 
 ```json
 {"entries": [
@@ -91,13 +95,21 @@ Both files list entries like this, with an optional example:
 ]}
 ```
 
-Every synonym and antonym that isn't a word of the packs needs an entry, and every entry must be
-one of them. After changing the synonyms or antonyms, run `scripts/build-dictionary.py` (it
-downloads Open English WordNet 2025, about 11 MB, into `build/`). It picks the senses of each word
-that WordNet links to the words listing it, or else the most common of their part of speech, and
-lists the words WordNet doesn't have: write those in `written.json`, in the packs' style, with an
-example. The script leaves out of `wordnet.json` the words that `written.json` has, so to replace a
-poor WordNet entry, write the word there and run the script again.
+Every related word outside the study packs needs exactly one dictionary entry. Remove entries
+that are no longer referenced. Run the following commands from the repository root with Python
+3.9 or newer.
 
-`BundledContentTest` checks all of these rules it can on every build: run
-`./gradlew :core:content:testDebugUnitTest`.
+```bash
+python3 scripts/build-dictionary.py
+./gradlew :core:content:testDebugUnitTest
+```
+
+The script downloads Open English WordNet 2025 (about 11 MB) into `build/` on first use.
+For an offline rebuild, supply the path to `english-wordnet-2025.xml.gz` as the argument.
+Both paths verify the source checksum before parsing. The script selects up to three relevant
+senses per word and replaces `wordnet.json` only after writing the complete file.
+
+Write entries for missing words in `written.json` using the pack style, including an example
+for every sense. Written entries also override WordNet definitions. Rerun both commands
+until the script reports zero missing words and the tests pass. Commit both dictionary files
+if they changed, along with the pack edits.

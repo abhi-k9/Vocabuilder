@@ -19,10 +19,10 @@ class DiagnosticsLogTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
     // Writes on the calling thread, so tests see each line as soon as it's recorded.
-    private fun newLog(maxFileBytes: Long = 64 * 1024) =
+    private fun newLog(maxFileBytes: Int = 64 * 1024) =
         DiagnosticsLog(context, TestData.clock, Executor(Runnable::run), maxFileBytes)
 
-    private suspend fun recordingLog(maxFileBytes: Long = 64 * 1024) = newLog(maxFileBytes).apply {
+    private suspend fun recordingLog(maxFileBytes: Int = 64 * 1024) = newLog(maxFileBytes).apply {
         setRecording(true)
         clear()
     }
@@ -83,8 +83,7 @@ class DiagnosticsLogTest {
         val text = log.read()
         assertFalse("line 0." in text)
         assertTrue("line 19" in text)
-        // The current file plus one previous file, each at most one line over the limit.
-        assertTrue(log.size.value < 2 * (200 + 80), "size ${log.size.value}")
+        assertTrue(log.size.value <= 400, "size ${log.size.value}")
         assertEquals(text.toByteArray().size.toLong(), log.size.value)
     }
 
@@ -94,7 +93,7 @@ class DiagnosticsLogTest {
 
         log.record { error("boom") }
 
-        assertTrue(log.read().trim().endsWith("<message failed: java.lang.IllegalStateException: boom>"))
+        assertTrue(log.read().trim().endsWith("<message failed: java.lang.IllegalStateException>"))
     }
 
     @Test
@@ -129,7 +128,7 @@ class DiagnosticsLogTest {
             Version: 1.1.0
 
             == Broken ==
-            Unavailable: java.lang.IllegalStateException: boom
+            Unavailable: java.lang.IllegalStateException
 
             == Device ==
             Android: 16
@@ -145,5 +144,29 @@ class DiagnosticsLogTest {
         override val title = name
 
         override suspend fun describe() = lines()
+    }
+
+    @Test
+    fun oversizedMessagesAreBoundedAndRemainValidUtf8() = runTest {
+        val log = recordingLog(maxFileBytes = 100)
+        repeat(3) { log.record { "é漢字".repeat(200) } }
+        log.record { "last" }
+
+        val text = log.read()
+        assertFalse('\uFFFD' in text)
+        assertTrue(text.endsWith("last\n"))
+        assertTrue(log.size.value <= 200)
+    }
+
+    @Test
+    fun crashReportsRetainFramesAndCausesWithoutPrivateMessages() {
+        val cause = SecurityException("content://documents/private.txt")
+        val report = IllegalStateException("document name", cause).diagnosticTrace()
+
+        assertTrue(report.startsWith("java.lang.IllegalStateException"))
+        assertTrue("Caused by: java.lang.SecurityException" in report)
+        assertTrue("at ${javaClass.name}." in report)
+        assertFalse("private.txt" in report)
+        assertFalse("document name" in report)
     }
 }

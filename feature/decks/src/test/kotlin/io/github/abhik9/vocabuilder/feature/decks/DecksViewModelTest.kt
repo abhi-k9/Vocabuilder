@@ -39,7 +39,6 @@ class DecksViewModelTest {
     fun deckViewModelListsTheDecksWordsInOrder() = runTest {
         val viewModel = DeckViewModel(
             deckId = TestData.advancedDeck.id,
-            wordRepository = words,
             observeDeckOverviews = ObserveDeckOverviewsUseCase(words, TestData.clock),
             progressRepository = words.progressRepository,
         )
@@ -54,7 +53,6 @@ class DecksViewModelTest {
     fun deckViewModelReportsMissingDecks() = runTest {
         val viewModel = DeckViewModel(
             deckId = "gre/missing",
-            wordRepository = words,
             observeDeckOverviews = ObserveDeckOverviewsUseCase(words, TestData.clock),
             progressRepository = words.progressRepository,
         )

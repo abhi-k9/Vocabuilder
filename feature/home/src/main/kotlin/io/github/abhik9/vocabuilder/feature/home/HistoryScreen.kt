@@ -310,7 +310,7 @@ private fun MostMissedCard(words: List<WordSummary>, onOpenWord: (String) -> Uni
         Column {
             words.forEach { word ->
                 ListItem(
-                    headlineContent = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
+                    content = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
                     supportingContent = { Text(word.definition, maxLines = 1) },
                     trailingContent = {
                         Text(
@@ -337,9 +337,8 @@ private fun MostMissedCard(words: List<WordSummary>, onOpenWord: (String) -> Uni
 
 @Composable
 private fun RecentWordsCard(words: List<WordSummary>, onOpenWord: (String) -> Unit) {
-    val dateFormat = remember {
-        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault())
-    }
+    val zone = ZoneId.systemDefault()
+    val dateFormat = remember(zone) { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(zone) }
     HomeCard {
         Text(stringResource(R.string.feature_home_recent_words), style = MaterialTheme.typography.titleLarge)
         Text(
@@ -350,7 +349,7 @@ private fun RecentWordsCard(words: List<WordSummary>, onOpenWord: (String) -> Un
         Column {
             words.forEach { word ->
                 ListItem(
-                    headlineContent = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
+                    content = { Text(word.headword, style = VocabuilderTheme.wordTypography.title) },
                     supportingContent = {
                         Column {
                             Text(word.definition, maxLines = 1)
