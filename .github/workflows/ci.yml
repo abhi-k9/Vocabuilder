@@ -28,38 +28,49 @@ permissions:
 
 jobs:
   check:
-    name: Format, tests, lint and build
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Keep debug compilation shared by tests and lint. Test helpers need their own lint task.
+          - id: verify
+            name: Tests and lint
+            tasks: >-
+              :core:common:test :core:model:test :core:domain:test testDebugUnitTest
+              :app:lintDebug :core:testing:lint
+          - id: release
+            name: Formatting, convention plugins and release build
+            tasks: spotlessCheck :build-logic:convention:validatePlugins assembleRelease
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
       - name: Check Python scripts
+        if: matrix.id == 'verify'
         run: python3 -m py_compile scripts/build-dictionary.py .github/scripts/device-test.py
-      - name: Check formatting and convention plugins
-        run: ./gradlew spotlessCheck :build-logic:convention:validatePlugins
-      # The app lint task covers production dependencies. The test helpers need their own lint task.
-      - name: Unit tests, lint and release build
-        run: >-
-          ./gradlew --continue -PwarningsAsErrors=true
-          :core:common:test :core:model:test :core:domain:test testDebugUnitTest
-          :app:lintDebug :core:testing:lint assembleRelease
+      - uses: ./.github/actions/setup
+      - name: ${{ matrix.name }}
+        run: ./gradlew --continue -PwarningsAsErrors=true ${{ matrix.tasks }}
+      # Both variants generate schemas in their own checkouts.
       - name: Check that the Room schema is committed
         run: |
-          if [ -n "$(git status --porcelain core/database/schemas)" ]; then
+          changes=$(git status --porcelain --untracked-files=all -- core/database/schemas)
+          if [ -n "$changes" ]; then
             echo "::error::The Room schema changed. Commit the files below."
-            git status --porcelain core/database/schemas
-            find core/database/schemas -name '*.json' -print -exec cat {} \;
+            echo "$changes"
+            git diff -- core/database/schemas
             exit 1
           fi
       - name: Upload test and lint reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
+          name: reports-${{ matrix.id }}
           path: |
             **/build/reports/tests
             **/build/reports/lint-results-*
+          if-no-files-found: ignore
           retention-days: 7

@@ -73,18 +73,22 @@ The debug app has its own application ID and progress database. For a first-run 
 **Starred**. The [app test](app/src/test/kotlin/io/github/abhik9/vocabuilder/AppFlowTest.kt)
 also exercises a daily review and undo with the real application graph.
 
-Run from the repository root to reproduce [CI](.github/workflows/ci.yml) locally.
+[CI](.github/workflows/ci.yml) runs tests and lint in parallel with formatting, convention
+plugin checks and the optimized release build. Each job uses a separate checkout and checks
+the Room schema. To reproduce both jobs locally, run these commands in order from the repository root.
 
 ```bash
 python3 -m py_compile scripts/build-dictionary.py .github/scripts/device-test.py
-./gradlew spotlessCheck :build-logic:convention:validatePlugins
 ./gradlew --continue -PwarningsAsErrors=true \
   :core:common:test :core:model:test :core:domain:test testDebugUnitTest \
-  :app:lintDebug :core:testing:lint assembleRelease
+  :app:lintDebug :core:testing:lint
+git status --porcelain core/database/schemas
+./gradlew --continue -PwarningsAsErrors=true \
+  spotlessCheck :build-logic:convention:validatePlugins assembleRelease
 git status --porcelain core/database/schemas
 ```
 
-The last command should print nothing unless you intentionally changed the database schema.
+Both `git status` commands should print nothing unless you intentionally changed the database schema.
 Preserve released schemas, increment the Room version and supply a migration for schema changes.
 Run `./gradlew spotlessApply` to format module Kotlin and Gradle files.
 
